@@ -1,0 +1,14 @@
+{
+  "templateVersion": "1.0.0",
+  "isTemplate": true,
+  "batchId": null,
+  "capturedAtWithTimezone": null,
+  "purpose": null,
+  "roomLayoutVersion": null,
+  "camera": {"device": null, "lens": null, "zoomSetting": null, "manualExposure": null, "whiteBalanceK": null},
+  "coordinateFrame": {"originDescription": null, "originPhoto": null, "positiveXDescription": null, "negativeZDescription": null, "floorPlanFile": null},
+  "lighting": {"daylightAndWeather": null, "windowCoveringState": null, "lights": [], "screens": []},
+  "photos": [],
+  "photoEntryFields": ["originalFilename", "stationId", "heightM", "viewDirectionDescription", "lightingStateId", "exposure", "notes"],
+  "notes": "复制到新的 data/raw/<batch>/ 后填写，移除说明字段并将 isTemplate 改为 false；原件登记后以新文件保存修订。"
+}

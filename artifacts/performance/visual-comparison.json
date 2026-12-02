@@ -1,0 +1,7 @@
+{
+  "method": "Screen-space display RGB difference, same camera and buffer; not geometric/photometric ground-truth accuracy.",
+  "rgbRmseByte": 3.0749162411433373,
+  "width": 942,
+  "height": 619,
+  "firstPersonChangedChannelFraction": 0.3738835495920068
+}

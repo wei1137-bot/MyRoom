@@ -1,0 +1,9 @@
+import sharp from 'sharp';
+import {readFile,writeFile} from 'node:fs/promises';
+const reference='data/raw/2026-12-02-v2/ae4a0838a538bdcc1ef0c8eb02cdae3a.jpg';
+const render='artifacts/v2/desk-cycles.png';
+const [left,right]=await Promise.all([reference,render].map(file=>sharp(file).rotate().resize(800,620,{fit:'contain',background:'#202932'}).png().toBuffer()));
+const title=Buffer.from('<svg width="1600" height="70"><rect width="1600" height="70" fill="#17232b"/><text x="24" y="30" fill="#d8e7ed" font-family="Arial" font-size="19">USER REFERENCE / DESK LEFT</text><text x="824" y="30" fill="#d8e7ed" font-family="Arial" font-size="19">V2 / CYCLES</text><text x="24" y="56" fill="#a9bdc8" font-family="Arial" font-size="14">Qualitative layout comparison. Camera, exposure, materials and decorations are not calibrated.</text></svg>');
+await sharp({create:{width:1600,height:690,channels:3,background:'#202932'}}).composite([{input:title,left:0,top:0},{input:left,left:0,top:70},{input:right,left:800,top:70}]).png().toFile('artifacts/v2/comparison-desk.png');
+const report=JSON.parse(await readFile('artifacts/v2/update-report.json','utf8'));
+await writeFile('artifacts/v2/comparison-notes.json',JSON.stringify({sceneRevision:2,sourceBlendSha256:report.sourceBlendSha256,reference,render,method:'Letterboxed side-by-side; no image deformation, calibration or pixel-error claim',fixed:['Added confirmed 50x30x80cm BAGGEBO bookcase','Kept confirmed 34x30x116cm glass cabinet','Clear shelf abuts near bookcase room-facing side','Laptop and riser supported by 80cm bookcase; staggered from unchanged left speaker','Regenerated 61cm RASKOG without stretching castors or trays'],remaining:['All placements/rotations still photo estimates','Collectibles, art and cables incomplete','Camera/exposure/reflectance not calibrated']},null,2)+'\n');

@@ -1,0 +1,61 @@
+{
+  "checkedAt": "2026-12-02T08:46:00.570Z",
+  "system": {
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12700H",
+    "logicalCpus": 20,
+    "memoryGiB": 15.64
+  },
+  "node": "v22.23.2",
+  "tools": {
+    "git": {
+      "status": "available",
+      "output": "git version 2.56.0.windows.4"
+    },
+    "python": {
+      "status": "available",
+      "output": "Python 3.14.7"
+    },
+    "blender": {
+      "status": "available",
+      "output": "Blender 5.2.5 LTS\r\n\tbuild date: 2026-11-24\r\n\tbuild time: 01:34:44\r\n\tbuild commit date: 2026-11-23\r\n\tbuild commit time: 15:02\r\n\tbuild hash: 5f2fd03c4701\r\n\tbuild branch: blender-v5.2-release\r\n\tbuild platform: Windows\r\n\tbuild type: Release\r\n\tbuild c flags:  /W3 -Werror=implicit-function-declaration -Werror=return-type -Wno-tautological-compare -Wno-unknown-pragmas -Wno-char-subscripts -Wstrict-prototypes -Wmissing-prototypes -Wunused-parameter -Wundef -Wundef-prefix -Werror=unguarded-availability-new /DWIN32 /D_WINDOWS /MP /nologo /J /Gy /Gd /showFilenames -Wno-unused-command-line-argument -Wno-microsoft-enum-forward-reference /clang:-funsigned-char /clang:-fno-strict-aliasing /clang:-ffp-contract=off -march=x86-64-v2 \r\n\tbuild c++ flags:  /W3 -Wno-tautological-compare -Wno-unknown-pragmas -Wno-char-subscripts -Wno-overloaded-virtual -Wno-sign-compare -Wno-invalid-offsetof -Wno-suggest-override -Wundef -Wundef-prefix -Wunused-parameter -Wmismatched-tags -Werror=unguarded-availability-new /DWIN32 /D_WINDOWS /EHsc  /Gy /MP /nologo /J /Gd /showFilenames /EHsc -Wno-unused-command-line-argument -Wno-microsoft-enum-forward-reference /clang:-funsigned-char /clang:-fno-strict-aliasing /clang:-ffp-contract=off -march=x86-64-v2 \r\n\tbuild link flags: /MACHINE:X64  /SUBSYSTEM:CONSOLE /STACK:2097152 /ignore:4049 /ignore:4217 /ignore:4221\r\n\tbuild system: CMake"
+    },
+    "colmap": {
+      "status": "unavailable-or-blocked",
+      "reason": "ENOENT",
+      "detail": ""
+    },
+    "ffmpeg": {
+      "status": "unavailable-or-blocked",
+      "reason": "ENOENT",
+      "detail": ""
+    },
+    "cudaCompiler": {
+      "status": "unavailable-or-blocked",
+      "reason": "ENOENT",
+      "detail": ""
+    },
+    "conda": {
+      "status": "available",
+      "output": "conda 22.9.0"
+    },
+    "wsl": {
+      "status": "unavailable-or-blocked",
+      "reason": "exit 50",
+      "detail": "未安装适用于 Linux 的 Windows 子系统。可通过运行 “wsl.exe --install” 进行安装。\r\r\n有关详细信息，请访问 https://aka.ms/wslinstall"
+    }
+  },
+  "gpu": {
+    "status": "available",
+    "output": "name, memory.total [MiB], driver_version, compute_cap\r\nNVIDIA GeForce RTX 4070 Laptop GPU, 8188 MiB, 591.74, 8.9"
+  },
+  "edge": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+  "limits": [
+    "命令不可用不等同于系统未安装；可能不在 PATH 或被沙箱阻止。",
+    "nvidia-smi 的 CUDA 能力/驱动支持不等同于已安装 CUDA Toolkit。",
+    "WebGL/WebGPU 可用性必须由实际浏览器适配器检测确认。",
+    "本报告不是渲染性能基准；尚无房间模型可测试。"
+  ]
+}

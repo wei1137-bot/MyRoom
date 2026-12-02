@@ -1,0 +1,19 @@
+{
+  "sceneRevision": 2,
+  "sourceBlendSha256": "023b541a44875feddb8761055fbfedaca08299e3b015390a75334ba7c04e21fe",
+  "reference": "data/raw/2026-12-02-v2/ae4a0838a538bdcc1ef0c8eb02cdae3a.jpg",
+  "render": "artifacts/v2/desk-cycles.png",
+  "method": "Letterboxed side-by-side; no image deformation, calibration or pixel-error claim",
+  "fixed": [
+    "Added confirmed 50x30x80cm BAGGEBO bookcase",
+    "Kept confirmed 34x30x116cm glass cabinet",
+    "Clear shelf abuts near bookcase room-facing side",
+    "Laptop and riser supported by 80cm bookcase; staggered from unchanged left speaker",
+    "Regenerated 61cm RASKOG without stretching castors or trays"
+  ],
+  "remaining": [
+    "All placements/rotations still photo estimates",
+    "Collectibles, art and cables incomplete",
+    "Camera/exposure/reflectance not calibrated"
+  ]
+}

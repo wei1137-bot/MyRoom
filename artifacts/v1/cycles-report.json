@@ -1,0 +1,48 @@
+{
+  "blenderVersion": "5.2.5 LTS",
+  "renderer": "Cycles",
+  "samples": 48,
+  "exposureEV": 4.2,
+  "baseline": "scene.json revision 1; uncalibrated emitter output; reference-photo exposure unknown",
+  "devices": [
+    {
+      "name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "type": "CUDA",
+      "enabled": false
+    },
+    {
+      "name": "12th Gen Intel Core i7-12700H",
+      "type": "CPU",
+      "enabled": false
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "type": "OPTIX",
+      "enabled": true
+    }
+  ],
+  "renders": [
+    {
+      "camera": "entry",
+      "seconds": 12.37,
+      "width": 1440,
+      "height": 1080,
+      "file": "artifacts\\v1\\entry-cycles.png"
+    },
+    {
+      "camera": "overview",
+      "seconds": 7.44,
+      "width": 1440,
+      "height": 1080,
+      "file": "artifacts\\v1\\overview-cycles.png"
+    },
+    {
+      "camera": "desk",
+      "seconds": 11.87,
+      "width": 1440,
+      "height": 1080,
+      "file": "artifacts\\v1\\desk-cycles.png"
+    }
+  ],
+  "sourceBlendSha256": "f45b262e8cbf6bbfd3e45908fda39dea85238ca24d5391327fb5433b168c18f9"
+}

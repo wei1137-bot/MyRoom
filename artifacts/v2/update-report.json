@@ -1,0 +1,11 @@
+{
+  "sceneRevision": 2,
+  "objects": 43,
+  "assets": 98,
+  "originalAssetsUnchanged": 93,
+  "newMeshes": [
+    "object.white-cabinet-near",
+    "object.trolley"
+  ],
+  "sourceBlendSha256": "023b541a44875feddb8761055fbfedaca08299e3b015390a75334ba7c04e21fe"
+}

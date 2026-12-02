@@ -1,0 +1,7 @@
+{
+  "maxAbsoluteError": 0.000020710593961914547,
+  "signal": 0.015971898539494465,
+  "relativeRmse": 0.00038565732093676265,
+  "passed": true,
+  "description": "64 GPU atlas readbacks versus CPU linear RGB basis sum; half-float rounding expected"
+}

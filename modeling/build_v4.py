@@ -1,0 +1,49 @@
+"""Patch only the confirmed bookcase back and outside-mounted blind geometry."""
+import bpy,json,math
+from pathlib import Path
+from mathutils import Quaternion,Vector,Matrix
+ROOT=Path(__file__).resolve().parent.parent
+DATA=json.loads((ROOT/'modeling/v4-prepared-scene.json').read_text(encoding='utf8'))
+SRC=ROOT/'assets/source/v4';RUN=ROOT/'assets/runtime/v4'
+SRC.mkdir(parents=True,exist_ok=True);RUN.mkdir(parents=True,exist_ok=True)
+bpy.ops.wm.open_mainfile(filepath=str(ROOT/'assets/source/v2/room-v2.blend'))
+def convert(v):return(v[0],-v[2],v[1])
+def place(ob,pose):
+ ob.location=convert(pose['positionM']);q=pose['quaternionXyzw'];ob.rotation_mode='QUATERNION';basis=Quaternion((math.sqrt(.5),math.sqrt(.5),0,0));ob.rotation_quaternion=basis@Quaternion((q[3],q[0],q[1],q[2]))@basis.conjugated()
+old=bpy.data.objects.get('object.laptop-riser')
+if old:
+ for ob in list(old.children_recursive)+[old]:bpy.data.objects.remove(ob,do_unlink=True)
+for record in DATA['objects']:place(bpy.data.objects[record['id']],record['pose']['value'])
+root=bpy.data.objects['object.white-cabinet-near'];collection=root.users_collection[0]
+brown=bpy.data.materials['material.cardboard'].copy();brown.name='material.bookcase-back';bs=brown.node_tree.nodes.get('Principled BSDF');bs.inputs['Base Color'].default_value=(.32,.18,.105,1);bs.inputs['Roughness'].default_value=.65
+# An exterior skin over the existing white inner back; no box under the laptop.
+bpy.ops.mesh.primitive_cube_add(size=1);back=bpy.context.object;back.name='Brown fibreboard outer back (not a riser)'
+for c in list(back.users_collection):c.objects.unlink(back)
+collection.objects.link(back);back.parent=root;back.location=convert((0,(.8+.065)/2,-.15-.00035));back.dimensions=(.468,.0007,.735);bpy.ops.object.transform_apply(location=False,rotation=False,scale=True);back.data.materials.append(brown)
+blind=bpy.data.objects['object.window-blinds'];blind_parts=[]
+for ob in blind.children_recursive:
+ if ob.name.startswith(('White headrail','Blind slat','Ladder tape','Blind pull cord')):
+  ob.location.y-=.10;ob.location.z+=.04;blind_parts.append(ob.name)
+assert len([n for n in blind_parts if n.startswith('Blind slat')])==32
+manifest={'version':'v4','baseScene':'assets/source/v2/room-v2.blend','removed':'object.laptop-riser','blindMovedParts':blind_parts,'objects':[]}
+for identifier in ['object.white-cabinet-near','object.window-blinds']:
+ root=bpy.data.objects[identifier];collection=root.users_collection[0];saved=root.matrix_world.copy();root.matrix_world=Matrix.Identity(4);bpy.context.view_layer.update()
+ key=identifier.removeprefix('object.');source=SRC/(key+'.blend');bpy.data.libraries.write(str(source),{collection},fake_user=True,compress=True)
+ bpy.ops.object.select_all(action='DESELECT');temporary=[];depsgraph=bpy.context.evaluated_depsgraph_get()
+ for original in list(root.children_recursive):
+  if original.type not in {'MESH','CURVE','FONT'}:continue
+  mesh=bpy.data.meshes.new_from_object(original.evaluated_get(depsgraph),depsgraph=depsgraph);ob=bpy.data.objects.new('runtime.'+original.name,mesh);bpy.context.scene.collection.objects.link(ob);ob.matrix_world=original.matrix_local.copy();ob.select_set(True);temporary.append(ob)
+ bpy.context.view_layer.objects.active=temporary[0];bpy.ops.object.join();runtime=bpy.context.object;runtime.name=identifier+'.mesh';runtime['entityId']=identifier;bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
+ path=RUN/(key+'.glb');bpy.ops.export_scene.gltf(filepath=str(path),export_format='GLB',use_selection=True,export_apply=True,export_yup=True,export_extras=True,export_cameras=False,export_lights=False)
+ manifest['objects'].append({'id':identifier,'source':source.relative_to(ROOT).as_posix(),'runtime':path.relative_to(ROOT).as_posix()});bpy.data.objects.remove(runtime,do_unlink=True);root.matrix_world=saved
+for record in DATA['lights']:
+ ob=bpy.data.objects.get(record['id']);pose=record['pose']['value']
+ if not ob or not pose:continue
+ ob.location=convert(pose['positionM']);q=pose['quaternionXyzw'];direction=Quaternion((q[3],q[0],q[1],q[2]))@Vector((0,0,-1));ob.rotation_mode='QUATERNION';ob.rotation_quaternion=Vector(convert(direction)).to_track_quat('-Z','Y')
+desk=bpy.data.objects['camera.desk'];desk.location=convert((1.45,1.43,2.35));desk.rotation_euler=(Vector(convert((.29,.95,1.64)))-desk.location).to_track_quat('-Z','Y').to_euler()
+for ob in bpy.data.objects:
+ ob.hide_render=False
+ if hasattr(ob,'visible_camera'):ob.visible_camera=True
+bpy.ops.file.pack_all();bpy.ops.wm.save_as_mainfile(filepath=str(SRC/'room-v4.blend'))
+(ROOT/'modeling/v4-build-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf8')
+print('V4_PATCH_COMPLETE',json.dumps(manifest),flush=True)

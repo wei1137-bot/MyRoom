@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "1.0.0",
+  "reviewedAt": "2026-12-02T07:15:29.845Z",
+  "reviewScope": "contact-sheet-only",
+  "observations": [
+    {
+      "id": "observation.room-shell",
+      "status": "observed",
+      "sourceIds": [
+        "ref.3598a55132237871c31bf641486bd1609c8dffeec0c1fa152e63337e72627a1b",
+        "ref.8f95d1313335df930754ed903e6a85f8eb7f3bbe4ab07ee11bfe658af6252368",
+        "ref.81ca386e277863cc751ab3f6c43ab0aca180ce63e7100bb4ea82a0f2333ab76a",
+        "ref.fc3bd95691eb1a7889bf3653c2bb83c81aef52418190fcea9d2a805bedb2aa69",
+        "ref.d36f4b40bebf4030e3c2681a3e96b22be9589ab9315d626988912c81c3b1bbbb"
+      ],
+      "description": "概览中可见墙地顶、深色门及百叶窗等结构线索。",
+      "limitations": "房间轮廓、墙厚、门窗尺寸、方位及布局版本未确认。",
+      "confirmedPhysicalProperties": []
+    },
+    {
+      "id": "observation.bed",
+      "status": "observed",
+      "sourceIds": [
+        "ref.e20e20b8e71d864f93bedcd9cc777d6f7186d598152d09ef4d7055a179cb9cc9",
+        "ref.0be4c7e50087a3e713e9048d75455ffbc1e1e8269fcf225f9d8ca74a10f6a636",
+        "ref.81ca386e277863cc751ab3f6c43ab0aca180ce63e7100bb4ea82a0f2333ab76a",
+        "ref.439d8cd7454f2043ad2c2c171aebd208538177cbd36fe716e5e99b2e5e1ad7d6",
+        "ref.b06b3689d192af22e42cf1df83923cd863f8bd0e47d197a6f8901ae3ec4a998c",
+        "ref.9eaee390fd7941fa8e74d546b5fdb5cf58aee1814b7b5b6abe7c1fbc90f5ea6d"
+      ],
+      "description": "可见床品、床头以及床边支架/挂架外观。",
+      "limitations": "床架/床垫尺寸、精确位置与布料状态未确认。",
+      "confirmedPhysicalProperties": []
+    },
+    {
+      "id": "observation.desk-devices",
+      "status": "observed",
+      "sourceIds": [
+        "ref.06a06d6090a6b087a738b08db41e533b4cef008dfc2d1d9f8cbd8a5b953e6928",
+        "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+        "ref.c90b9acb76408313f3e15ca25b41dd340b2aac45c46b29b6fb6e11c6a7d4f444",
+        "ref.99b32018451f0a5cfa56ca4ed0415929e60174785c2b384727c4cf0f067ba950",
+        "ref.e832f075654040b9c4c80a56fb191cc942d66bfbe1518d77c672c644fc5f23ad"
+      ],
+      "description": "可见桌面、显示画面、笔记本、键盘和深色设备外形。",
+      "limitations": "型号、设备实例关系、外包尺寸、光度和支撑结构未确认。",
+      "confirmedPhysicalProperties": []
+    },
+    {
+      "id": "observation.display-cabinet",
+      "status": "observed",
+      "sourceIds": [
+        "ref.1b840806f419e69fb2e5f3c9f02c1322056819578c57680fa28f458db69bbb0b",
+        "ref.8f8cef1736533bf6a468126e676aa7171c68deddd2ff4cbe9b9e9c41d9ec26e7",
+        "ref.196acbf91669b866eb55fef19e3d863fff0ec00525c4db7e44b181ecabc05068",
+        "ref.9e0e51a92a44faf7b1309e27b1700a0b4d4b78022bc635c8359887bdfab785dd",
+        "ref.2b225c8c974e6ac125a971fbb7a7eff706ca3574ff21c918b2ddde92090eac9c",
+        "ref.9fc98482fd55a28a997eebff9169c895def4ed60da67e9fcc2e5af8f057e9e4d",
+        "ref.8f95d1313335df930754ed903e6a85f8eb7f3bbe4ab07ee11bfe658af6252368",
+        "ref.141515acec42f85f5bc202e6d8e8f59ddc8de76f20874123dd683102717d91dd",
+        "ref.c742eb65981fdf49956b1194c7419fee5d7b0d6818431d1b15cd490661548611",
+        "ref.24b2d88c95d079cb4fae3bcafa0b63d26d578b9ec1945ca7211a0d8aea4cd0f6"
+      ],
+      "description": "可见深色框架、透明层板及多件陈列/挂件。",
+      "limitations": "玻璃/柜体厚度、每件物体清单、数量、层位和隐藏部分未确认。",
+      "confirmedPhysicalProperties": []
+    },
+    {
+      "id": "observation.piano",
+      "status": "observed",
+      "sourceIds": [
+        "ref.81ca386e277863cc751ab3f6c43ab0aca180ce63e7100bb4ea82a0f2333ab76a",
+        "ref.b06b3689d192af22e42cf1df83923cd863f8bd0e47d197a6f8901ae3ec4a998c",
+        "ref.fc3bd95691eb1a7889bf3653c2bb83c81aef52418190fcea9d2a805bedb2aa69",
+        "ref.eb68667a4b0deed7a8b7051a6295917747af258570d8542b4bf286c924608087"
+      ],
+      "description": "可见钢琴/键盘设备、支架与座椅。",
+      "limitations": "准确型号、尺寸及位姿未确认。",
+      "confirmedPhysicalProperties": []
+    },
+    {
+      "id": "observation.lights",
+      "status": "observed",
+      "sourceIds": [
+        "ref.db7d5583f7b401483eee49f4b5fe7e79d1a8e8d714726294d762a7f8b2aebcf2",
+        "ref.3598a55132237871c31bf641486bd1609c8dffeec0c1fa152e63337e72627a1b",
+        "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+        "ref.fc3bd95691eb1a7889bf3653c2bb83c81aef52418190fcea9d2a805bedb2aa69",
+        "ref.d36f4b40bebf4030e3c2681a3e96b22be9589ab9315d626988912c81c3b1bbbb",
+        "ref.9eaee390fd7941fa8e74d546b5fdb5cf58aee1814b7b5b6abe7c1fbc90f5ea6d"
+      ],
+      "description": "部分照片可见落地灯亮态、显示画面及顶面吊扇形态。",
+      "limitations": "不推定吊扇带灯；光源清单、分组、输出、色温、光照条件未确认。",
+      "confirmedPhysicalProperties": []
+    },
+    {
+      "id": "observation.other-items",
+      "status": "observed",
+      "sourceIds": [
+        "ref.39b9d63c5f4d63b7cc3bfa768a3c2479969f9e7e1f13ca7299187a8ebee60128",
+        "ref.81ca386e277863cc751ab3f6c43ab0aca180ce63e7100bb4ea82a0f2333ab76a",
+        "ref.befbdfc3fbf5a0ce46f6105d573e0ebc27b89d1a6e2afc9ad6a4c5ec7b78be48"
+      ],
+      "description": "可见收纳车、背包、座椅等其他物体线索。",
+      "limitations": "仅候选概览，不是完整物体清单或实例标注。",
+      "confirmedPhysicalProperties": []
+    }
+  ]
+}

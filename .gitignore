@@ -1,0 +1,27 @@
+node_modules/
+dist/
+.cache/
+.sites-runtime/
+*.log
+.env*
+!.env.example
+图片/
+data/raw/**
+!data/raw/.gitkeep
+public/generated/
+assets/source/**/*.blend1
+assets/source/**/*.blend2
+artifacts/local/
+optix7cache.db
+__pycache__/
+*.py[cod]
+# Local screenshots may contain the private reference gallery or photo comparisons.
+artifacts/**/*.jpg
+artifacts/**/*.jpeg
+artifacts/**/*.png
+!artifacts/v1/*-cycles.png
+!artifacts/v2/*-cycles.png
+!artifacts/v4/*-cycles.png
+!artifacts/v5/*-web.png
+!artifacts/cozy/lighting-comparison.png
+!artifacts/cozy/warm-night.png

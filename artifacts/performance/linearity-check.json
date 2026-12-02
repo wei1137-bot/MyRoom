@@ -1,0 +1,23 @@
+{
+  "method": "Independent white-emitter RGB basis sum versus a new colored simultaneous two-light Cycles diffuse bake. Both are linear, COLOR excluded; fixed UV/geometry/reflectance. Different MIS sampling leaves Monte Carlo error.",
+  "basisSamples": 512,
+  "combinedSamples": 512,
+  "weights": [
+    [
+      "floor",
+      4200,
+      0.7
+    ],
+    [
+      "halo-front",
+      4000,
+      1.2
+    ]
+  ],
+  "pixelsCompared": 252978,
+  "rmseLinear": 3.5495770134730265e-05,
+  "relativeRmse": 0.00537187703379191,
+  "p95AbsoluteError": 3.2458920031785965e-05,
+  "seconds": 78.27,
+  "passed": true
+}

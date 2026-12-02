@@ -1,0 +1,32 @@
+{
+  "sceneRevision": 1,
+  "sourceBlendSha256": "f45b262e8cbf6bbfd3e45908fda39dea85238ca24d5391327fb5433b168c18f9",
+  "pairs": [
+    {
+      "camera": "entry",
+      "reference": "图片/1ae8d0909e332106f60a9954d6d14272.jpg",
+      "render": "artifacts/v1/entry-cycles.png",
+      "comparison": "artifacts/v1/comparison-entry.png"
+    },
+    {
+      "camera": "desk",
+      "reference": "图片/0cc3e7e692eff9944854bc019b437893.jpg",
+      "render": "artifacts/v1/desk-cycles.png",
+      "comparison": "artifacts/v1/comparison-desk.png"
+    }
+  ],
+  "method": "Letterboxed side-by-side, no image deformation or pixel-error claim. Different viewpoints/exposure remain.",
+  "fixed": [
+    "Window blind slats were initially too open; changed to a closed orientation based on photos.",
+    "Checked exported physical dimensions rather than inferring size from screenshots.",
+    "Separated speaker and piano stands from manufacturer body dimensions.",
+    "Corrected source light direction conversion between Blender and Y-up.",
+    "Corrected piano keys being added above nominal body height."
+  ],
+  "remaining": [
+    "Collectibles and wall graphics not modeled.",
+    "Room height/window geometry and chair model unconfirmed.",
+    "Bedding shape is approximate and smoother than the reference.",
+    "Camera, illumination and colors are uncalibrated."
+  ]
+}

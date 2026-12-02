@@ -1,0 +1,36 @@
+{
+  "sourceIds": [
+    "ref.91fe9c2354eb6f58a3ad99c37aad79e1fdd9a6f39cbac4d5d8aa5b999c511a52",
+    "ref.595ddfbb01b816324f1807393e3fe9304735eaea153364558fe5ee8d2e790160",
+    "ref.a3465649bb1940e2084c1cc1f5259dc58193c86f5ea3f7ca8f8665626eec25af"
+  ],
+  "changedMeshes": [
+    "object.window-blinds",
+    "object.laptop",
+    "object.speaker-stand-south",
+    "object.speaker-stand-north",
+    "object.computer-keyboard",
+    "object.piano-stand"
+  ],
+  "changedPoses": [
+    "object.piano",
+    "object.music-rest",
+    "object.monitor",
+    "object.halo2",
+    "object.speaker-south",
+    "object.speaker-north",
+    "object.computer-keyboard",
+    "object.tablet"
+  ],
+  "blindDeltaFromV4ZM": -0.2,
+  "pianoBaseM": 0.48476900696754455,
+  "duvetTopM": 0.5878690120577812,
+  "pianoTopGapM": 0.02,
+  "laptopScreen": {
+    "diagonalIn": 15.6,
+    "widthM": 0.3453530908302314,
+    "heightM": 0.19426111359200515,
+    "ratio": "16:9"
+  },
+  "estimated": true
+}

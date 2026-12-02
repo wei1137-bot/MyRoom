@@ -1,0 +1,58 @@
+[
+  {
+    "name": "落地灯",
+    "maxAbsoluteError": 0.000012963176536963383,
+    "signal": 0.006149665710362971,
+    "relativeRmse": 0.00036150766409142606,
+    "passed": true,
+    "description": "64 GPU atlas readbacks versus CPU linear RGB basis sum; half-float rounding expected"
+  },
+  {
+    "name": "Halo 2 · 前方工作光",
+    "maxAbsoluteError": 0.000001554177475038103,
+    "signal": 0.00006042052771448011,
+    "relativeRmse": 0.00035931053901039296,
+    "passed": true,
+    "description": "64 GPU atlas readbacks versus CPU linear RGB basis sum; half-float rounding expected"
+  },
+  {
+    "name": "Halo 2 · 后方氛围光",
+    "maxAbsoluteError": 7.915618415498329e-7,
+    "signal": 0.00000824761599337083,
+    "relativeRmse": 0.0003898093999966528,
+    "passed": true,
+    "description": "64 GPU atlas readbacks versus CPU linear RGB basis sum; half-float rounding expected"
+  },
+  {
+    "name": "显示器出光",
+    "maxAbsoluteError": 0.000007546158664894359,
+    "signal": 0.0018417073022965102,
+    "relativeRmse": 0.00045116585809145326,
+    "passed": true,
+    "description": "64 GPU atlas readbacks versus CPU linear RGB basis sum; half-float rounding expected"
+  },
+  {
+    "name": "笔记本屏幕出光",
+    "maxAbsoluteError": 7.947472954077713e-7,
+    "signal": 0.000024920102562687078,
+    "relativeRmse": 0.00034095162542317737,
+    "passed": true,
+    "description": "64 GPU atlas readbacks versus CPU linear RGB basis sum; half-float rounding expected"
+  },
+  {
+    "name": "窗帘后的等效自然光",
+    "maxAbsoluteError": 0.00055895344899759,
+    "signal": 5.8090325288490625,
+    "relativeRmse": 0.00029226731986888103,
+    "passed": true,
+    "description": "64 GPU atlas readbacks versus CPU linear RGB basis sum; half-float rounding expected"
+  },
+  {
+    "name": "吊扇中心发光面（功能待确认）",
+    "maxAbsoluteError": 0.000011479857674311783,
+    "signal": 0.006354779642191212,
+    "relativeRmse": 0.0002852867062208632,
+    "passed": true,
+    "description": "64 GPU atlas readbacks versus CPU linear RGB basis sum; half-float rounding expected"
+  }
+]

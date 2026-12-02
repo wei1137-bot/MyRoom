@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-02T09:42:16.139Z",
+  "browser": "Codex in-app Chromium; one browser",
+  "objects": 43,
+  "photos": 62,
+  "checks": {
+    "storageView": true,
+    "confirmedDimensions": {
+      "IKEA BAGGEBO bookcase · 笔记本下方白柜": "模型外包 · 宽 / 高 / 深\n50.0 / 80.0 / 30.0 cm\n尺寸依据\n用户确认 BAGGEBO bookcase 宽50、深30、高80cm；局部轴 X/Y/Z=宽/高/深。",
+      "IKEA BAGGEBO glass door · 白色玻璃展示柜": "模型外包 · 宽 / 高 / 深\n34.0 / 116.0 / 30.0 cm\n尺寸依据\n用户确认型号，34×30×116cm；保留既有独立网格。",
+      "IKEA RÅSKOG 小推车 · 28×38×61 cm": "模型外包 · 宽 / 高 / 深\n38.0 / 61.0 / 28.0 cm\n尺寸依据\n用户确认型号与28×38×61cm；X宽38cm、Y高61cm、Z深28cm。"
+    },
+    "exteriorAutoCutaway": true,
+    "closedExteriorReproducesBlackShell": true,
+    "orbitDrags": 2,
+    "interiorRestoresShell": true,
+    "exteriorRaySelection": "白色被褥（褶皱近似）",
+    "cyclesImages": [
+      {
+        "height": 1080,
+        "src": "/generated/renders/v2/entry-cycles.png",
+        "width": 1440
+      },
+      {
+        "height": 1080,
+        "src": "/generated/renders/v2/overview-cycles.png",
+        "width": 1440
+      },
+      {
+        "height": 1080,
+        "src": "/generated/renders/v2/desk-cycles.png",
+        "width": 1440
+      }
+    ],
+    "mobile": {
+      "canvasWidth": 342,
+      "scrollWidth": 375,
+      "width": 390
+    }
+  },
+  "logs": [],
+  "limitations": [
+    "Positions/rotations still photo estimates",
+    "No full performance benchmark or cross-browser claim",
+    "Furniture contents remain unmodeled"
+  ]
+}

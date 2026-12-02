@@ -1,0 +1,33 @@
+{
+  "note": "Display-referred screenshot statistics, not photometric calibration or physical truth",
+  "images": {
+    "before-entry-matched": {
+      "width": 821,
+      "height": 619,
+      "meanDisplayLuma": 121.67992145260902,
+      "below8Percent": 13.258979258125262,
+      "above245Percent": 0.42758840532940834
+    },
+    "after-entry-matched": {
+      "width": 821,
+      "height": 619,
+      "meanDisplayLuma": 161.04477009008093,
+      "below8Percent": 0,
+      "above245Percent": 0.031090183176275436
+    },
+    "all-off": {
+      "width": 821,
+      "height": 619,
+      "meanDisplayLuma": 0.0004342432787156212,
+      "below8Percent": 99.99901613344379,
+      "above245Percent": 0
+    },
+    "warm-night": {
+      "width": 821,
+      "height": 619,
+      "meanDisplayLuma": 142.32226890091772,
+      "below8Percent": 0.003541919602360493,
+      "above245Percent": 0.017709598011802462
+    }
+  }
+}

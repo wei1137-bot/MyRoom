@@ -1,0 +1,192 @@
+{
+  "date": "2026-12-02",
+  "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "method": "5s windows; identical 942x619 buffer. Controlled 33ms active driver for 4.5s because embedded host RAF is throttled. GPU timestamp queries; CPU render submission plus scene updates reported separately in raw JSON. Not maximum FPS or measured process CPU/RSS/VRAM.",
+  "rows": [
+    {
+      "label": "转动视角",
+      "mode": "V2",
+      "cpuMedianMs": 3.1,
+      "cpuP95Ms": 6.5,
+      "gpuMedianMs": 31.358,
+      "gpuP95Ms": 47.077,
+      "drawCalls": 493,
+      "frames": 139,
+      "buffer": [
+        942,
+        619
+      ]
+    },
+    {
+      "label": "转动视角",
+      "mode": "V3 auto",
+      "cpuMedianMs": 1.5,
+      "cpuP95Ms": 2.8,
+      "gpuMedianMs": 4.329,
+      "gpuP95Ms": 32.141,
+      "drawCalls": 76,
+      "frames": 136,
+      "buffer": [
+        942,
+        619
+      ]
+    },
+    {
+      "label": "转动视角",
+      "mode": "V3 high",
+      "cpuMedianMs": 2.1,
+      "cpuP95Ms": 3.4,
+      "gpuMedianMs": 7.765,
+      "gpuP95Ms": 36.26,
+      "drawCalls": 146,
+      "frames": 137,
+      "buffer": [
+        942,
+        619
+      ]
+    },
+    {
+      "label": "转动视角",
+      "mode": "V3 eco",
+      "cpuMedianMs": 1.6,
+      "cpuP95Ms": 2.7,
+      "gpuMedianMs": 4.293,
+      "gpuP95Ms": 31.88,
+      "drawCalls": 76,
+      "frames": 137,
+      "buffer": [
+        942,
+        619
+      ]
+    },
+    {
+      "label": "调灯",
+      "mode": "V2",
+      "cpuMedianMs": 3.2,
+      "cpuP95Ms": 6.7,
+      "gpuMedianMs": 31.151,
+      "gpuP95Ms": 46.419,
+      "drawCalls": 511,
+      "frames": 141,
+      "buffer": [
+        942,
+        619
+      ]
+    },
+    {
+      "label": "调灯",
+      "mode": "V3 auto",
+      "cpuMedianMs": 1.4,
+      "cpuP95Ms": 2.5,
+      "gpuMedianMs": 7.243,
+      "gpuP95Ms": 34.296,
+      "drawCalls": 85,
+      "frames": 135,
+      "buffer": [
+        942,
+        619
+      ]
+    },
+    {
+      "label": "调灯",
+      "mode": "V3 high",
+      "cpuMedianMs": 2.1,
+      "cpuP95Ms": 3.8,
+      "gpuMedianMs": 10.879,
+      "gpuP95Ms": 34.003,
+      "drawCalls": 164,
+      "frames": 137,
+      "buffer": [
+        942,
+        619
+      ]
+    },
+    {
+      "label": "调灯",
+      "mode": "V3 eco",
+      "cpuMedianMs": 1.5,
+      "cpuP95Ms": 2.5,
+      "gpuMedianMs": 7.26,
+      "gpuP95Ms": 34.458,
+      "drawCalls": 85,
+      "frames": 136,
+      "buffer": [
+        942,
+        619
+      ]
+    },
+    {
+      "label": "移动物体",
+      "mode": "V2",
+      "cpuMedianMs": 3.3,
+      "cpuP95Ms": 6.4,
+      "gpuMedianMs": 31.067,
+      "gpuP95Ms": 47.234,
+      "drawCalls": 511,
+      "frames": 141,
+      "buffer": [
+        942,
+        619
+      ]
+    },
+    {
+      "label": "移动物体",
+      "mode": "V3 auto",
+      "cpuMedianMs": 1.8,
+      "cpuP95Ms": 3.5,
+      "gpuMedianMs": 8.982,
+      "gpuP95Ms": 31.486,
+      "drawCalls": 260,
+      "frames": 136,
+      "buffer": [
+        942,
+        619
+      ]
+    },
+    {
+      "label": "移动物体",
+      "mode": "V3 high",
+      "cpuMedianMs": 2.3,
+      "cpuP95Ms": 4.1,
+      "gpuMedianMs": 29.13,
+      "gpuP95Ms": 44.55,
+      "drawCalls": 339,
+      "frames": 137,
+      "buffer": [
+        942,
+        619
+      ]
+    },
+    {
+      "label": "移动物体",
+      "mode": "V3 eco",
+      "cpuMedianMs": 1.7,
+      "cpuP95Ms": 3,
+      "gpuMedianMs": 9.302,
+      "gpuP95Ms": 34.596,
+      "drawCalls": 260,
+      "frames": 136,
+      "buffer": [
+        942,
+        619
+      ]
+    }
+  ],
+  "idleFrames": 0,
+  "knownGpuComponentBudgetMiB": {
+    "before": 194.7,
+    "auto": 27.59,
+    "high": 45.59,
+    "note": "geometry buffer bytes + RGBA8/mip material estimate + shadow color/depth budget; excludes browser framebuffer, transmission targets, driver caches and program memory; not measured VRAM"
+  },
+  "assets": {
+    "originalMeshBytes": 17316752,
+    "uvMeshBytes": 19083772,
+    "optimizedMeshBytes": 7548748,
+    "triangles": 267548,
+    "maxBoundsErrorM": 0.000024657481611178866,
+    "encoding": "meshopt 16-bit position, 12-bit normals, 16-bit UV; lossless WebP; no simplification or object merging",
+    "optionalBasisBytes": 5608712
+  },
+  "timingNote": "Final visual QA also adjusted only shadow depth bias. Same geometry, texture dimensions, quality budgets and render passes as timing runs."
+}

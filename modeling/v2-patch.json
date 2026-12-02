@@ -1,0 +1,29 @@
+{
+  "version": "v2",
+  "baseScene": "data/archive/v1/scene.json",
+  "positions": {
+    "object.black-shelf": [0.18, 0, 2.837],
+    "object.white-cabinet": [0.18, 0, 2.407],
+    "object.clear-shelf": [0.47986, 0, 1.967],
+    "object.laptop": [0.24, 0.87, 1.98],
+    "object.laptop-riser": [0.21, 0.80, 1.98]
+  },
+  "yawDegrees": {"object.laptop": 90, "object.laptop-riser": 90},
+  "newCabinet": {
+    "id": "object.white-cabinet-near",
+    "label": "IKEA BAGGEBO bookcase · 笔记本下方白柜",
+    "size": [0.50, 0.80, 0.30],
+    "position": [0.18, 0, 1.967],
+    "yawDegrees": 90,
+    "notes": "外包为用户确认型号/标称尺寸；板厚、内部层高和精确摆位仍为估算。"
+  },
+  "trolleySize": [0.38, 0.61, 0.28],
+  "sources": [
+    "data/raw/2026-12-02-v2/75eccf93a3fca10435fc3959bae0bf41.jpg",
+    "data/raw/2026-12-02-v2/ae4a0838a538bdcc1ef0c8eb02cdae3a.jpg",
+    "data/raw/2026-12-02-v2/user-correction.txt",
+    "data/raw/2026-12-02-v2/user-furniture-confirmation.txt",
+    "data/raw/2026-12-02-v2/product-verification.json"
+  ],
+  "notes": "家具排列沿灰墙依次为电脑桌、50cm白柜、34cm玻璃柜、黑架；透明架贴在50cm白柜朝房间的一侧。只修正相关摆位，不改房间或其他家具。"
+}

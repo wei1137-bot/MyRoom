@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Contact sheet observations v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "reviewedAt", "reviewScope", "observations"],
+  "properties": {
+    "schemaVersion": {"const": "1.0.0"},
+    "reviewedAt": {"type": "string"},
+    "reviewScope": {"const": "contact-sheet-only"},
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "status", "sourceIds", "description", "limitations", "confirmedPhysicalProperties"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^observation\\.[a-z0-9.-]+$"},
+          "status": {"const": "observed"},
+          "sourceIds": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+          "description": {"type": "string", "minLength": 1},
+          "limitations": {"type": "string", "minLength": 1},
+          "confirmedPhysicalProperties": {"type": "array", "maxItems": 0}
+        }
+      }
+    }
+  }
+}

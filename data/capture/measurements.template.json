@@ -1,0 +1,12 @@
+{
+  "templateVersion": "1.0.0",
+  "isTemplate": true,
+  "batchId": null,
+  "measuredAtWithTimezone": null,
+  "instrument": {"name": null, "statedAccuracy": null},
+  "coordinateFrameNotes": null,
+  "readings": [
+    {"id": "fill-record-id", "targetLabel": null, "quantity": null, "fromPoint": null, "toPoint": null, "value": null, "unit": "mm", "repeatValues": [], "absoluteUncertainty": null, "evidenceFilename": null, "notes": null}
+  ],
+  "notes": "这是原始采集表而非 scene.json。填写真实起止点与误差，未知保持 null；入库时再换算为米并引用本文件的来源 ID。"
+}

@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-03",
+  "origin": "http://127.0.0.1:5178/",
+  "sceneClicks": [
+    [
+      590,
+      500
+    ],
+    [
+      785,
+      656
+    ]
+  ],
+  "members": [
+    "object.duvet",
+    "object.piano"
+  ],
+  "numericTranslation": {
+    "pianoX": 2.816,
+    "duvetX": 2.856,
+    "deltaM": 0.1
+  },
+  "restoredAfterReload": true,
+  "gizmoDrag": {
+    "from": [
+      659,
+      301
+    ],
+    "to": [
+      690,
+      301
+    ],
+    "duvetX": 3.0793,
+    "pianoX": 3.0393,
+    "relativeXM": 0.04
+  },
+  "dissolve": {
+    "pianoEditedX": 2.916,
+    "duvetXRemained": 3.0793
+  },
+  "draftRemovalClearsSelection": true,
+  "cancelDraft": true,
+  "firstPersonSelectionSwitchesToPan": true,
+  "consoleWarningsAndErrors": [],
+  "checks": {
+    "tests": 60,
+    "passed": 60,
+    "build": "passed"
+  },
+  "main5173StorageUntouched": true
+}

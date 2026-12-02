@@ -1,0 +1,11 @@
+{
+  "modelVersion": "v5",
+  "objects": 42,
+  "pianoBaseM": 0.48476900696754455,
+  "pianoTopGapAboveDuvetM": 0.02,
+  "laptopScreenIn": 15.6,
+  "controls": "Click WASD 平移, canvas focused; pressed W,W,D,D, output frame changed",
+  "panMeanAbsolutePixelDifference": 14.817508003754435,
+  "consoleErrors": [],
+  "oldMainOriginStorageUntouched": true
+}

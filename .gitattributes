@@ -1,0 +1,9 @@
+# Build manifests verify source files by SHA-256; preserve exact bytes on every OS.
+* -text
+*.blend binary
+*.glb binary
+*.exr binary
+*.bin binary
+*.png binary
+*.jpg binary
+*.webp binary

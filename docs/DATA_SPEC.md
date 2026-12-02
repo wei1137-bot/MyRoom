@@ -1,0 +1,96 @@
+# 数据规范 v1.0.0
+
+workspace新增可选objectGroups数组：{id,label,objectIds}，至少两成员，物体ID必须存在，每个物体只属一个组。它只定义虚拟刚体联动，不改变基准坐标/资产或隐式增加父变换。旧存档缺此字段视为无组合；当前保存/导入导出保留此字段；恢复跨模型时过滤已删除成员并丢弃单成员组。Schema版本保持1.0.0的可选字段扩展；旧版程序不保证识别新字段。
+
+V5事实场景与几何包新增版本，旧V4事实/几何清单保留在data/archive/v4。百叶向外（-Z）覆盖此前V4解释；15.6寸为用户确认。2cm琴面差、外退厘米数、音箱架高度与桌面设备位置仍estimated。Schema及workspace键保持；历史资产继续登记，旧存档仅叠加用户试摆，不回滚模型。
+
+## V4 局部修正与两类渲染派生分离
+
+本轮事实场景修订为V4、42对象；归档 `data/archive/v2/scene.json` 保留此前43对象及其照明输入。新增用户原话/方向确认2来源，旧98资产字节保持不变。删除虚构对象只作用于当前对象/关系，原垫高盒模型仍留在历史资产中。
+
+`data/runtime/manifest.json` 为当前几何压缩包的独立版本化清单，含稳定根节点、输入指纹、mesh SHA/bytes、三角形数/外包误差及构建源。`data/render-v3/manifest.json` 仍只描述V2实验光照，不覆盖或伪造其指纹。网页分别判断几何和光照有效性，因而新布局仍可加载压缩几何，同时明确拒绝旧烘焙。旧烘焙校验针对归档V2事实，当前几何校验针对最新事实，不能混同。
+
+双柜方向的定性确认由关系/来源记录表达；完整pose仍为estimated，因为绝对位置未测。桌边1.5cm、柜列约2cm、百叶10cm外凸/4cm上移均是建模数值，不能标confirmed。窗帘组合dimensions为GLB派生外包，不是用户确认的窗洞尺寸。Schema与workspace形状不变。
+
+## V3 渲染派生数据（不改变事实Schema版本）
+
+本轮 `data/scene.json` 和原登记资产不变。`data/render-v3/manifest.json` 为独立只读派生清单，其 `version:1` 是渲染清单版本，不是Scene schemaVersion。字段包括：mesh/path/bytes/sha256；atlasSize；逐灯diffuse/reflection的路径、尺寸约定、RGBM range和SHA；sourceScene；geometry（三角形数/最大外包误差）；derivation.sources（脚本、UV源、原/滤波EXR哈希）及采样/滤波说明。
+
+`inputSignature`以稳定ID排序，覆盖对象资产/位姿/材质、网格哈希、材质PBR属性和灯具几何/基础输出。开关、相对亮度和CCT属于可重组合权重，不改变几何传输。此指纹不代表物理事实已确认，也不能代替文件SHA或编辑后重烘焙。`validate:render`会核对源派生链；布局/材质更改前先保存新源版本，再生成新派生版本。
+
+主UV/颜色/法线是材质数据，次级UV/独立Lightmap是光照数据，不得混写。在线 `.rgbm.bin` 是gzip的原始数值RGBA，alpha为乘数而非透明度；不能预乘alpha或应用sRGB变换。实验Lightmap包含DIFFUSE直接+间接光，故不能同时叠加相同解析灯或环境diffuse IBL。详见 [渲染报告](RENDER_PERFORMANCE.md)。
+
+渲染质量/模式是当前浏览器显示设置，未新增到事实JSON；原workspace仍只存虚拟位姿和灯光覆盖，现有快照兼容性保持。实验资产不合格/失效时可回退动态PBR，不能更改真实布局来适配旧光照图。
+
+JSON Schema 为结构契约，`src/domain/validate.ts` 补充跨记录引用及物理语义。`src/domain/types.ts` 为 TypeScript 类型。三者变更须同步；不兼容变更增加 schemaVersion 并提供迁移，当前不接受其他版本的快照。
+
+## 单位与坐标
+
+- 主场景长度一律米；角度弧度；色温 K；光度必须显式标注 lm、cd、cd/m² 或 lx。原始测量可记 mm，但进入主场景时记录换算方法，不能只改单位标签。
+- 右手系，+Y 向上。原点应选可重复定位的墙地交点 C0，须提供照片和草图。当前原点为照片提出的窗墙/桌侧墙交点，状态 estimated；+X指向床侧墙，+Z从窗墙向门。尚未现场确认。建议站在 C0 面向室内时 +X 沿选定墙边向右，室内为 -Z；非矩形或不方便的房间可另定，但必须满足右手系，并在草图标注。
+- 位姿为 `positionM: [x,y,z]`，`quaternionXyzw: [x,y,z,w]`。四元数归一化。物体位姿相对房间根坐标，不存在隐式 parent 变换；关系表仅表达语义，不额外乘一次变换。
+- 物体尺寸 `dimensionsM` 为物体局部 X/Y/Z 轴的物理外包尺寸。它是验收约束，不是无条件将模型拉伸到这个尺寸的指令。GLB 以米导出、root scale 为 1；变形性缩放应烘入几何并记录。
+- Blender 原生 Z-up。若直接脚本写 Blender 坐标，约定 `(x_b,y_b,z_b)=(x,-z,y)`；用 glTF 导出器的轴转换回到 Y-up。不能同时手工绕轴再让导出器重复转换。M1 增加非对称标定资产的往返检查。
+- 边界不是一定为矩形。width/depth 是可选总体跨度，均可未知；墙轮廓、门窗和墙段在建模阶段用独立实体及 measurements 扩充，不能用三项尺寸伪装完整结构。
+
+## 属性级证据 Fact<T>
+
+```json
+{
+  "value": null,
+  "status": "unknown",
+  "sourceIds": [],
+  "uncertainty": null,
+  "method": "not-collected",
+  "notes": "等待实际测量"
+}
+```
+
+| 状态 | 含义 |
+| --- | --- |
+| unknown | 未采集或无法可靠推断，value 必须为 null |
+| observed | 从照片/文件直接观察到的属性；不等于物理测量或用户确认 |
+| estimated | 明确估算；必须记录依据、获取方法与绝对误差 |
+| measured | 工具测量；必须记录原始测量文件、方法与绝对误差 |
+| confirmed | 经核对接受的该属性；仍需来源与方法，不能抹掉原测量误差 |
+
+所有非空 Fact 必须有 sourceIds 和 method。不要使用没有校准含义的“95% 信心”代替误差。`uncertainty.absolute` 为非负绝对误差，`unit` 必填；它不是统计置信区间。数值尺寸使用 m，旋转使用 rad。向量当前用保守最大分量误差；Pose 混合位移与旋转，单一误差字段不够表达两者时在 notes 分列并创建独立 measurement，后续版本扩展协方差。不能以单个误差标量声称六自由度标定完整。
+
+confirmed 是证据核对状态，accepted 是模型验收进度，两者不同。当前代码仅防止“没有模型、位姿和尺寸”被标 accepted；图像相似度、细节、材质等仍须按阶段人工/工具验收并留下报告。不要把通过 schema 当作通过还原度验收。
+
+## 稳定 ID 与引用
+
+主场景和各类实体 ID 使用小写字母开头的 `a-z0-9_.-`，全局唯一，如 `object.desk-main`；命名本身不声明物体已确认。来源 ID 默认为 `ref.<完整SHA-256>`，内容变化产生新 ID。文档中的 12 位哈希只是人类阅读简称，机器外键必须用完整 ID。
+
+objects、lights、materials、assets、measurements、relationships、cameras、presets 和 issues 均独立列表。对象的 assetId 引用 mesh 运行资产，materialIds 引用材质记录。资产的 sourceIds 引用证据，derivedFrom 引用源资产；校验禁止悬空引用与派生循环。资产使用 `assets/` 内相对路径，不接受外部 URL、绝对路径、目录穿越或脚本地址。
+
+当前材料支持线性 baseColor、roughness、metalness、transmission、IOR 及纹理资产列表。V1 已登记独立纹理与哈希，具体通道、UV 和采样绑定保存在可编辑 .blend 和标准 glTF 材质中，由 GLTFLoader 读取；metadata 中的 baseColor 是未校准的代表色。**统一材质编辑器的通道/UV 契约、材质槽、PBR 扩展、可动层级和窗口太阳模型仍需扩展**，不能把目前少量字段当成完整材质网络。
+
+## 来源登记
+
+来源表记录原始路径、SHA-256、字节数、像素宽高、原始方向标记、缩略图、登记时间、实际拍摄时间、批次、灯光状态、核实进度。像素尺寸为原始编码尺寸，预览按 EXIF 自动转正。登记时间不是拍摄时间；capturedAt 无可靠证据时保持 null，即使文件日期可见也不自动代入。
+
+原始 EXIF 保留在照片本体中，M0 没有完整解析相机内参和曝光。相机/灯光日志需补齐；相机 FOV 和姿态也是有来源的 Fact。照片文件名和哈希不能用来推测拍摄次序或灯光组合。
+
+```powershell
+# 图片：复制到 图片/ 或 data/raw/<batch>/ 后登记
+npm.cmd run references:index
+# 非图片证据：先以新文件放进 data/raw/；不自动下载商品网页
+npm.cmd run source:register -- data/raw/<batch>/measurements.json measurement
+npm.cmd run source:register -- data/raw/<batch>/product-info.html product
+npm.cmd run validate
+```
+
+商品 URL、型号、访问日期、尺寸图和许可声明保存在本地证据文件中；登记的是该文件。URL 本身不是可复现的快照。照片去噪、裁切、去畸变、遮罩、去光照等均生成新派生文件，记录处理参数，不能覆盖原图。
+
+## 状态与更新
+
+`revision` 是单调递增的场景元数据修订号，updatedAt 为带时区 ISO 8601。浏览器 localStorage 只保存一个临时快照；导出的 JSON 不含图像/模型二进制，也不能脱离它引用的来源和资产独立复现。
+
+JSON 导入在完整结构与语义校验后替换内存；未注册来源会被拒绝。V1 浏览器额外核对快照中的 mesh ID、路径与 SHA-256 是否匹配本地可提供的版本，并在取回 GLB 二进制时再次校验内容。旧模型版本不能悄悄加载已被替换的文件。撤销历史、多快照库和工程侧编辑持久化仍未实现。
+
+## V1 的可选扩展字段
+
+本项目尚未发布稳定数据 API；在 1.0.0 预发布契约中增加了两个可选字段，M0 文件仍可通过通用校验。`room.outlineXZ` 是地面 X/Z 多边形的 Fact，不能用其代表实测完成；V1 用六点轮廓表达用户报告的门墙进深差。`workspace` 是虚拟方案覆盖，含 objectPoses 与 lightOverrides，不含来源状态。它们改变虚拟物体与灯光，不会改写 objects.pose、lights.output 或其他实物事实。
+
+当前编辑器保存物体和灯光方案；当前 Orbit 相机姿态不随快照保存。灯光组合预设已可应用，家具预设管理器和撤销历史仍待实现。可选字段并非允许任意附加属性；schema 继续使用 additionalProperties:false。

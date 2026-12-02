@@ -1,0 +1,50 @@
+[
+  {
+    "camera": "entry",
+    "positionBlender": [
+      1.100000023841858,
+      -3.1084001064300537,
+      1.4800000190734863
+    ],
+    "rotationBlenderEuler": [
+      1.3915884494781494,
+      5.355241583515635e-08,
+      -0.2841626703739166
+    ],
+    "seconds": 6.2,
+    "samples": 48,
+    "uncalibrated": true
+  },
+  {
+    "camera": "overview",
+    "positionBlender": [
+      5.75600004196167,
+      -5.896399974822998,
+      4.199999809265137
+    ],
+    "rotationBlenderEuler": [
+      1.0090192556381226,
+      -4.858493696247024e-08,
+      0.7828656435012817
+    ],
+    "seconds": 4.55,
+    "samples": 48,
+    "uncalibrated": true
+  },
+  {
+    "camera": "desk",
+    "positionBlender": [
+      1.899999976158142,
+      -1.2999999523162842,
+      1.399999976158142
+    ],
+    "rotationBlenderEuler": [
+      1.3523730039596558,
+      1.2102916002731945e-08,
+      1.3721914291381836
+    ],
+    "seconds": 5.94,
+    "samples": 48,
+    "uncalibrated": true
+  }
+]

@@ -1,0 +1,75 @@
+{
+  "version": "v5",
+  "baseScene": "assets/source/v4/room-v4.blend",
+  "blindMovedParts": [
+    "Blind pull cord",
+    "Blind slat 1",
+    "Blind slat 10",
+    "Blind slat 11",
+    "Blind slat 12",
+    "Blind slat 13",
+    "Blind slat 14",
+    "Blind slat 15",
+    "Blind slat 16",
+    "Blind slat 17",
+    "Blind slat 18",
+    "Blind slat 19",
+    "Blind slat 2",
+    "Blind slat 20",
+    "Blind slat 21",
+    "Blind slat 22",
+    "Blind slat 23",
+    "Blind slat 24",
+    "Blind slat 25",
+    "Blind slat 26",
+    "Blind slat 27",
+    "Blind slat 28",
+    "Blind slat 29",
+    "Blind slat 3",
+    "Blind slat 30",
+    "Blind slat 31",
+    "Blind slat 32",
+    "Blind slat 4",
+    "Blind slat 5",
+    "Blind slat 6",
+    "Blind slat 7",
+    "Blind slat 8",
+    "Blind slat 9",
+    "Ladder tape",
+    "Ladder tape.001",
+    "Ladder tape.002",
+    "White headrail"
+  ],
+  "objects": [
+    {
+      "id": "object.window-blinds",
+      "source": "assets/source/v5/window-blinds.blend",
+      "runtime": "assets/runtime/v5/window-blinds.glb"
+    },
+    {
+      "id": "object.laptop",
+      "source": "assets/source/v5/laptop.blend",
+      "runtime": "assets/runtime/v5/laptop.glb"
+    },
+    {
+      "id": "object.speaker-stand-south",
+      "source": "assets/source/v5/speaker-stand-south.blend",
+      "runtime": "assets/runtime/v5/speaker-stand-south.glb"
+    },
+    {
+      "id": "object.speaker-stand-north",
+      "source": "assets/source/v5/speaker-stand-north.blend",
+      "runtime": "assets/runtime/v5/speaker-stand-north.glb"
+    },
+    {
+      "id": "object.computer-keyboard",
+      "source": "assets/source/v5/computer-keyboard.blend",
+      "runtime": "assets/runtime/v5/computer-keyboard.glb"
+    },
+    {
+      "id": "object.piano-stand",
+      "source": "assets/source/v5/piano-stand.blend",
+      "runtime": "assets/runtime/v5/piano-stand.glb"
+    }
+  ]
+}

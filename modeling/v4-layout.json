@@ -1,0 +1,38 @@
+{
+  "sourceIds": [
+    "ref.4e009685d49bf63c339ebeb25b6b1c7bbaf2064e0118d7b6ba7fbb8e1ccc18ae",
+    "ref.ca5deec17fc14f7195b3129aecc9636c964e25b885aa649ba443f620a295aeb7"
+  ],
+  "deskWindowGapM": 0.015,
+  "deskShiftZM": -0.28500000000000003,
+  "blindRoomwardOffsetM": 0.1,
+  "blindUpwardOffsetM": 0.04,
+  "positionsEstimated": true,
+  "removedObjectId": "object.laptop-riser",
+  "changedMeshes": [
+    "object.white-cabinet-near",
+    "object.window-blinds"
+  ],
+  "changedPoses": [
+    "object.desk",
+    "object.chair",
+    "object.monitor",
+    "object.speaker-south",
+    "object.speaker-north",
+    "object.speaker-stand-south",
+    "object.speaker-stand-north",
+    "object.halo2",
+    "object.halo2-controller",
+    "object.computer-keyboard",
+    "object.mousepad",
+    "object.mouse",
+    "object.tablet",
+    "object.pegboard",
+    "object.white-cabinet-near",
+    "object.white-cabinet",
+    "object.black-shelf",
+    "object.clear-shelf",
+    "object.laptop"
+  ],
+  "notes": "白柜朝向用户确认；绝对位置、1.5/2cm名义间隙、10cm外凸与4cm上移均待实测。"
+}

@@ -1,0 +1,14 @@
+{
+  "objects": 42,
+  "assets": 116,
+  "originalAssetsUnchanged": 103,
+  "changedMeshes": [
+    "object.window-blinds",
+    "object.laptop",
+    "object.speaker-stand-south",
+    "object.speaker-stand-north",
+    "object.computer-keyboard",
+    "object.piano-stand"
+  ],
+  "sourceSceneSha256": "b96b1f39526c3936c22b106b778296599077eb2f2e036b0205d9fa59eeeeca82"
+}

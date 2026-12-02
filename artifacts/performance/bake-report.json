@@ -1,0 +1,351 @@
+{
+  "atlasSize": 1024,
+  "samples": 512,
+  "basis": "white-emitter linear RGB; fixed geometry/material RGB transport is channelwise linear",
+  "diffusePass": "DIRECT + INDIRECT, COLOR excluded; Three.js irradiance uses PI times baked radiance/albedo",
+  "worldStrength": 0,
+  "sourceScene": "assets/source/v2/room-v2.blend",
+  "sourceSceneSha256": "023b541a44875feddb8761055fbfedaca08299e3b015390a75334ba7c04e21fe",
+  "objects": [
+    {
+      "id": "object.floor",
+      "triangles": 20,
+      "vertices": 12
+    },
+    {
+      "id": "object.wall-west",
+      "triangles": 200,
+      "vertices": 104
+    },
+    {
+      "id": "object.wall-east",
+      "triangles": 200,
+      "vertices": 104
+    },
+    {
+      "id": "object.wall-window",
+      "triangles": 612,
+      "vertices": 320
+    },
+    {
+      "id": "object.wall-entry",
+      "triangles": 412,
+      "vertices": 216
+    },
+    {
+      "id": "object.wall-closet",
+      "triangles": 412,
+      "vertices": 216
+    },
+    {
+      "id": "object.wall-recess-return",
+      "triangles": 200,
+      "vertices": 104
+    },
+    {
+      "id": "object.ceiling",
+      "triangles": 20,
+      "vertices": 12
+    },
+    {
+      "id": "object.door-entry",
+      "triangles": 3856,
+      "vertices": 1968
+    },
+    {
+      "id": "object.door-closet",
+      "triangles": 3856,
+      "vertices": 1968
+    },
+    {
+      "id": "object.window-blinds",
+      "triangles": 7812,
+      "vertices": 3992
+    },
+    {
+      "id": "object.desk",
+      "triangles": 3652,
+      "vertices": 1868
+    },
+    {
+      "id": "object.bed-frame",
+      "triangles": 5264,
+      "vertices": 2688
+    },
+    {
+      "id": "object.mattress",
+      "triangles": 188,
+      "vertices": 96
+    },
+    {
+      "id": "object.duvet",
+      "triangles": 28320,
+      "vertices": 14162
+    },
+    {
+      "id": "object.chair",
+      "triangles": 26452,
+      "vertices": 13300
+    },
+    {
+      "id": "object.black-shelf",
+      "triangles": 5452,
+      "vertices": 2784
+    },
+    {
+      "id": "object.white-cabinet",
+      "triangles": 26864,
+      "vertices": 13754
+    },
+    {
+      "id": "object.clear-shelf",
+      "triangles": 1128,
+      "vertices": 576
+    },
+    {
+      "id": "object.trolley",
+      "triangles": 6772,
+      "vertices": 3760
+    },
+    {
+      "id": "object.monitor",
+      "triangles": 1382,
+      "vertices": 1112
+    },
+    {
+      "id": "object.speaker-south",
+      "triangles": 1312,
+      "vertices": 1140
+    },
+    {
+      "id": "object.speaker-north",
+      "triangles": 1312,
+      "vertices": 1140
+    },
+    {
+      "id": "object.speaker-stand-south",
+      "triangles": 612,
+      "vertices": 312
+    },
+    {
+      "id": "object.speaker-stand-north",
+      "triangles": 612,
+      "vertices": 312
+    },
+    {
+      "id": "object.halo2",
+      "triangles": 1708,
+      "vertices": 864
+    },
+    {
+      "id": "object.halo2-controller",
+      "triangles": 1648,
+      "vertices": 834
+    },
+    {
+      "id": "object.laptop",
+      "triangles": 13550,
+      "vertices": 6924
+    },
+    {
+      "id": "object.laptop-riser",
+      "triangles": 188,
+      "vertices": 96
+    },
+    {
+      "id": "object.computer-keyboard",
+      "triangles": 15416,
+      "vertices": 7872
+    },
+    {
+      "id": "object.mousepad",
+      "triangles": 188,
+      "vertices": 96
+    },
+    {
+      "id": "object.mouse",
+      "triangles": 1532,
+      "vertices": 778
+    },
+    {
+      "id": "object.tablet",
+      "triangles": 564,
+      "vertices": 288
+    },
+    {
+      "id": "object.pegboard",
+      "triangles": 19968,
+      "vertices": 10016
+    },
+    {
+      "id": "object.felt-board",
+      "triangles": 188,
+      "vertices": 96
+    },
+    {
+      "id": "object.piano",
+      "triangles": 65164,
+      "vertices": 34268
+    },
+    {
+      "id": "object.piano-stand",
+      "triangles": 2124,
+      "vertices": 1080
+    },
+    {
+      "id": "object.music-rest",
+      "triangles": 376,
+      "vertices": 192
+    },
+    {
+      "id": "object.piano-chair",
+      "triangles": 6320,
+      "vertices": 3204
+    },
+    {
+      "id": "object.floor-lamp",
+      "triangles": 2716,
+      "vertices": 1376
+    },
+    {
+      "id": "object.fan",
+      "triangles": 2772,
+      "vertices": 1402
+    },
+    {
+      "id": "object.ceiling-vent",
+      "triangles": 4888,
+      "vertices": 2496
+    },
+    {
+      "id": "object.white-cabinet-near",
+      "triangles": 1316,
+      "vertices": 672
+    }
+  ],
+  "lights": [
+    {
+      "id": "light.floor",
+      "diffuse": {
+        "path": "assets/runtime/lighting-v3/floor.png",
+        "range": 1,
+        "maxLinear": 0.24749062955379486,
+        "rgbmRmse": 6.035871138010407e-06
+      },
+      "reflection": {
+        "path": "assets/runtime/lighting-v3/floor-probe.png",
+        "range": 1,
+        "maxLinear": 0.18974952399730682,
+        "rgbmRmse": 1.1195167644473258e-05
+      },
+      "seconds": 32.22,
+      "filterRelativeRmse": 0.07001067698001862
+    },
+    {
+      "id": "light.halo-front",
+      "diffuse": {
+        "path": "assets/runtime/lighting-v3/halo-front.png",
+        "range": 1,
+        "maxLinear": 0.09795822203159332,
+        "rgbmRmse": 3.560413233572035e-06
+      },
+      "reflection": {
+        "path": "assets/runtime/lighting-v3/halo-front-probe.png",
+        "range": 1,
+        "maxLinear": 0.0511096827685833,
+        "rgbmRmse": 4.479898962017614e-06
+      },
+      "seconds": 31.51,
+      "filterRelativeRmse": 0.1319386214017868
+    },
+    {
+      "id": "light.halo-back",
+      "diffuse": {
+        "path": "assets/runtime/lighting-v3/halo-back.png",
+        "range": 1,
+        "maxLinear": 0.13426503539085388,
+        "rgbmRmse": 2.612244315969292e-06
+      },
+      "reflection": {
+        "path": "assets/runtime/lighting-v3/halo-back-probe.png",
+        "range": 1,
+        "maxLinear": 0.02836572751402855,
+        "rgbmRmse": 2.7416826924309134e-06
+      },
+      "seconds": 31.07,
+      "filterRelativeRmse": 0.04441254213452339
+    },
+    {
+      "id": "light.monitor",
+      "diffuse": {
+        "path": "assets/runtime/lighting-v3/monitor.png",
+        "range": 1,
+        "maxLinear": 0.38244932889938354,
+        "rgbmRmse": 6.518224381579785e-06
+      },
+      "reflection": {
+        "path": "assets/runtime/lighting-v3/monitor-probe.png",
+        "range": 1,
+        "maxLinear": 0.42203590273857117,
+        "rgbmRmse": 2.5287621610914357e-05
+      },
+      "seconds": 30.44,
+      "filterRelativeRmse": 0.11758137494325638
+    },
+    {
+      "id": "light.laptop",
+      "diffuse": {
+        "path": "assets/runtime/lighting-v3/laptop.png",
+        "range": 1,
+        "maxLinear": 0.2779705822467804,
+        "rgbmRmse": 3.5888817819795804e-06
+      },
+      "reflection": {
+        "path": "assets/runtime/lighting-v3/laptop-probe.png",
+        "range": 1,
+        "maxLinear": 0.3141515552997589,
+        "rgbmRmse": 1.0646847840689588e-05
+      },
+      "seconds": 30.38,
+      "filterRelativeRmse": 0.05664144083857536
+    },
+    {
+      "id": "light.window",
+      "diffuse": {
+        "path": "assets/runtime/lighting-v3/window.png",
+        "range": 1,
+        "maxLinear": 0.5389466285705566,
+        "rgbmRmse": 3.018980351043865e-05
+      },
+      "reflection": {
+        "path": "assets/runtime/lighting-v3/window-probe.png",
+        "range": 1,
+        "maxLinear": 0.14771203696727753,
+        "rgbmRmse": 2.3029488147585653e-05
+      },
+      "seconds": 32.05,
+      "filterRelativeRmse": 0.11101824045181274
+    },
+    {
+      "id": "light.fan",
+      "diffuse": {
+        "path": "assets/runtime/lighting-v3/fan.png",
+        "range": 1,
+        "maxLinear": 0.0405694879591465,
+        "rgbmRmse": 4.024690952064702e-06
+      },
+      "reflection": {
+        "path": "assets/runtime/lighting-v3/fan-probe.png",
+        "range": 1,
+        "maxLinear": 0.022732434794306755,
+        "rgbmRmse": 7.710850695730187e-06
+      },
+      "seconds": 32.02,
+      "filterRelativeRmse": 0.09638567268848419
+    }
+  ],
+  "filter": {
+    "method": "fixed linear Gaussian sigma1.4 texels radius4, normalized independently inside each UV chart >=100 texels; geometry and primary material maps untouched; all raw EXRs retained",
+    "coveredTexels": 310979
+  }
+}

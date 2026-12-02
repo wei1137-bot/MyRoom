@@ -1,0 +1,47 @@
+[
+  {
+    "label": "静止",
+    "durationMs": 5013.8,
+    "frames": 5,
+    "renderedFramesPerSecond": 1,
+    "cpuRenderMs": {
+      "p50": 6.6,
+      "p95": 7.9,
+      "total": 31.6
+    },
+    "frameIntervalMs": {
+      "p50": 1005.8,
+      "p95": 1006
+    },
+    "gpuRenderMs": {
+      "available": true,
+      "samples": 1,
+      "p50": 29.805,
+      "p95": 29.805
+    },
+    "sceneUpdateCpuTotalMs": 0,
+    "drawCalls": {
+      "p50": 511,
+      "p95": 511
+    },
+    "triangles": {
+      "p50": 1591102
+    },
+    "resources": {
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drawingBuffer": [
+        1073,
+        706
+      ],
+      "dpr": 1.1399999856948853,
+      "geometryCount": 150,
+      "geometryBufferMiB": 10.91,
+      "materialTextureCount": 20,
+      "materialTextureRgba8EstimateMiB": 23.79,
+      "allocatedTextureCount": 32,
+      "programCount": 15,
+      "jsHeapMiB": 34.82,
+      "estimateNote": "RGBA8/mips estimate excludes driver allocations and render targets; JS heap is Chromium-specific; not measured VRAM/RSS"
+    }
+  }
+]

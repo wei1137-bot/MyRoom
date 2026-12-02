@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-02T08:57:33.846Z",
+  "browser": "Codex in-app Chromium; one browser only",
+  "objects": 42,
+  "lights": 7,
+  "photos": 60,
+  "checks": {
+    "modelsLoaded": true,
+    "sixAxisEdit": {
+      "x": 0.4856,
+      "yaw": 85,
+      "pitch": 3,
+      "roll": 2
+    },
+    "snapshotRestoredThoseValues": true,
+    "resetToBaseline": true,
+    "independentHaloBackAndMonitor": true,
+    "brightnessPercent": 1,
+    "temperatureK": 2700,
+    "allOffVisuallyBlack": true,
+    "qualityFastHigh": true,
+    "fastStats": "91 FPS · 1,337,600 三角形 · 431 次绘制 · 快速实时",
+    "views": [
+      "entry",
+      "desk",
+      "overview",
+      "plan"
+    ],
+    "cyclesImages": [
+      1440,
+      1080,
+      3
+    ],
+    "referencePreview": true,
+    "jsonExport": {
+      "objects": 42,
+      "lights": 7,
+      "workspaceObjectPoses": 0
+    },
+    "invalidImportRejected": "导入失败，当前数据保持不变：Error: / must have required property 'schemaVersion' / must have required property 'id' / must have required property 'label' / must have required property 'revision' / must have required property 'updatedAt' / must have required property 'units' / must have required property 'referenceCatalog' / must have required property 'coordinateSystem' / must have required property 'room' / must have required property 'assets' / must have required property 'materials' / must have required pr",
+    "validImportRestored": true,
+    "firstPerson": {
+      "dragLookVisuallyChanged": true,
+      "wasdBeforeAfterScreenshots": true,
+      "escClearedCanvasFocus": true,
+      "implementation": "drag look, focused-canvas keyboard; no pointer-lock dependency"
+    },
+    "mobile": {
+      "canvasHeight": 430,
+      "canvasWidth": 342,
+      "scrollWidth": 375,
+      "width": 390
+    },
+    "viewportReset": true,
+    "baselineSavedAtEnd": true
+  },
+  "finalLogs": [],
+  "limitations": [
+    "No calibrated photo registration or quantitative photometric accuracy",
+    "No cross-browser compatibility claim",
+    "Frame rate is a transient observation, not a benchmark",
+    "Earlier pointer-lock prototype raised host Chromium errors; replaced and fresh-page final logs empty"
+  ]
+}

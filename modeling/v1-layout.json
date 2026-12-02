@@ -1,0 +1,975 @@
+{
+  "version": "room-v1.0",
+  "origin": "窗墙与桌侧灰墙的地面交点；由照片指定的临时基准，未做现场标定",
+  "room": {
+    "width": 3.556,
+    "depth": 3.7964,
+    "height": 2.44,
+    "uncertaintyM": 0.25,
+    "closetFrontZ": 3.2884,
+    "recessX": 1.28,
+    "widthUncertaintyM": 0.08,
+    "depthUncertaintyM": 0.15
+  },
+  "window": {
+    "left": 0.75,
+    "width": 1.83,
+    "bottom": 0.72,
+    "height": 1.45
+  },
+  "objects": [
+    {
+      "id": "floor",
+      "label": "地毯地面",
+      "recipe": "floor",
+      "category": "architecture",
+      "size": [
+        3.556,
+        0.035,
+        3.7964
+      ],
+      "position": [
+        1.778,
+        -0.035,
+        1.8982
+      ],
+      "material": "carpet",
+      "photos": [
+        7,
+        14,
+        58
+      ]
+    },
+    {
+      "id": "wall-west",
+      "label": "桌侧灰墙",
+      "recipe": "wall",
+      "category": "architecture",
+      "size": [
+        0.1,
+        2.44,
+        3.7964
+      ],
+      "position": [
+        -0.05,
+        0,
+        1.8982
+      ],
+      "material": "wall-gray",
+      "photos": [
+        8,
+        21,
+        38
+      ]
+    },
+    {
+      "id": "wall-east",
+      "label": "床侧浅灰墙",
+      "recipe": "wall",
+      "category": "architecture",
+      "size": [
+        0.1,
+        2.44,
+        3.2884
+      ],
+      "position": [
+        3.6060000000000003,
+        0,
+        1.6442
+      ],
+      "material": "wall-white",
+      "photos": [
+        7,
+        37,
+        52
+      ]
+    },
+    {
+      "id": "wall-window",
+      "label": "窗墙与开口",
+      "recipe": "window-wall",
+      "category": "architecture",
+      "size": [
+        3.556,
+        2.44,
+        0.1
+      ],
+      "position": [
+        1.778,
+        0,
+        -0.05
+      ],
+      "material": "wall-white",
+      "photos": [
+        7,
+        14,
+        44
+      ]
+    },
+    {
+      "id": "wall-entry",
+      "label": "入口凹进墙与门洞",
+      "recipe": "entry-wall",
+      "category": "architecture",
+      "size": [
+        1.28,
+        2.44,
+        0.1
+      ],
+      "position": [
+        0.64,
+        0,
+        3.8464
+      ],
+      "material": "wall-white",
+      "photos": [
+        20,
+        50
+      ]
+    },
+    {
+      "id": "wall-closet",
+      "label": "衣橱突出墙与门洞",
+      "recipe": "closet-wall",
+      "category": "architecture",
+      "size": [
+        2.276,
+        2.44,
+        0.1
+      ],
+      "position": [
+        2.418,
+        0,
+        3.3384
+      ],
+      "material": "wall-white",
+      "photos": [
+        20,
+        50
+      ]
+    },
+    {
+      "id": "wall-recess-return",
+      "label": "门边短墙",
+      "recipe": "wall",
+      "category": "architecture",
+      "size": [
+        0.1,
+        2.44,
+        0.508
+      ],
+      "position": [
+        1.23,
+        0,
+        3.5424
+      ],
+      "material": "wall-white",
+      "photos": [
+        20,
+        50
+      ]
+    },
+    {
+      "id": "ceiling",
+      "label": "天花板",
+      "recipe": "ceiling",
+      "category": "architecture",
+      "size": [
+        3.556,
+        0.04,
+        3.7964
+      ],
+      "position": [
+        1.778,
+        2.44,
+        1.8982
+      ],
+      "material": "wall-white",
+      "photos": [
+        40,
+        59
+      ]
+    },
+    {
+      "id": "door-entry",
+      "label": "入口黑色双嵌板门",
+      "recipe": "door",
+      "category": "architecture",
+      "size": [
+        0.9113999999999999,
+        2.04,
+        0.06
+      ],
+      "position": [
+        0.65,
+        0,
+        3.8064
+      ],
+      "yaw": 180,
+      "material": "black-paint",
+      "photos": [
+        20,
+        50
+      ]
+    },
+    {
+      "id": "door-closet",
+      "label": "衣橱黑色双嵌板门",
+      "recipe": "door",
+      "category": "architecture",
+      "size": [
+        0.9113999999999999,
+        2.04,
+        0.06
+      ],
+      "position": [
+        2.6260000000000003,
+        0,
+        3.2984
+      ],
+      "yaw": 180,
+      "material": "black-paint",
+      "photos": [
+        20,
+        50
+      ]
+    },
+    {
+      "id": "window-blinds",
+      "label": "窗框与百叶帘",
+      "recipe": "blinds",
+      "category": "architecture",
+      "size": [
+        1.9300000000000002,
+        1.53,
+        0.09
+      ],
+      "position": [
+        1.665,
+        0.68,
+        0.02
+      ],
+      "material": "blind-white",
+      "photos": [
+        2,
+        7,
+        44
+      ]
+    },
+    {
+      "id": "desk",
+      "label": "55 × 28 英寸升降桌",
+      "recipe": "desk",
+      "category": "furniture",
+      "size": [
+        1.397,
+        0.75,
+        0.7112
+      ],
+      "position": [
+        0.3856,
+        0,
+        0.9985
+      ],
+      "yaw": 90,
+      "material": "desk-wood",
+      "photos": [
+        4,
+        21,
+        25
+      ],
+      "known": [
+        "width",
+        "depth"
+      ]
+    },
+    {
+      "id": "bed-frame",
+      "label": "黑色储物床架与床头",
+      "recipe": "bed-frame",
+      "category": "furniture",
+      "size": [
+        1.56,
+        0.97,
+        2.08
+      ],
+      "position": [
+        2.7560000000000002,
+        0,
+        1.08
+      ],
+      "material": "black-paint",
+      "photos": [
+        7,
+        39,
+        52
+      ]
+    },
+    {
+      "id": "mattress",
+      "label": "床垫（约 1.5 × 2 m）",
+      "recipe": "mattress",
+      "category": "furniture",
+      "size": [
+        1.5,
+        0.23,
+        2
+      ],
+      "position": [
+        2.7560000000000002,
+        0.28,
+        1.08
+      ],
+      "material": "fabric-white",
+      "photos": [
+        7,
+        52
+      ],
+      "known": [
+        "width",
+        "depth"
+      ],
+      "approximate": true
+    },
+    {
+      "id": "duvet",
+      "label": "白色被褥（褶皱近似）",
+      "recipe": "duvet",
+      "category": "textile",
+      "size": [
+        1.68,
+        0.3,
+        2.08
+      ],
+      "position": [
+        2.7560000000000002,
+        0.47,
+        1.08
+      ],
+      "material": "fabric-white",
+      "photos": [
+        7,
+        37,
+        52
+      ]
+    },
+    {
+      "id": "chair",
+      "label": "Staples 网布椅（具体型号未确认）",
+      "recipe": "chair",
+      "category": "furniture",
+      "size": [
+        0.68,
+        1.2,
+        0.68
+      ],
+      "position": [
+        1.04,
+        0,
+        1
+      ],
+      "yaw": -90,
+      "material": "black-mesh",
+      "photos": [
+        4,
+        7,
+        14
+      ]
+    },
+    {
+      "id": "black-shelf",
+      "label": "黑色五层玻璃架",
+      "recipe": "black-shelf",
+      "category": "furniture",
+      "size": [
+        0.299974,
+        1.65989,
+        0.48006
+      ],
+      "position": [
+        0.18,
+        0,
+        2.49
+      ],
+      "material": "black-paint",
+      "photos": [
+        8,
+        21,
+        38
+      ],
+      "known": [
+        "width",
+        "height",
+        "depth"
+      ]
+    },
+    {
+      "id": "white-cabinet",
+      "label": "IKEA BAGGEBO 玻璃柜（候选）",
+      "recipe": "baggebo",
+      "category": "furniture",
+      "size": [
+        0.34,
+        1.16,
+        0.3
+      ],
+      "position": [
+        0.18,
+        0,
+        1.99
+      ],
+      "yaw": 90,
+      "material": "white-metal",
+      "photos": [
+        8,
+        19,
+        21
+      ],
+      "product": "ikea.baggebo.candidate"
+    },
+    {
+      "id": "clear-shelf",
+      "label": "透明双层架",
+      "recipe": "clear-shelf",
+      "category": "furniture",
+      "size": [
+        0.39878,
+        0.6096,
+        0.29972
+      ],
+      "position": [
+        0.91,
+        0,
+        1.88
+      ],
+      "yaw": 90,
+      "material": "acrylic",
+      "photos": [
+        4,
+        8,
+        17
+      ],
+      "known": [
+        "width",
+        "height",
+        "depth"
+      ]
+    },
+    {
+      "id": "trolley",
+      "label": "IKEA RÅSHULT 小推车（候选）",
+      "recipe": "trolley",
+      "category": "furniture",
+      "size": [
+        0.38,
+        0.65,
+        0.28
+      ],
+      "position": [
+        1.05,
+        0,
+        0.21
+      ],
+      "material": "white-metal",
+      "photos": [
+        7,
+        15
+      ],
+      "product": "ikea.rashult.candidate"
+    },
+    {
+      "id": "monitor",
+      "label": "27 英寸显示器（外壳估算）",
+      "recipe": "monitor",
+      "category": "electronics",
+      "size": [
+        0.615,
+        0.455,
+        0.21
+      ],
+      "position": [
+        0.41,
+        0.75,
+        0.96
+      ],
+      "yaw": 90,
+      "material": "black-plastic",
+      "photos": [
+        4,
+        21,
+        25
+      ],
+      "screenDiagonalIn": 27
+    },
+    {
+      "id": "speaker-south",
+      "label": "Sony SS-CS5M2 · 左声道",
+      "recipe": "speaker",
+      "category": "electronics",
+      "size": [
+        0.178,
+        0.335,
+        0.22
+      ],
+      "position": [
+        0.235,
+        0.88,
+        1.46
+      ],
+      "yaw": 90,
+      "material": "speaker-cloth",
+      "photos": [
+        4,
+        21,
+        25
+      ],
+      "product": "sony.sscs5m2"
+    },
+    {
+      "id": "speaker-north",
+      "label": "Sony SS-CS5M2 · 右声道",
+      "recipe": "speaker",
+      "category": "electronics",
+      "size": [
+        0.178,
+        0.335,
+        0.22
+      ],
+      "position": [
+        0.235,
+        0.88,
+        0.46
+      ],
+      "yaw": 90,
+      "material": "speaker-cloth",
+      "photos": [
+        4,
+        25
+      ],
+      "product": "sony.sscs5m2"
+    },
+    {
+      "id": "speaker-stand-south",
+      "label": "桌面音箱支架 · 左",
+      "recipe": "speaker-stand",
+      "category": "accessory",
+      "size": [
+        0.17,
+        0.13,
+        0.19
+      ],
+      "position": [
+        0.235,
+        0.75,
+        1.46
+      ],
+      "yaw": 90,
+      "material": "black-paint",
+      "photos": [
+        21,
+        25
+      ]
+    },
+    {
+      "id": "speaker-stand-north",
+      "label": "桌面音箱支架 · 右",
+      "recipe": "speaker-stand",
+      "category": "accessory",
+      "size": [
+        0.17,
+        0.13,
+        0.19
+      ],
+      "position": [
+        0.235,
+        0.75,
+        0.46
+      ],
+      "yaw": 90,
+      "material": "black-paint",
+      "photos": [
+        25
+      ]
+    },
+    {
+      "id": "halo2",
+      "label": "BenQ ScreenBar Halo 2 灯体",
+      "recipe": "halo2",
+      "category": "lighting-fixture",
+      "size": [
+        0.5,
+        0.109,
+        0.143
+      ],
+      "position": [
+        0.39,
+        1.115,
+        0.96
+      ],
+      "yaw": 90,
+      "material": "dark-metal",
+      "photos": [
+        4,
+        25
+      ],
+      "product": "benq.halo2"
+    },
+    {
+      "id": "halo2-controller",
+      "label": "BenQ Halo 2 无线控制器",
+      "recipe": "halo-controller",
+      "category": "electronics",
+      "size": [
+        0.074,
+        0.0395,
+        0.074
+      ],
+      "position": [
+        0.6,
+        0.75,
+        0.66
+      ],
+      "material": "dark-metal",
+      "photos": [
+        22,
+        25
+      ],
+      "product": "benq.halo2"
+    },
+    {
+      "id": "laptop",
+      "label": "左侧笔记本（型号未确认）",
+      "recipe": "laptop",
+      "category": "electronics",
+      "size": [
+        0.36,
+        0.27,
+        0.29
+      ],
+      "position": [
+        0.43,
+        0.82,
+        1.48
+      ],
+      "yaw": 65,
+      "material": "black-plastic",
+      "photos": [
+        4,
+        21,
+        25
+      ]
+    },
+    {
+      "id": "laptop-riser",
+      "label": "笔记本垫高盒",
+      "recipe": "riser",
+      "category": "accessory",
+      "size": [
+        0.34,
+        0.07,
+        0.24
+      ],
+      "position": [
+        0.42,
+        0.75,
+        1.49
+      ],
+      "yaw": 65,
+      "material": "cardboard",
+      "photos": [
+        25,
+        28
+      ]
+    },
+    {
+      "id": "computer-keyboard",
+      "label": "双色机械键盘",
+      "recipe": "computer-keyboard",
+      "category": "electronics",
+      "size": [
+        0.34,
+        0.035,
+        0.125
+      ],
+      "position": [
+        0.61,
+        0.75,
+        0.96
+      ],
+      "yaw": 90,
+      "material": "keycap-white",
+      "photos": [
+        22,
+        25,
+        43
+      ]
+    },
+    {
+      "id": "mousepad",
+      "label": "黑色桌垫",
+      "recipe": "pad",
+      "category": "accessory",
+      "size": [
+        0.34,
+        0.003,
+        0.24
+      ],
+      "position": [
+        0.59,
+        0.75,
+        0.46
+      ],
+      "yaw": 90,
+      "material": "black-mesh",
+      "photos": [
+        25
+      ]
+    },
+    {
+      "id": "mouse",
+      "label": "灰绿色鼠标",
+      "recipe": "mouse",
+      "category": "electronics",
+      "size": [
+        0.065,
+        0.038,
+        0.108
+      ],
+      "position": [
+        0.58,
+        0.754,
+        0.48
+      ],
+      "yaw": 90,
+      "material": "mouse-olive",
+      "photos": [
+        25
+      ]
+    },
+    {
+      "id": "tablet",
+      "label": "桌面平板与手写笔",
+      "recipe": "tablet",
+      "category": "electronics",
+      "size": [
+        0.26,
+        0.012,
+        0.18
+      ],
+      "position": [
+        0.66,
+        0.75,
+        1.28
+      ],
+      "yaw": 90,
+      "material": "black-plastic",
+      "photos": [
+        25
+      ]
+    },
+    {
+      "id": "pegboard",
+      "label": "22 × 22 英寸桌边洞洞板",
+      "recipe": "pegboard",
+      "category": "accessory",
+      "size": [
+        0.5588,
+        0.5588,
+        0.016
+      ],
+      "position": [
+        0.42,
+        0.75,
+        0.25
+      ],
+      "material": "white-metal",
+      "photos": [
+        25,
+        41
+      ],
+      "known": [
+        "width",
+        "height"
+      ]
+    },
+    {
+      "id": "felt-board",
+      "label": "35 × 18 英寸墙面毛毡板",
+      "recipe": "felt-board",
+      "category": "accessory",
+      "size": [
+        0.889,
+        0.4572,
+        0.018
+      ],
+      "position": [
+        3.5410000000000004,
+        1.25,
+        1
+      ],
+      "yaw": -90,
+      "material": "black-mesh",
+      "photos": [
+        11,
+        42,
+        52
+      ],
+      "known": [
+        "width",
+        "height"
+      ]
+    },
+    {
+      "id": "piano",
+      "label": "Roland FP-40 琴身",
+      "recipe": "piano",
+      "category": "electronics",
+      "size": [
+        1.307,
+        0.122,
+        0.332
+      ],
+      "position": [
+        2.716,
+        0.69,
+        2.34
+      ],
+      "material": "black-plastic",
+      "photos": [
+        47,
+        49,
+        56
+      ],
+      "product": "roland.fp40"
+    },
+    {
+      "id": "piano-stand",
+      "label": "钢琴 X 型支架",
+      "recipe": "piano-stand",
+      "category": "furniture",
+      "size": [
+        1.13,
+        0.69,
+        0.43
+      ],
+      "position": [
+        2.716,
+        0,
+        2.34
+      ],
+      "material": "black-paint",
+      "photos": [
+        47,
+        56
+      ]
+    },
+    {
+      "id": "music-rest",
+      "label": "钢琴谱架",
+      "recipe": "music-rest",
+      "category": "accessory",
+      "size": [
+        0.49,
+        0.25,
+        0.05
+      ],
+      "position": [
+        2.716,
+        0.812,
+        2.23
+      ],
+      "material": "black-plastic",
+      "photos": [
+        47,
+        49
+      ]
+    },
+    {
+      "id": "piano-chair",
+      "label": "钢琴旁灰色座椅",
+      "recipe": "piano-chair",
+      "category": "furniture",
+      "size": [
+        0.45,
+        0.86,
+        0.48
+      ],
+      "position": [
+        2.7260000000000004,
+        0,
+        2.96
+      ],
+      "yaw": 180,
+      "material": "fabric-gray",
+      "photos": [
+        12,
+        20,
+        47
+      ]
+    },
+    {
+      "id": "floor-lamp",
+      "label": "圆盘落地灯（型号未确认）",
+      "recipe": "floor-lamp",
+      "category": "lighting-fixture",
+      "size": [
+        0.26,
+        1.76,
+        0.26
+      ],
+      "position": [
+        3.386,
+        0,
+        2.88
+      ],
+      "material": "black-paint",
+      "photos": [
+        12,
+        20,
+        50
+      ]
+    },
+    {
+      "id": "fan",
+      "label": "四叶黑色吊扇",
+      "recipe": "fan",
+      "category": "electronics",
+      "size": [
+        1.27,
+        0.25,
+        1.27
+      ],
+      "position": [
+        1.778,
+        2.19,
+        1.65
+      ],
+      "material": "black-paint",
+      "photos": [
+        40,
+        59
+      ]
+    },
+    {
+      "id": "ceiling-vent",
+      "label": "天花板通风口",
+      "recipe": "vent",
+      "category": "architecture",
+      "size": [
+        0.3,
+        0.014,
+        0.16
+      ],
+      "position": [
+        1.565,
+        2.422,
+        0.36
+      ],
+      "material": "white-metal",
+      "photos": [
+        7,
+        40
+      ]
+    }
+  ]
+}

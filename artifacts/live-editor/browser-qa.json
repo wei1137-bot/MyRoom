@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-03",
+  "origin": "http://127.0.0.1:5177/",
+  "liveInput": {
+    "object": "object.desk",
+    "xM": 0.4856,
+    "yawDeg": 85,
+    "noApplyButton": true,
+    "inputFocusRetained": true,
+    "restoredAfterReload": true,
+    "invalidPartialInputPreservesLastPose": true
+  },
+  "expansion": {
+    "temperaturePreservedAfterPreset": true,
+    "otherLightsPreservedAfterPreset": true
+  },
+  "desktop": {
+    "height": 720,
+    "documentHeight": 720,
+    "viewerTop": 65.98,
+    "viewerBottom": 704.18,
+    "controlsTop": 65.98,
+    "controlsBottom": 704.18
+  },
+  "narrowScreen": {
+    "width": 390,
+    "height": 845,
+    "documentHeight": 845,
+    "scrollWidth": 390,
+    "viewerTop": 91.94,
+    "viewerBottom": 477.88,
+    "controlsTop": 485.87,
+    "controlsBottom": 836.75
+  },
+  "consoleErrors": [],
+  "checks": {
+    "tests": 54,
+    "passed": 54,
+    "build": "passed"
+  },
+  "mainOriginStorageUntouched": true
+}

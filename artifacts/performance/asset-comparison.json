@@ -1,0 +1,8 @@
+{
+  "originalMeshBytes": 17316752,
+  "uvMeshBytes": 19083772,
+  "optimizedMeshBytes": 7548748,
+  "triangles": 267548,
+  "maxBoundsErrorM": 0.000024657481611178866,
+  "encoding": "meshopt 16-bit position, 12-bit normals, 16-bit UV; lossless WebP; no simplification or object merging"
+}

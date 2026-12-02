@@ -1,0 +1,5705 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "room.personal",
+  "label": "个人房间 · 第一版（估算布局）",
+  "revision": 1,
+  "updatedAt": "2026-12-02T08:41:03.690Z",
+  "units": "m",
+  "referenceCatalog": "data/references/index.json",
+  "coordinateSystem": {
+    "handedness": "right",
+    "up": "+Y",
+    "rotation": "quaternion-xyzw",
+    "origin": {
+      "value": "窗墙与桌侧灰墙的地面交点；由照片指定的临时基准，未做现场标定",
+      "status": "estimated",
+      "sourceIds": [
+        "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+        "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+        "ref.eac604a3356fd2dfd8410af972da660b7499fee8a9770591df85b5813974f3f2",
+        "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859",
+        "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+      ],
+      "uncertainty": {
+        "absolute": 0.25,
+        "unit": "m"
+      },
+      "method": "photo-proposed-origin",
+      "notes": "用户已要求开始第一版；临时坐标基准不代表完成实测标定。"
+    },
+    "xDirection": "从窗墙/桌侧灰墙交点，沿窗墙指向床侧墙为 +X",
+    "zDirection": "从窗墙向门口为 +Z；与 +Y 向上组成右手系"
+  },
+  "room": {
+    "id": "room.shell",
+    "label": "用户尺寸约束的第一版房间外壳",
+    "widthM": {
+      "value": 3.556,
+      "status": "estimated",
+      "sourceIds": [
+        "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+      ],
+      "uncertainty": {
+        "absolute": 0.08,
+        "unit": "m"
+      },
+      "method": "user-approximate-width",
+      "notes": "用户报告约 140 in；误差范围是当前保守建模假设，不是用户报告的仪器精度。"
+    },
+    "depthM": {
+      "value": 3.7964,
+      "status": "estimated",
+      "sourceIds": [
+        "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+        "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+        "ref.eac604a3356fd2dfd8410af972da660b7499fee8a9770591df85b5813974f3f2",
+        "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859",
+        "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+      ],
+      "uncertainty": {
+        "absolute": 0.15,
+        "unit": "m"
+      },
+      "method": "derived-from-bed-frame-and-clearance",
+      "notes": "床架离窗墙约 0.04 m + 外长估计 2.08 m + 用户净距 46 in + 门墙进深差 20 in；不是直接实测总长。"
+    },
+    "heightM": {
+      "value": 2.44,
+      "status": "estimated",
+      "sourceIds": [
+        "ref.ca7e76a43792576ed6491805a6faec16d285665885ef11fe336b55af3a13c014",
+        "ref.e214f8e94ebbed1933aec1c237ca186dd00a35d57b30f99b697cdce96fcd2664",
+        "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+      ],
+      "uncertainty": {
+        "absolute": 0.15,
+        "unit": "m"
+      },
+      "method": "photo-ratio-fit",
+      "notes": ""
+    },
+    "outlineXZ": {
+      "value": [
+        [
+          0,
+          0
+        ],
+        [
+          3.556,
+          0
+        ],
+        [
+          3.556,
+          3.2884
+        ],
+        [
+          1.28,
+          3.2884
+        ],
+        [
+          1.28,
+          3.7964
+        ],
+        [
+          0,
+          3.7964
+        ]
+      ],
+      "status": "estimated",
+      "sourceIds": [
+        "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+        "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+        "ref.eac604a3356fd2dfd8410af972da660b7499fee8a9770591df85b5813974f3f2",
+        "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859",
+        "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+      ],
+      "uncertainty": {
+        "absolute": 0.15,
+        "unit": "m"
+      },
+      "method": "photo-topology-with-user-depth-step",
+      "notes": "纵向进深差按用户 20 in；突出部分的横向宽度仍从照片估计。"
+    },
+    "notes": "房宽采用用户约数；总长由床架估计和净距推算。门框外宽暂按每扇 41 in，层高和窗户仍为照片估计。"
+  },
+  "assets": [],
+  "materials": [
+    {
+      "id": "material.wall-gray",
+      "label": "wall-gray",
+      "baseColorLinear": {
+        "value": [
+          0.1878207722902346,
+          0.19806931954941637,
+          0.17144110072255403
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "linear-reflectance"
+        },
+        "method": "photo-estimated-reflectance",
+        "notes": "未做色卡/白平衡校准；不从照片提取房间阴影作为 base color。"
+      },
+      "roughness": {
+        "value": 0.88,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.15,
+          "unit": "1"
+        },
+        "method": "visual-material-estimate",
+        "notes": ""
+      },
+      "metalness": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "transmission": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "ior": {
+        "value": 1.5,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.07,
+          "unit": "1"
+        },
+        "method": "generic-material-prior",
+        "notes": "物理类别先验，非该实物实测。"
+      },
+      "textureAssetIds": [],
+      "notes": "第一版 PBR 近似，尚未做材质标定。"
+    },
+    {
+      "id": "material.wall-white",
+      "label": "wall-white",
+      "baseColorLinear": {
+        "value": [
+          0.6938717612856897,
+          0.6938717612856897,
+          0.6307571363387763
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "linear-reflectance"
+        },
+        "method": "photo-estimated-reflectance",
+        "notes": "未做色卡/白平衡校准；不从照片提取房间阴影作为 base color。"
+      },
+      "roughness": {
+        "value": 0.88,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.15,
+          "unit": "1"
+        },
+        "method": "visual-material-estimate",
+        "notes": ""
+      },
+      "metalness": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "transmission": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "ior": {
+        "value": 1.5,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.07,
+          "unit": "1"
+        },
+        "method": "generic-material-prior",
+        "notes": "物理类别先验，非该实物实测。"
+      },
+      "textureAssetIds": [],
+      "notes": "第一版 PBR 近似，尚未做材质标定。"
+    },
+    {
+      "id": "material.carpet",
+      "label": "carpet",
+      "baseColorLinear": {
+        "value": [
+          0.5028864580233624,
+          0.47353149613845735,
+          0.3813260114221238
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "linear-reflectance"
+        },
+        "method": "photo-estimated-reflectance",
+        "notes": "未做色卡/白平衡校准；不从照片提取房间阴影作为 base color。"
+      },
+      "roughness": {
+        "value": 1,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.15,
+          "unit": "1"
+        },
+        "method": "visual-material-estimate",
+        "notes": ""
+      },
+      "metalness": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "transmission": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "ior": {
+        "value": 1.5,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.07,
+          "unit": "1"
+        },
+        "method": "generic-material-prior",
+        "notes": "物理类别先验，非该实物实测。"
+      },
+      "textureAssetIds": [],
+      "notes": "第一版 PBR 近似，尚未做材质标定。"
+    },
+    {
+      "id": "material.black-paint",
+      "label": "black-paint",
+      "baseColorLinear": {
+        "value": [
+          0.00972121731707524,
+          0.010960094003125918,
+          0.011612245176281512
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "linear-reflectance"
+        },
+        "method": "photo-estimated-reflectance",
+        "notes": "未做色卡/白平衡校准；不从照片提取房间阴影作为 base color。"
+      },
+      "roughness": {
+        "value": 0.48,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.15,
+          "unit": "1"
+        },
+        "method": "visual-material-estimate",
+        "notes": ""
+      },
+      "metalness": {
+        "value": 0.05,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "transmission": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "ior": {
+        "value": 1.5,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.07,
+          "unit": "1"
+        },
+        "method": "generic-material-prior",
+        "notes": "物理类别先验，非该实物实测。"
+      },
+      "textureAssetIds": [],
+      "notes": "第一版 PBR 近似，尚未做材质标定。"
+    },
+    {
+      "id": "material.blind-white",
+      "label": "blind-white",
+      "baseColorLinear": {
+        "value": [
+          0.8387990117372213,
+          0.8307698767709715,
+          0.7681511472425808
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "linear-reflectance"
+        },
+        "method": "photo-estimated-reflectance",
+        "notes": "未做色卡/白平衡校准；不从照片提取房间阴影作为 base color。"
+      },
+      "roughness": {
+        "value": 0.6,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.15,
+          "unit": "1"
+        },
+        "method": "visual-material-estimate",
+        "notes": ""
+      },
+      "metalness": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "transmission": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "ior": {
+        "value": 1.5,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.07,
+          "unit": "1"
+        },
+        "method": "generic-material-prior",
+        "notes": "物理类别先验，非该实物实测。"
+      },
+      "textureAssetIds": [],
+      "notes": "第一版 PBR 近似，尚未做材质标定。"
+    },
+    {
+      "id": "material.desk-wood",
+      "label": "desk-wood",
+      "baseColorLinear": {
+        "value": [
+          0.450785782828426,
+          0.3277780980458375,
+          0.2501582847191642
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "linear-reflectance"
+        },
+        "method": "photo-estimated-reflectance",
+        "notes": "未做色卡/白平衡校准；不从照片提取房间阴影作为 base color。"
+      },
+      "roughness": {
+        "value": 0.63,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.15,
+          "unit": "1"
+        },
+        "method": "visual-material-estimate",
+        "notes": ""
+      },
+      "metalness": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "transmission": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "ior": {
+        "value": 1.5,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.07,
+          "unit": "1"
+        },
+        "method": "generic-material-prior",
+        "notes": "物理类别先验，非该实物实测。"
+      },
+      "textureAssetIds": [],
+      "notes": "第一版 PBR 近似，尚未做材质标定。"
+    },
+    {
+      "id": "material.fabric-white",
+      "label": "fabric-white",
+      "baseColorLinear": {
+        "value": [
+          0.8148465722120952,
+          0.8069522576650873,
+          0.7379104087672317
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "linear-reflectance"
+        },
+        "method": "photo-estimated-reflectance",
+        "notes": "未做色卡/白平衡校准；不从照片提取房间阴影作为 base color。"
+      },
+      "roughness": {
+        "value": 0.97,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.15,
+          "unit": "1"
+        },
+        "method": "visual-material-estimate",
+        "notes": ""
+      },
+      "metalness": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "transmission": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "ior": {
+        "value": 1.5,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.07,
+          "unit": "1"
+        },
+        "method": "generic-material-prior",
+        "notes": "物理类别先验，非该实物实测。"
+      },
+      "textureAssetIds": [],
+      "notes": "第一版 PBR 近似，尚未做材质标定。"
+    },
+    {
+      "id": "material.fabric-gray",
+      "label": "fabric-gray",
+      "baseColorLinear": {
+        "value": [
+          0.0865004620280852,
+          0.09084171117479915,
+          0.08021982030622662
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "linear-reflectance"
+        },
+        "method": "photo-estimated-reflectance",
+        "notes": "未做色卡/白平衡校准；不从照片提取房间阴影作为 base color。"
+      },
+      "roughness": {
+        "value": 0.95,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.15,
+          "unit": "1"
+        },
+        "method": "visual-material-estimate",
+        "notes": ""
+      },
+      "metalness": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "transmission": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "ior": {
+        "value": 1.5,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.07,
+          "unit": "1"
+        },
+        "method": "generic-material-prior",
+        "notes": "物理类别先验，非该实物实测。"
+      },
+      "textureAssetIds": [],
+      "notes": "第一版 PBR 近似，尚未做材质标定。"
+    },
+    {
+      "id": "material.black-mesh",
+      "label": "black-mesh",
+      "baseColorLinear": {
+        "value": [
+          0.008568125615105716,
+          0.010329823026364548,
+          0.010960094003125918
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "linear-reflectance"
+        },
+        "method": "photo-estimated-reflectance",
+        "notes": "未做色卡/白平衡校准；不从照片提取房间阴影作为 base color。"
+      },
+      "roughness": {
+        "value": 0.95,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.15,
+          "unit": "1"
+        },
+        "method": "visual-material-estimate",
+        "notes": ""
+      },
+      "metalness": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "transmission": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "ior": {
+        "value": 1.5,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.07,
+          "unit": "1"
+        },
+        "method": "generic-material-prior",
+        "notes": "物理类别先验，非该实物实测。"
+      },
+      "textureAssetIds": [],
+      "notes": "第一版 PBR 近似，尚未做材质标定。"
+    },
+    {
+      "id": "material.white-metal",
+      "label": "white-metal",
+      "baseColorLinear": {
+        "value": [
+          0.6938717612856897,
+          0.7230551289161951,
+          0.6653872982754769
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "linear-reflectance"
+        },
+        "method": "photo-estimated-reflectance",
+        "notes": "未做色卡/白平衡校准；不从照片提取房间阴影作为 base color。"
+      },
+      "roughness": {
+        "value": 0.47,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.15,
+          "unit": "1"
+        },
+        "method": "visual-material-estimate",
+        "notes": ""
+      },
+      "metalness": {
+        "value": 0.08,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "transmission": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "ior": {
+        "value": 1.5,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.07,
+          "unit": "1"
+        },
+        "method": "generic-material-prior",
+        "notes": "物理类别先验，非该实物实测。"
+      },
+      "textureAssetIds": [],
+      "notes": "第一版 PBR 近似，尚未做材质标定。"
+    },
+    {
+      "id": "material.glass",
+      "label": "glass",
+      "baseColorLinear": {
+        "value": [
+          0.8069522576650873,
+          0.8879231178794775,
+          0.8468732315065057
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "linear-reflectance"
+        },
+        "method": "photo-estimated-reflectance",
+        "notes": "未做色卡/白平衡校准；不从照片提取房间阴影作为 base color。"
+      },
+      "roughness": {
+        "value": 0.05,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.15,
+          "unit": "1"
+        },
+        "method": "visual-material-estimate",
+        "notes": ""
+      },
+      "metalness": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "transmission": {
+        "value": 0.97,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "ior": {
+        "value": 1.5,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.07,
+          "unit": "1"
+        },
+        "method": "generic-material-prior",
+        "notes": "物理类别先验，非该实物实测。"
+      },
+      "textureAssetIds": [],
+      "notes": "第一版 PBR 近似，尚未做材质标定。"
+    },
+    {
+      "id": "material.acrylic",
+      "label": "acrylic",
+      "baseColorLinear": {
+        "value": [
+          0.8387990117372213,
+          0.913098651791473,
+          0.9046611743890203
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "linear-reflectance"
+        },
+        "method": "photo-estimated-reflectance",
+        "notes": "未做色卡/白平衡校准；不从照片提取房间阴影作为 base color。"
+      },
+      "roughness": {
+        "value": 0.08,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.15,
+          "unit": "1"
+        },
+        "method": "visual-material-estimate",
+        "notes": ""
+      },
+      "metalness": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "transmission": {
+        "value": 0.92,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "ior": {
+        "value": 1.49,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.07,
+          "unit": "1"
+        },
+        "method": "generic-material-prior",
+        "notes": "物理类别先验，非该实物实测。"
+      },
+      "textureAssetIds": [],
+      "notes": "第一版 PBR 近似，尚未做材质标定。"
+    },
+    {
+      "id": "material.black-plastic",
+      "label": "black-plastic",
+      "baseColorLinear": {
+        "value": [
+          0.007499032040460618,
+          0.00972121731707524,
+          0.010329823026364548
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "linear-reflectance"
+        },
+        "method": "photo-estimated-reflectance",
+        "notes": "未做色卡/白平衡校准；不从照片提取房间阴影作为 base color。"
+      },
+      "roughness": {
+        "value": 0.45,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.15,
+          "unit": "1"
+        },
+        "method": "visual-material-estimate",
+        "notes": ""
+      },
+      "metalness": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "transmission": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "ior": {
+        "value": 1.5,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.07,
+          "unit": "1"
+        },
+        "method": "generic-material-prior",
+        "notes": "物理类别先验，非该实物实测。"
+      },
+      "textureAssetIds": [],
+      "notes": "第一版 PBR 近似，尚未做材质标定。"
+    },
+    {
+      "id": "material.speaker-cloth",
+      "label": "speaker-cloth",
+      "baseColorLinear": {
+        "value": [
+          0.007499032040460618,
+          0.008568125615105716,
+          0.00972121731707524
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "linear-reflectance"
+        },
+        "method": "photo-estimated-reflectance",
+        "notes": "未做色卡/白平衡校准；不从照片提取房间阴影作为 base color。"
+      },
+      "roughness": {
+        "value": 0.99,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.15,
+          "unit": "1"
+        },
+        "method": "visual-material-estimate",
+        "notes": ""
+      },
+      "metalness": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "transmission": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "ior": {
+        "value": 1.5,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.07,
+          "unit": "1"
+        },
+        "method": "generic-material-prior",
+        "notes": "物理类别先验，非该实物实测。"
+      },
+      "textureAssetIds": [],
+      "notes": "第一版 PBR 近似，尚未做材质标定。"
+    },
+    {
+      "id": "material.dark-metal",
+      "label": "dark-metal",
+      "baseColorLinear": {
+        "value": [
+          0.0343398068028541,
+          0.03954623527052923,
+          0.03954623527052923
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "linear-reflectance"
+        },
+        "method": "photo-estimated-reflectance",
+        "notes": "未做色卡/白平衡校准；不从照片提取房间阴影作为 base color。"
+      },
+      "roughness": {
+        "value": 0.33,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.15,
+          "unit": "1"
+        },
+        "method": "visual-material-estimate",
+        "notes": ""
+      },
+      "metalness": {
+        "value": 0.4,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "transmission": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "ior": {
+        "value": 1.5,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.07,
+          "unit": "1"
+        },
+        "method": "generic-material-prior",
+        "notes": "物理类别先验，非该实物实测。"
+      },
+      "textureAssetIds": [],
+      "notes": "第一版 PBR 近似，尚未做材质标定。"
+    },
+    {
+      "id": "material.cardboard",
+      "label": "cardboard",
+      "baseColorLinear": {
+        "value": [
+          0.5271151256969157,
+          0.3864294337766795,
+          0.2541520943200296
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "linear-reflectance"
+        },
+        "method": "photo-estimated-reflectance",
+        "notes": "未做色卡/白平衡校准；不从照片提取房间阴影作为 base color。"
+      },
+      "roughness": {
+        "value": 0.95,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.15,
+          "unit": "1"
+        },
+        "method": "visual-material-estimate",
+        "notes": ""
+      },
+      "metalness": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "transmission": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "ior": {
+        "value": 1.5,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.07,
+          "unit": "1"
+        },
+        "method": "generic-material-prior",
+        "notes": "物理类别先验，非该实物实测。"
+      },
+      "textureAssetIds": [],
+      "notes": "第一版 PBR 近似，尚未做材质标定。"
+    },
+    {
+      "id": "material.keycap-white",
+      "label": "keycap-white",
+      "baseColorLinear": {
+        "value": [
+          0.6583748172725346,
+          0.6583748172725346,
+          0.5972017883558645
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "linear-reflectance"
+        },
+        "method": "photo-estimated-reflectance",
+        "notes": "未做色卡/白平衡校准；不从照片提取房间阴影作为 base color。"
+      },
+      "roughness": {
+        "value": 0.58,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.15,
+          "unit": "1"
+        },
+        "method": "visual-material-estimate",
+        "notes": ""
+      },
+      "metalness": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "transmission": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "ior": {
+        "value": 1.5,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.07,
+          "unit": "1"
+        },
+        "method": "generic-material-prior",
+        "notes": "物理类别先验，非该实物实测。"
+      },
+      "textureAssetIds": [],
+      "notes": "第一版 PBR 近似，尚未做材质标定。"
+    },
+    {
+      "id": "material.keycap-purple",
+      "label": "keycap-purple",
+      "baseColorLinear": {
+        "value": [
+          0.16826940017946088,
+          0.17464740364527903,
+          0.2788942634659966
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "linear-reflectance"
+        },
+        "method": "photo-estimated-reflectance",
+        "notes": "未做色卡/白平衡校准；不从照片提取房间阴影作为 base color。"
+      },
+      "roughness": {
+        "value": 0.6,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.15,
+          "unit": "1"
+        },
+        "method": "visual-material-estimate",
+        "notes": ""
+      },
+      "metalness": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "transmission": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "ior": {
+        "value": 1.5,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.07,
+          "unit": "1"
+        },
+        "method": "generic-material-prior",
+        "notes": "物理类别先验，非该实物实测。"
+      },
+      "textureAssetIds": [],
+      "notes": "第一版 PBR 近似，尚未做材质标定。"
+    },
+    {
+      "id": "material.mouse-olive",
+      "label": "mouse-olive",
+      "baseColorLinear": {
+        "value": [
+          0.2874408377161099,
+          0.2788942634659966,
+          0.20155625378383743
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "linear-reflectance"
+        },
+        "method": "photo-estimated-reflectance",
+        "notes": "未做色卡/白平衡校准；不从照片提取房间阴影作为 base color。"
+      },
+      "roughness": {
+        "value": 0.72,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.15,
+          "unit": "1"
+        },
+        "method": "visual-material-estimate",
+        "notes": ""
+      },
+      "metalness": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "transmission": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "ior": {
+        "value": 1.5,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.07,
+          "unit": "1"
+        },
+        "method": "generic-material-prior",
+        "notes": "物理类别先验，非该实物实测。"
+      },
+      "textureAssetIds": [],
+      "notes": "第一版 PBR 近似，尚未做材质标定。"
+    },
+    {
+      "id": "material.rubber",
+      "label": "rubber",
+      "baseColorLinear": {
+        "value": [
+          0.004391442035325718,
+          0.005605391621829107,
+          0.0060488330203860696
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "linear-reflectance"
+        },
+        "method": "photo-estimated-reflectance",
+        "notes": "未做色卡/白平衡校准；不从照片提取房间阴影作为 base color。"
+      },
+      "roughness": {
+        "value": 0.95,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.15,
+          "unit": "1"
+        },
+        "method": "visual-material-estimate",
+        "notes": ""
+      },
+      "metalness": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "transmission": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "ior": {
+        "value": 1.5,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.07,
+          "unit": "1"
+        },
+        "method": "generic-material-prior",
+        "notes": "物理类别先验，非该实物实测。"
+      },
+      "textureAssetIds": [],
+      "notes": "第一版 PBR 近似，尚未做材质标定。"
+    },
+    {
+      "id": "material.chrome",
+      "label": "chrome",
+      "baseColorLinear": {
+        "value": [
+          0.18116424423948302,
+          0.20863687013464577,
+          0.21586050010324415
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "linear-reflectance"
+        },
+        "method": "photo-estimated-reflectance",
+        "notes": "未做色卡/白平衡校准；不从照片提取房间阴影作为 base color。"
+      },
+      "roughness": {
+        "value": 0.2,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.15,
+          "unit": "1"
+        },
+        "method": "visual-material-estimate",
+        "notes": ""
+      },
+      "metalness": {
+        "value": 0.8,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "transmission": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "method": "material-class-estimate",
+        "notes": ""
+      },
+      "ior": {
+        "value": 1.5,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33"
+        ],
+        "uncertainty": {
+          "absolute": 0.07,
+          "unit": "1"
+        },
+        "method": "generic-material-prior",
+        "notes": "物理类别先验，非该实物实测。"
+      },
+      "textureAssetIds": [],
+      "notes": "第一版 PBR 近似，尚未做材质标定。"
+    }
+  ],
+  "objects": [
+    {
+      "id": "object.floor",
+      "label": "地毯地面",
+      "category": "architecture",
+      "pose": {
+        "value": {
+          "positionM": [
+            1.778,
+            -0.035,
+            1.8982
+          ],
+          "quaternionXyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.df04ddfd0e2f1be06e1f23334fec20b0108c28d673c6da13bdc6713856d6c78b",
+          "ref.a566c81293c89742f606882363f74ba9275881af85f8e3c26400b1922db0addd",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.2,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          3.556,
+          0.035,
+          3.7964
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.df04ddfd0e2f1be06e1f23334fec20b0108c28d673c6da13bdc6713856d6c78b",
+          "ref.a566c81293c89742f606882363f74ba9275881af85f8e3c26400b1922db0addd",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "m"
+        },
+        "method": "mixed-nominal-and-photo-estimate",
+        "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.carpet"
+      ],
+      "modelingStatus": "draft",
+      "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+    },
+    {
+      "id": "object.wall-west",
+      "label": "桌侧灰墙",
+      "category": "architecture",
+      "pose": {
+        "value": {
+          "positionM": [
+            -0.05,
+            0,
+            1.8982
+          ],
+          "quaternionXyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33",
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+          "ref.880eba98f7d6a9af7d2f1d4804607a48f9188f5397170c74ab9cd82b055c2df2",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.2,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          0.1,
+          2.44,
+          3.7964
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33",
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+          "ref.880eba98f7d6a9af7d2f1d4804607a48f9188f5397170c74ab9cd82b055c2df2",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "m"
+        },
+        "method": "mixed-nominal-and-photo-estimate",
+        "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.wall-gray"
+      ],
+      "modelingStatus": "draft",
+      "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+    },
+    {
+      "id": "object.wall-east",
+      "label": "床侧浅灰墙",
+      "category": "architecture",
+      "pose": {
+        "value": {
+          "positionM": [
+            3.6060000000000003,
+            0,
+            1.6442
+          ],
+          "quaternionXyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.c21f1be31531a8a1e4fd0ae6c042b9034c1ed0129b818cfa6e301500c1984aae",
+          "ref.2497249e6ffc38cbb723e5d78c7323bd74272cfab25c6d87f06b5e979968429c",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.2,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          0.1,
+          2.44,
+          3.2884
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.c21f1be31531a8a1e4fd0ae6c042b9034c1ed0129b818cfa6e301500c1984aae",
+          "ref.2497249e6ffc38cbb723e5d78c7323bd74272cfab25c6d87f06b5e979968429c",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "m"
+        },
+        "method": "mixed-nominal-and-photo-estimate",
+        "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.wall-white"
+      ],
+      "modelingStatus": "draft",
+      "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+    },
+    {
+      "id": "object.wall-window",
+      "label": "窗墙与开口",
+      "category": "architecture",
+      "pose": {
+        "value": {
+          "positionM": [
+            1.778,
+            0,
+            -0.05
+          ],
+          "quaternionXyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.df04ddfd0e2f1be06e1f23334fec20b0108c28d673c6da13bdc6713856d6c78b",
+          "ref.895f0ba86608790983a05bcf7d78f92d7f927f5306ce27bf9b0439405b28eaa4",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.2,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          3.556,
+          2.44,
+          0.1
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.df04ddfd0e2f1be06e1f23334fec20b0108c28d673c6da13bdc6713856d6c78b",
+          "ref.895f0ba86608790983a05bcf7d78f92d7f927f5306ce27bf9b0439405b28eaa4",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "m"
+        },
+        "method": "mixed-nominal-and-photo-estimate",
+        "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.wall-white"
+      ],
+      "modelingStatus": "draft",
+      "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+    },
+    {
+      "id": "object.wall-entry",
+      "label": "入口凹进墙与门洞",
+      "category": "architecture",
+      "pose": {
+        "value": {
+          "positionM": [
+            0.64,
+            0,
+            3.8464
+          ],
+          "quaternionXyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.d36f4b40bebf4030e3c2681a3e96b22be9589ab9315d626988912c81c3b1bbbb",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.2,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          1.28,
+          2.44,
+          0.1
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.d36f4b40bebf4030e3c2681a3e96b22be9589ab9315d626988912c81c3b1bbbb",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "m"
+        },
+        "method": "mixed-nominal-and-photo-estimate",
+        "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.wall-white"
+      ],
+      "modelingStatus": "draft",
+      "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+    },
+    {
+      "id": "object.wall-closet",
+      "label": "衣橱突出墙与门洞",
+      "category": "architecture",
+      "pose": {
+        "value": {
+          "positionM": [
+            2.418,
+            0,
+            3.3384
+          ],
+          "quaternionXyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.d36f4b40bebf4030e3c2681a3e96b22be9589ab9315d626988912c81c3b1bbbb",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.2,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          2.276,
+          2.44,
+          0.1
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.d36f4b40bebf4030e3c2681a3e96b22be9589ab9315d626988912c81c3b1bbbb",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "m"
+        },
+        "method": "mixed-nominal-and-photo-estimate",
+        "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.wall-white"
+      ],
+      "modelingStatus": "draft",
+      "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+    },
+    {
+      "id": "object.wall-recess-return",
+      "label": "门边短墙",
+      "category": "architecture",
+      "pose": {
+        "value": {
+          "positionM": [
+            1.23,
+            0,
+            3.5424
+          ],
+          "quaternionXyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.d36f4b40bebf4030e3c2681a3e96b22be9589ab9315d626988912c81c3b1bbbb",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.2,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          0.1,
+          2.44,
+          0.508
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.d36f4b40bebf4030e3c2681a3e96b22be9589ab9315d626988912c81c3b1bbbb",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "m"
+        },
+        "method": "mixed-nominal-and-photo-estimate",
+        "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.wall-white"
+      ],
+      "modelingStatus": "draft",
+      "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+    },
+    {
+      "id": "object.ceiling",
+      "label": "天花板",
+      "category": "architecture",
+      "pose": {
+        "value": {
+          "positionM": [
+            1.778,
+            2.44,
+            1.8982
+          ],
+          "quaternionXyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.ca7e76a43792576ed6491805a6faec16d285665885ef11fe336b55af3a13c014",
+          "ref.e214f8e94ebbed1933aec1c237ca186dd00a35d57b30f99b697cdce96fcd2664",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.2,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          3.556,
+          0.04,
+          3.7964
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.ca7e76a43792576ed6491805a6faec16d285665885ef11fe336b55af3a13c014",
+          "ref.e214f8e94ebbed1933aec1c237ca186dd00a35d57b30f99b697cdce96fcd2664",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "m"
+        },
+        "method": "mixed-nominal-and-photo-estimate",
+        "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.wall-white"
+      ],
+      "modelingStatus": "draft",
+      "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+    },
+    {
+      "id": "object.door-entry",
+      "label": "入口黑色双嵌板门",
+      "category": "architecture",
+      "pose": {
+        "value": {
+          "positionM": [
+            0.65,
+            0,
+            3.8064
+          ],
+          "quaternionXyzw": [
+            0,
+            1,
+            0,
+            6.123233995736766e-17
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.d36f4b40bebf4030e3c2681a3e96b22be9589ab9315d626988912c81c3b1bbbb",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.2,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          0.9113999999999999,
+          2.04,
+          0.06
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.d36f4b40bebf4030e3c2681a3e96b22be9589ab9315d626988912c81c3b1bbbb",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "m"
+        },
+        "method": "mixed-nominal-and-photo-estimate",
+        "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.black-paint"
+      ],
+      "modelingStatus": "draft",
+      "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+    },
+    {
+      "id": "object.door-closet",
+      "label": "衣橱黑色双嵌板门",
+      "category": "architecture",
+      "pose": {
+        "value": {
+          "positionM": [
+            2.6260000000000003,
+            0,
+            3.2984
+          ],
+          "quaternionXyzw": [
+            0,
+            1,
+            0,
+            6.123233995736766e-17
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.d36f4b40bebf4030e3c2681a3e96b22be9589ab9315d626988912c81c3b1bbbb",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.2,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          0.9113999999999999,
+          2.04,
+          0.06
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.d36f4b40bebf4030e3c2681a3e96b22be9589ab9315d626988912c81c3b1bbbb",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "m"
+        },
+        "method": "mixed-nominal-and-photo-estimate",
+        "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.black-paint"
+      ],
+      "modelingStatus": "draft",
+      "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+    },
+    {
+      "id": "object.window-blinds",
+      "label": "窗框与百叶帘",
+      "category": "architecture",
+      "pose": {
+        "value": {
+          "positionM": [
+            1.665,
+            0.68,
+            0.02
+          ],
+          "quaternionXyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.e20e20b8e71d864f93bedcd9cc777d6f7186d598152d09ef4d7055a179cb9cc9",
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.895f0ba86608790983a05bcf7d78f92d7f927f5306ce27bf9b0439405b28eaa4",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.2,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          1.9300000000000002,
+          1.53,
+          0.09
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.e20e20b8e71d864f93bedcd9cc777d6f7186d598152d09ef4d7055a179cb9cc9",
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.895f0ba86608790983a05bcf7d78f92d7f927f5306ce27bf9b0439405b28eaa4",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "m"
+        },
+        "method": "mixed-nominal-and-photo-estimate",
+        "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.blind-white"
+      ],
+      "modelingStatus": "draft",
+      "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+    },
+    {
+      "id": "object.desk",
+      "label": "55 × 28 英寸升降桌",
+      "category": "furniture",
+      "pose": {
+        "value": {
+          "positionM": [
+            0.3856,
+            0,
+            0.9985
+          ],
+          "quaternionXyzw": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.1b1b8168240b96b1aafc465ad78f451e47da70e9c111e60c38612292044d5987",
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          1.397,
+          0.75,
+          0.7112
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.1b1b8168240b96b1aafc465ad78f451e47da70e9c111e60c38612292044d5987",
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "m"
+        },
+        "method": "mixed-nominal-and-photo-estimate",
+        "notes": "部分轴为用户标称值，其余轴为照片估算，详见单项 measurements。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.desk-wood"
+      ],
+      "modelingStatus": "draft",
+      "notes": "部分轴为用户标称值，其余轴为照片估算，详见单项 measurements。"
+    },
+    {
+      "id": "object.bed-frame",
+      "label": "黑色储物床架与床头",
+      "category": "furniture",
+      "pose": {
+        "value": {
+          "positionM": [
+            2.7560000000000002,
+            0,
+            1.08
+          ],
+          "quaternionXyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.439d8cd7454f2043ad2c2c171aebd208538177cbd36fe716e5e99b2e5e1ad7d6",
+          "ref.2497249e6ffc38cbb723e5d78c7323bd74272cfab25c6d87f06b5e979968429c",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          1.56,
+          0.97,
+          2.08
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.439d8cd7454f2043ad2c2c171aebd208538177cbd36fe716e5e99b2e5e1ad7d6",
+          "ref.2497249e6ffc38cbb723e5d78c7323bd74272cfab25c6d87f06b5e979968429c",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "m"
+        },
+        "method": "mixed-nominal-and-photo-estimate",
+        "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.black-paint"
+      ],
+      "modelingStatus": "draft",
+      "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+    },
+    {
+      "id": "object.mattress",
+      "label": "床垫（约 1.5 × 2 m）",
+      "category": "furniture",
+      "pose": {
+        "value": {
+          "positionM": [
+            2.7560000000000002,
+            0.28,
+            1.08
+          ],
+          "quaternionXyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.2497249e6ffc38cbb723e5d78c7323bd74272cfab25c6d87f06b5e979968429c",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          1.5,
+          0.23,
+          2
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.2497249e6ffc38cbb723e5d78c7323bd74272cfab25c6d87f06b5e979968429c",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "m"
+        },
+        "method": "mixed-nominal-and-photo-estimate",
+        "notes": "部分轴为用户标称值，其余轴为照片估算，详见单项 measurements。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.fabric-white"
+      ],
+      "modelingStatus": "draft",
+      "notes": "部分轴为用户标称值，其余轴为照片估算，详见单项 measurements。"
+    },
+    {
+      "id": "object.duvet",
+      "label": "白色被褥（褶皱近似）",
+      "category": "textile",
+      "pose": {
+        "value": {
+          "positionM": [
+            2.7560000000000002,
+            0.47,
+            1.08
+          ],
+          "quaternionXyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.c21f1be31531a8a1e4fd0ae6c042b9034c1ed0129b818cfa6e301500c1984aae",
+          "ref.2497249e6ffc38cbb723e5d78c7323bd74272cfab25c6d87f06b5e979968429c",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          1.68,
+          0.3,
+          2.08
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.c21f1be31531a8a1e4fd0ae6c042b9034c1ed0129b818cfa6e301500c1984aae",
+          "ref.2497249e6ffc38cbb723e5d78c7323bd74272cfab25c6d87f06b5e979968429c",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "m"
+        },
+        "method": "mixed-nominal-and-photo-estimate",
+        "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.fabric-white"
+      ],
+      "modelingStatus": "draft",
+      "notes": "褶皱是照片形态约束的确定性近似，不是摄影测量恢复。"
+    },
+    {
+      "id": "object.chair",
+      "label": "Staples 网布椅（具体型号未确认）",
+      "category": "furniture",
+      "pose": {
+        "value": {
+          "positionM": [
+            1.04,
+            0,
+            1
+          ],
+          "quaternionXyzw": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.1b1b8168240b96b1aafc465ad78f451e47da70e9c111e60c38612292044d5987",
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.df04ddfd0e2f1be06e1f23334fec20b0108c28d673c6da13bdc6713856d6c78b",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          0.68,
+          1.2,
+          0.68
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.1b1b8168240b96b1aafc465ad78f451e47da70e9c111e60c38612292044d5987",
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.df04ddfd0e2f1be06e1f23334fec20b0108c28d673c6da13bdc6713856d6c78b",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "m"
+        },
+        "method": "mixed-nominal-and-photo-estimate",
+        "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.black-mesh"
+      ],
+      "modelingStatus": "draft",
+      "notes": "仅确认 Staples 品牌；不冒称 Hyken 或 Dexley。"
+    },
+    {
+      "id": "object.black-shelf",
+      "label": "黑色五层玻璃架",
+      "category": "furniture",
+      "pose": {
+        "value": {
+          "positionM": [
+            0.18,
+            0,
+            2.49
+          ],
+          "quaternionXyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33",
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+          "ref.880eba98f7d6a9af7d2f1d4804607a48f9188f5397170c74ab9cd82b055c2df2",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          0.299974,
+          1.65989,
+          0.48006
+        ],
+        "status": "confirmed",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33",
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+          "ref.880eba98f7d6a9af7d2f1d4804607a48f9188f5397170c74ab9cd82b055c2df2",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": null,
+        "method": "user-or-manufacturer-nominal",
+        "notes": "严格保留用户 W=11.81 in、D=18.9 in、H=65.35 in；照片中的长边沿墙，模型开口朝 +X。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.black-paint"
+      ],
+      "modelingStatus": "draft",
+      "notes": "严格保留用户 W=11.81 in、D=18.9 in、H=65.35 in；照片中的长边沿墙，模型开口朝 +X。"
+    },
+    {
+      "id": "object.white-cabinet",
+      "label": "IKEA BAGGEBO 玻璃柜（候选）",
+      "category": "furniture",
+      "pose": {
+        "value": {
+          "positionM": [
+            0.18,
+            0,
+            1.99
+          ],
+          "quaternionXyzw": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33",
+          "ref.2b225c8c974e6ac125a971fbb7a7eff706ca3574ff21c918b2ddde92090eac9c",
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+          "ref.c6ee66db4cc661262128c9c03b45722c8a0a2cd6c784ec8a1b9c3967001a15a5",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          0.34,
+          1.16,
+          0.3
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33",
+          "ref.2b225c8c974e6ac125a971fbb7a7eff706ca3574ff21c918b2ddde92090eac9c",
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+          "ref.c6ee66db4cc661262128c9c03b45722c8a0a2cd6c784ec8a1b9c3967001a15a5",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.05,
+          "unit": "m"
+        },
+        "method": "mixed-nominal-and-photo-estimate",
+        "notes": "候选型号尺寸，不等于实物型号已确认。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.white-metal"
+      ],
+      "modelingStatus": "draft",
+      "notes": "候选型号尺寸，不等于实物型号已确认。"
+    },
+    {
+      "id": "object.clear-shelf",
+      "label": "透明双层架",
+      "category": "furniture",
+      "pose": {
+        "value": {
+          "positionM": [
+            0.91,
+            0,
+            1.88
+          ],
+          "quaternionXyzw": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.1b1b8168240b96b1aafc465ad78f451e47da70e9c111e60c38612292044d5987",
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33",
+          "ref.5c08825d3d6408d7acc722cce1570599f8fad05b9b249b2a263b05f7ba958bd7",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          0.39878,
+          0.6096,
+          0.29972
+        ],
+        "status": "confirmed",
+        "sourceIds": [
+          "ref.1b1b8168240b96b1aafc465ad78f451e47da70e9c111e60c38612292044d5987",
+          "ref.8ad0e27a8649139d2aa411c797093004c489e92f5c8067283060adcf7eacad33",
+          "ref.5c08825d3d6408d7acc722cce1570599f8fad05b9b249b2a263b05f7ba958bd7",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": null,
+        "method": "user-or-manufacturer-nominal",
+        "notes": "部分轴为用户标称值，其余轴为照片估算，详见单项 measurements。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.acrylic"
+      ],
+      "modelingStatus": "draft",
+      "notes": "部分轴为用户标称值，其余轴为照片估算，详见单项 measurements。"
+    },
+    {
+      "id": "object.trolley",
+      "label": "IKEA RÅSHULT 小推车（候选）",
+      "category": "furniture",
+      "pose": {
+        "value": {
+          "positionM": [
+            1.05,
+            0,
+            0.21
+          ],
+          "quaternionXyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.39b9d63c5f4d63b7cc3bfa768a3c2479969f9e7e1f13ca7299187a8ebee60128",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+          "ref.c6ee66db4cc661262128c9c03b45722c8a0a2cd6c784ec8a1b9c3967001a15a5",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          0.38,
+          0.65,
+          0.28
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.39b9d63c5f4d63b7cc3bfa768a3c2479969f9e7e1f13ca7299187a8ebee60128",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+          "ref.c6ee66db4cc661262128c9c03b45722c8a0a2cd6c784ec8a1b9c3967001a15a5",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.05,
+          "unit": "m"
+        },
+        "method": "mixed-nominal-and-photo-estimate",
+        "notes": "候选型号尺寸，不等于实物型号已确认。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.white-metal"
+      ],
+      "modelingStatus": "draft",
+      "notes": "候选型号尺寸，不等于实物型号已确认。"
+    },
+    {
+      "id": "object.monitor",
+      "label": "27 英寸显示器（外壳估算）",
+      "category": "electronics",
+      "pose": {
+        "value": {
+          "positionM": [
+            0.41,
+            0.75,
+            0.96
+          ],
+          "quaternionXyzw": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.1b1b8168240b96b1aafc465ad78f451e47da70e9c111e60c38612292044d5987",
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          0.615,
+          0.455,
+          0.21
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.1b1b8168240b96b1aafc465ad78f451e47da70e9c111e60c38612292044d5987",
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "m"
+        },
+        "method": "mixed-nominal-and-photo-estimate",
+        "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.black-plastic"
+      ],
+      "modelingStatus": "draft",
+      "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+    },
+    {
+      "id": "object.speaker-south",
+      "label": "Sony SS-CS5M2 · 左声道",
+      "category": "electronics",
+      "pose": {
+        "value": {
+          "positionM": [
+            0.235,
+            0.88,
+            1.46
+          ],
+          "quaternionXyzw": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.1b1b8168240b96b1aafc465ad78f451e47da70e9c111e60c38612292044d5987",
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+          "ref.c6ee66db4cc661262128c9c03b45722c8a0a2cd6c784ec8a1b9c3967001a15a5",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          0.178,
+          0.335,
+          0.22
+        ],
+        "status": "confirmed",
+        "sourceIds": [
+          "ref.1b1b8168240b96b1aafc465ad78f451e47da70e9c111e60c38612292044d5987",
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+          "ref.c6ee66db4cc661262128c9c03b45722c8a0a2cd6c784ec8a1b9c3967001a15a5",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": null,
+        "method": "user-or-manufacturer-nominal",
+        "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.speaker-cloth"
+      ],
+      "modelingStatus": "draft",
+      "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+    },
+    {
+      "id": "object.speaker-north",
+      "label": "Sony SS-CS5M2 · 右声道",
+      "category": "electronics",
+      "pose": {
+        "value": {
+          "positionM": [
+            0.235,
+            0.88,
+            0.46
+          ],
+          "quaternionXyzw": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.1b1b8168240b96b1aafc465ad78f451e47da70e9c111e60c38612292044d5987",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+          "ref.c6ee66db4cc661262128c9c03b45722c8a0a2cd6c784ec8a1b9c3967001a15a5",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          0.178,
+          0.335,
+          0.22
+        ],
+        "status": "confirmed",
+        "sourceIds": [
+          "ref.1b1b8168240b96b1aafc465ad78f451e47da70e9c111e60c38612292044d5987",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+          "ref.c6ee66db4cc661262128c9c03b45722c8a0a2cd6c784ec8a1b9c3967001a15a5",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": null,
+        "method": "user-or-manufacturer-nominal",
+        "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.speaker-cloth"
+      ],
+      "modelingStatus": "draft",
+      "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+    },
+    {
+      "id": "object.speaker-stand-south",
+      "label": "桌面音箱支架 · 左",
+      "category": "accessory",
+      "pose": {
+        "value": {
+          "positionM": [
+            0.235,
+            0.75,
+            1.46
+          ],
+          "quaternionXyzw": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          0.17,
+          0.13,
+          0.19
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "m"
+        },
+        "method": "mixed-nominal-and-photo-estimate",
+        "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.black-paint"
+      ],
+      "modelingStatus": "draft",
+      "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+    },
+    {
+      "id": "object.speaker-stand-north",
+      "label": "桌面音箱支架 · 右",
+      "category": "accessory",
+      "pose": {
+        "value": {
+          "positionM": [
+            0.235,
+            0.75,
+            0.46
+          ],
+          "quaternionXyzw": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          0.17,
+          0.13,
+          0.19
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "m"
+        },
+        "method": "mixed-nominal-and-photo-estimate",
+        "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.black-paint"
+      ],
+      "modelingStatus": "draft",
+      "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+    },
+    {
+      "id": "object.halo2",
+      "label": "BenQ ScreenBar Halo 2 灯体",
+      "category": "lighting-fixture",
+      "pose": {
+        "value": {
+          "positionM": [
+            0.39,
+            1.115,
+            0.96
+          ],
+          "quaternionXyzw": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.1b1b8168240b96b1aafc465ad78f451e47da70e9c111e60c38612292044d5987",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+          "ref.c6ee66db4cc661262128c9c03b45722c8a0a2cd6c784ec8a1b9c3967001a15a5",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          0.5,
+          0.109,
+          0.143
+        ],
+        "status": "confirmed",
+        "sourceIds": [
+          "ref.1b1b8168240b96b1aafc465ad78f451e47da70e9c111e60c38612292044d5987",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+          "ref.c6ee66db4cc661262128c9c03b45722c8a0a2cd6c784ec8a1b9c3967001a15a5",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": null,
+        "method": "user-or-manufacturer-nominal",
+        "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.dark-metal"
+      ],
+      "modelingStatus": "draft",
+      "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+    },
+    {
+      "id": "object.halo2-controller",
+      "label": "BenQ Halo 2 无线控制器",
+      "category": "electronics",
+      "pose": {
+        "value": {
+          "positionM": [
+            0.6,
+            0.75,
+            0.66
+          ],
+          "quaternionXyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.06a06d6090a6b087a738b08db41e533b4cef008dfc2d1d9f8cbd8a5b953e6928",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+          "ref.c6ee66db4cc661262128c9c03b45722c8a0a2cd6c784ec8a1b9c3967001a15a5",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          0.074,
+          0.0395,
+          0.074
+        ],
+        "status": "confirmed",
+        "sourceIds": [
+          "ref.06a06d6090a6b087a738b08db41e533b4cef008dfc2d1d9f8cbd8a5b953e6928",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+          "ref.c6ee66db4cc661262128c9c03b45722c8a0a2cd6c784ec8a1b9c3967001a15a5",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": null,
+        "method": "user-or-manufacturer-nominal",
+        "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.dark-metal"
+      ],
+      "modelingStatus": "draft",
+      "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+    },
+    {
+      "id": "object.laptop",
+      "label": "左侧笔记本（型号未确认）",
+      "category": "electronics",
+      "pose": {
+        "value": {
+          "positionM": [
+            0.43,
+            0.82,
+            1.48
+          ],
+          "quaternionXyzw": [
+            0,
+            0.5372996083468239,
+            0,
+            0.8433914458128857
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.1b1b8168240b96b1aafc465ad78f451e47da70e9c111e60c38612292044d5987",
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          0.36,
+          0.27,
+          0.29
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.1b1b8168240b96b1aafc465ad78f451e47da70e9c111e60c38612292044d5987",
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "m"
+        },
+        "method": "mixed-nominal-and-photo-estimate",
+        "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.black-plastic"
+      ],
+      "modelingStatus": "draft",
+      "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+    },
+    {
+      "id": "object.laptop-riser",
+      "label": "笔记本垫高盒",
+      "category": "accessory",
+      "pose": {
+        "value": {
+          "positionM": [
+            0.42,
+            0.75,
+            1.49
+          ],
+          "quaternionXyzw": [
+            0,
+            0.5372996083468239,
+            0,
+            0.8433914458128857
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.99b32018451f0a5cfa56ca4ed0415929e60174785c2b384727c4cf0f067ba950",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          0.34,
+          0.07,
+          0.24
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.99b32018451f0a5cfa56ca4ed0415929e60174785c2b384727c4cf0f067ba950",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "m"
+        },
+        "method": "mixed-nominal-and-photo-estimate",
+        "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.cardboard"
+      ],
+      "modelingStatus": "draft",
+      "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+    },
+    {
+      "id": "object.computer-keyboard",
+      "label": "双色机械键盘",
+      "category": "electronics",
+      "pose": {
+        "value": {
+          "positionM": [
+            0.61,
+            0.75,
+            0.96
+          ],
+          "quaternionXyzw": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.06a06d6090a6b087a738b08db41e533b4cef008dfc2d1d9f8cbd8a5b953e6928",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.e832f075654040b9c4c80a56fb191cc942d66bfbe1518d77c672c644fc5f23ad",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          0.34,
+          0.035,
+          0.125
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.06a06d6090a6b087a738b08db41e533b4cef008dfc2d1d9f8cbd8a5b953e6928",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.e832f075654040b9c4c80a56fb191cc942d66bfbe1518d77c672c644fc5f23ad",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "m"
+        },
+        "method": "mixed-nominal-and-photo-estimate",
+        "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.keycap-white"
+      ],
+      "modelingStatus": "draft",
+      "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+    },
+    {
+      "id": "object.mousepad",
+      "label": "黑色桌垫",
+      "category": "accessory",
+      "pose": {
+        "value": {
+          "positionM": [
+            0.59,
+            0.75,
+            0.46
+          ],
+          "quaternionXyzw": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          0.34,
+          0.003,
+          0.24
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "m"
+        },
+        "method": "mixed-nominal-and-photo-estimate",
+        "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.black-mesh"
+      ],
+      "modelingStatus": "draft",
+      "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+    },
+    {
+      "id": "object.mouse",
+      "label": "灰绿色鼠标",
+      "category": "electronics",
+      "pose": {
+        "value": {
+          "positionM": [
+            0.58,
+            0.754,
+            0.48
+          ],
+          "quaternionXyzw": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          0.065,
+          0.038,
+          0.108
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "m"
+        },
+        "method": "mixed-nominal-and-photo-estimate",
+        "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.mouse-olive"
+      ],
+      "modelingStatus": "draft",
+      "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+    },
+    {
+      "id": "object.tablet",
+      "label": "桌面平板与手写笔",
+      "category": "electronics",
+      "pose": {
+        "value": {
+          "positionM": [
+            0.66,
+            0.75,
+            1.28
+          ],
+          "quaternionXyzw": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          0.26,
+          0.012,
+          0.18
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "m"
+        },
+        "method": "mixed-nominal-and-photo-estimate",
+        "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.black-plastic"
+      ],
+      "modelingStatus": "draft",
+      "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+    },
+    {
+      "id": "object.pegboard",
+      "label": "22 × 22 英寸桌边洞洞板",
+      "category": "accessory",
+      "pose": {
+        "value": {
+          "positionM": [
+            0.42,
+            0.75,
+            0.25
+          ],
+          "quaternionXyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.24b34b49f2bbb61f2b192d2187543cc12989e4ca84f798c4f38f5ac82824ed7e",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          0.5588,
+          0.5588,
+          0.016
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.24b34b49f2bbb61f2b192d2187543cc12989e4ca84f798c4f38f5ac82824ed7e",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "m"
+        },
+        "method": "mixed-nominal-and-photo-estimate",
+        "notes": "部分轴为用户标称值，其余轴为照片估算，详见单项 measurements。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.white-metal"
+      ],
+      "modelingStatus": "draft",
+      "notes": "部分轴为用户标称值，其余轴为照片估算，详见单项 measurements。"
+    },
+    {
+      "id": "object.felt-board",
+      "label": "35 × 18 英寸墙面毛毡板",
+      "category": "accessory",
+      "pose": {
+        "value": {
+          "positionM": [
+            3.5410000000000004,
+            1.25,
+            1
+          ],
+          "quaternionXyzw": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.0be4c7e50087a3e713e9048d75455ffbc1e1e8269fcf225f9d8ca74a10f6a636",
+          "ref.b06b3689d192af22e42cf1df83923cd863f8bd0e47d197a6f8901ae3ec4a998c",
+          "ref.2497249e6ffc38cbb723e5d78c7323bd74272cfab25c6d87f06b5e979968429c",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          0.889,
+          0.4572,
+          0.018
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.0be4c7e50087a3e713e9048d75455ffbc1e1e8269fcf225f9d8ca74a10f6a636",
+          "ref.b06b3689d192af22e42cf1df83923cd863f8bd0e47d197a6f8901ae3ec4a998c",
+          "ref.2497249e6ffc38cbb723e5d78c7323bd74272cfab25c6d87f06b5e979968429c",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "m"
+        },
+        "method": "mixed-nominal-and-photo-estimate",
+        "notes": "部分轴为用户标称值，其余轴为照片估算，详见单项 measurements。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.black-mesh"
+      ],
+      "modelingStatus": "draft",
+      "notes": "部分轴为用户标称值，其余轴为照片估算，详见单项 measurements。"
+    },
+    {
+      "id": "object.piano",
+      "label": "Roland FP-40 琴身",
+      "category": "electronics",
+      "pose": {
+        "value": {
+          "positionM": [
+            2.716,
+            0.69,
+            2.34
+          ],
+          "quaternionXyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.eb68667a4b0deed7a8b7051a6295917747af258570d8542b4bf286c924608087",
+          "ref.5d240368f12f4c468658a19edebc64d50580c6f6e9a1fc7868dbcc70d3f6a9ca",
+          "ref.647eead17391ba65a3224113a2b1a8b630ee56ba3ad4b4fd5359ecd43273e65c",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+          "ref.c6ee66db4cc661262128c9c03b45722c8a0a2cd6c784ec8a1b9c3967001a15a5",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          1.307,
+          0.122,
+          0.332
+        ],
+        "status": "confirmed",
+        "sourceIds": [
+          "ref.eb68667a4b0deed7a8b7051a6295917747af258570d8542b4bf286c924608087",
+          "ref.5d240368f12f4c468658a19edebc64d50580c6f6e9a1fc7868dbcc70d3f6a9ca",
+          "ref.647eead17391ba65a3224113a2b1a8b630ee56ba3ad4b4fd5359ecd43273e65c",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+          "ref.c6ee66db4cc661262128c9c03b45722c8a0a2cd6c784ec8a1b9c3967001a15a5",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": null,
+        "method": "user-or-manufacturer-nominal",
+        "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.black-plastic"
+      ],
+      "modelingStatus": "draft",
+      "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+    },
+    {
+      "id": "object.piano-stand",
+      "label": "钢琴 X 型支架",
+      "category": "furniture",
+      "pose": {
+        "value": {
+          "positionM": [
+            2.716,
+            0,
+            2.34
+          ],
+          "quaternionXyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.eb68667a4b0deed7a8b7051a6295917747af258570d8542b4bf286c924608087",
+          "ref.647eead17391ba65a3224113a2b1a8b630ee56ba3ad4b4fd5359ecd43273e65c",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          1.13,
+          0.69,
+          0.43
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.eb68667a4b0deed7a8b7051a6295917747af258570d8542b4bf286c924608087",
+          "ref.647eead17391ba65a3224113a2b1a8b630ee56ba3ad4b4fd5359ecd43273e65c",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "m"
+        },
+        "method": "mixed-nominal-and-photo-estimate",
+        "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.black-paint"
+      ],
+      "modelingStatus": "draft",
+      "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+    },
+    {
+      "id": "object.music-rest",
+      "label": "钢琴谱架",
+      "category": "accessory",
+      "pose": {
+        "value": {
+          "positionM": [
+            2.716,
+            0.812,
+            2.23
+          ],
+          "quaternionXyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.eb68667a4b0deed7a8b7051a6295917747af258570d8542b4bf286c924608087",
+          "ref.5d240368f12f4c468658a19edebc64d50580c6f6e9a1fc7868dbcc70d3f6a9ca",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          0.49,
+          0.25,
+          0.05
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.eb68667a4b0deed7a8b7051a6295917747af258570d8542b4bf286c924608087",
+          "ref.5d240368f12f4c468658a19edebc64d50580c6f6e9a1fc7868dbcc70d3f6a9ca",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "m"
+        },
+        "method": "mixed-nominal-and-photo-estimate",
+        "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.black-plastic"
+      ],
+      "modelingStatus": "draft",
+      "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+    },
+    {
+      "id": "object.piano-chair",
+      "label": "钢琴旁灰色座椅",
+      "category": "furniture",
+      "pose": {
+        "value": {
+          "positionM": [
+            2.7260000000000004,
+            0,
+            2.96
+          ],
+          "quaternionXyzw": [
+            0,
+            1,
+            0,
+            6.123233995736766e-17
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.76d8887bb6acb14208152a3ea2c2752feafe1788d1adac0da40acf5b5051ca46",
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.eb68667a4b0deed7a8b7051a6295917747af258570d8542b4bf286c924608087",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          0.45,
+          0.86,
+          0.48
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.76d8887bb6acb14208152a3ea2c2752feafe1788d1adac0da40acf5b5051ca46",
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.eb68667a4b0deed7a8b7051a6295917747af258570d8542b4bf286c924608087",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "m"
+        },
+        "method": "mixed-nominal-and-photo-estimate",
+        "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.fabric-gray"
+      ],
+      "modelingStatus": "draft",
+      "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+    },
+    {
+      "id": "object.floor-lamp",
+      "label": "圆盘落地灯（型号未确认）",
+      "category": "lighting-fixture",
+      "pose": {
+        "value": {
+          "positionM": [
+            3.386,
+            0,
+            2.88
+          ],
+          "quaternionXyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.76d8887bb6acb14208152a3ea2c2752feafe1788d1adac0da40acf5b5051ca46",
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.d36f4b40bebf4030e3c2681a3e96b22be9589ab9315d626988912c81c3b1bbbb",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          0.26,
+          1.76,
+          0.26
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.76d8887bb6acb14208152a3ea2c2752feafe1788d1adac0da40acf5b5051ca46",
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.d36f4b40bebf4030e3c2681a3e96b22be9589ab9315d626988912c81c3b1bbbb",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "m"
+        },
+        "method": "mixed-nominal-and-photo-estimate",
+        "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.black-paint"
+      ],
+      "modelingStatus": "draft",
+      "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+    },
+    {
+      "id": "object.fan",
+      "label": "四叶黑色吊扇",
+      "category": "electronics",
+      "pose": {
+        "value": {
+          "positionM": [
+            1.778,
+            2.19,
+            1.65
+          ],
+          "quaternionXyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.ca7e76a43792576ed6491805a6faec16d285665885ef11fe336b55af3a13c014",
+          "ref.e214f8e94ebbed1933aec1c237ca186dd00a35d57b30f99b697cdce96fcd2664",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.12,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          1.27,
+          0.25,
+          1.27
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.ca7e76a43792576ed6491805a6faec16d285665885ef11fe336b55af3a13c014",
+          "ref.e214f8e94ebbed1933aec1c237ca186dd00a35d57b30f99b697cdce96fcd2664",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "m"
+        },
+        "method": "mixed-nominal-and-photo-estimate",
+        "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.black-paint"
+      ],
+      "modelingStatus": "draft",
+      "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+    },
+    {
+      "id": "object.ceiling-vent",
+      "label": "天花板通风口",
+      "category": "architecture",
+      "pose": {
+        "value": {
+          "positionM": [
+            1.565,
+            2.422,
+            0.36
+          ],
+          "quaternionXyzw": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.ca7e76a43792576ed6491805a6faec16d285665885ef11fe336b55af3a13c014",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.2,
+          "unit": "m"
+        },
+        "method": "photo-layout-estimate",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+      },
+      "dimensionsM": {
+        "value": [
+          0.3,
+          0.014,
+          0.16
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.ca7e76a43792576ed6491805a6faec16d285665885ef11fe336b55af3a13c014",
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "m"
+        },
+        "method": "mixed-nominal-and-photo-estimate",
+        "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      },
+      "assetId": null,
+      "materialIds": [
+        "material.white-metal"
+      ],
+      "modelingStatus": "draft",
+      "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+    }
+  ],
+  "lights": [
+    {
+      "id": "light.floor",
+      "label": "落地灯",
+      "kind": "spot",
+      "pose": {
+        "value": {
+          "positionM": [
+            3.374,
+            1.665,
+            2.84
+          ],
+          "quaternionXyzw": [
+            0.13770561537918033,
+            0.15494207713515024,
+            -0.021815553340932874,
+            0.9780358878172698
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "m"
+        },
+        "method": "photo-fixture-location",
+        "notes": ""
+      },
+      "enabled": {
+        "value": true,
+        "status": "observed",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": null,
+        "method": "draft-render-baseline",
+        "notes": "可视化默认状态，不声明照片拍摄时的真实开关状态。"
+      },
+      "output": {
+        "value": {
+          "value": 1000,
+          "unit": "lm"
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 600,
+          "unit": "lm"
+        },
+        "method": "uncalibrated-render-estimate",
+        "notes": "绝对输出尚未校准；不能把此参数当作实测灯光。"
+      },
+      "colorTemperatureK": {
+        "value": 4200,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 800,
+          "unit": "K"
+        },
+        "method": "uncalibrated-white-light-estimate",
+        "notes": ""
+      },
+      "distribution": {
+        "value": {
+          "kind": "cone",
+          "coneAngleRad": 2.7,
+          "iesAssetId": null
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.25,
+          "unit": "rad"
+        },
+        "method": "analytic-distribution-approximation",
+        "notes": "coneAngleRad 为全锥角；没有 IES，灯罩和真实配光未标定。"
+      },
+      "sizeM": {
+        "value": [
+          0.23,
+          0.23,
+          0.01
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.02,
+          "unit": "m"
+        },
+        "method": "photo-emitter-size-estimate",
+        "notes": ""
+      },
+      "castsShadow": {
+        "value": true,
+        "status": "observed",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": null,
+        "method": "realtime-backend-setting",
+        "notes": "渲染后端近似，不是实物事实。"
+      },
+      "notes": "实时模式用聚光/点光近似实际发光面，软阴影与间接光未物理校准。"
+    },
+    {
+      "id": "light.halo-front",
+      "label": "Halo 2 · 前方工作光",
+      "kind": "spot",
+      "pose": {
+        "value": {
+          "positionM": [
+            0.49,
+            1.215,
+            0.96
+          ],
+          "quaternionXyzw": [
+            -0.3835405055445585,
+            -0.5940510757558012,
+            -0.3835405055445585,
+            0.5940510757558011
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "m"
+        },
+        "method": "photo-fixture-location",
+        "notes": ""
+      },
+      "enabled": {
+        "value": true,
+        "status": "observed",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": null,
+        "method": "draft-render-baseline",
+        "notes": "可视化默认状态，不声明照片拍摄时的真实开关状态。"
+      },
+      "output": {
+        "value": {
+          "value": 220,
+          "unit": "lm"
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 132,
+          "unit": "lm"
+        },
+        "method": "uncalibrated-render-estimate",
+        "notes": "绝对输出尚未校准；不能把此参数当作实测灯光。"
+      },
+      "colorTemperatureK": {
+        "value": 4000,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 800,
+          "unit": "K"
+        },
+        "method": "uncalibrated-white-light-estimate",
+        "notes": ""
+      },
+      "distribution": {
+        "value": {
+          "kind": "cone",
+          "coneAngleRad": 2,
+          "iesAssetId": null
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.25,
+          "unit": "rad"
+        },
+        "method": "analytic-distribution-approximation",
+        "notes": "coneAngleRad 为全锥角；没有 IES，灯罩和真实配光未标定。"
+      },
+      "sizeM": {
+        "value": [
+          0.47,
+          0.015,
+          0.015
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.02,
+          "unit": "m"
+        },
+        "method": "photo-emitter-size-estimate",
+        "notes": ""
+      },
+      "castsShadow": {
+        "value": true,
+        "status": "observed",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": null,
+        "method": "realtime-backend-setting",
+        "notes": "渲染后端近似，不是实物事实。"
+      },
+      "notes": "实时模式用聚光/点光近似实际发光面，软阴影与间接光未物理校准。"
+    },
+    {
+      "id": "light.halo-back",
+      "label": "Halo 2 · 后方氛围光",
+      "kind": "spot",
+      "pose": {
+        "value": {
+          "positionM": [
+            0.275,
+            1.17,
+            0.96
+          ],
+          "quaternionXyzw": [
+            0,
+            0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "m"
+        },
+        "method": "photo-fixture-location",
+        "notes": ""
+      },
+      "enabled": {
+        "value": true,
+        "status": "observed",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": null,
+        "method": "draft-render-baseline",
+        "notes": "可视化默认状态，不声明照片拍摄时的真实开关状态。"
+      },
+      "output": {
+        "value": {
+          "value": 130,
+          "unit": "lm"
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 78,
+          "unit": "lm"
+        },
+        "method": "uncalibrated-render-estimate",
+        "notes": "绝对输出尚未校准；不能把此参数当作实测灯光。"
+      },
+      "colorTemperatureK": {
+        "value": 4000,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 800,
+          "unit": "K"
+        },
+        "method": "uncalibrated-white-light-estimate",
+        "notes": ""
+      },
+      "distribution": {
+        "value": {
+          "kind": "cone",
+          "coneAngleRad": 2.6,
+          "iesAssetId": null
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.25,
+          "unit": "rad"
+        },
+        "method": "analytic-distribution-approximation",
+        "notes": "coneAngleRad 为全锥角；没有 IES，灯罩和真实配光未标定。"
+      },
+      "sizeM": {
+        "value": [
+          0.08,
+          0.08,
+          0.01
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.02,
+          "unit": "m"
+        },
+        "method": "photo-emitter-size-estimate",
+        "notes": ""
+      },
+      "castsShadow": {
+        "value": true,
+        "status": "observed",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": null,
+        "method": "realtime-backend-setting",
+        "notes": "渲染后端近似，不是实物事实。"
+      },
+      "notes": "实时模式用聚光/点光近似实际发光面，软阴影与间接光未物理校准。"
+    },
+    {
+      "id": "light.monitor",
+      "label": "显示器出光",
+      "kind": "area",
+      "pose": {
+        "value": {
+          "positionM": [
+            0.435,
+            1.04,
+            0.96
+          ],
+          "quaternionXyzw": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "m"
+        },
+        "method": "photo-fixture-location",
+        "notes": ""
+      },
+      "enabled": {
+        "value": true,
+        "status": "observed",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": null,
+        "method": "draft-render-baseline",
+        "notes": "可视化默认状态，不声明照片拍摄时的真实开关状态。"
+      },
+      "output": {
+        "value": {
+          "value": 75,
+          "unit": "cd/m2"
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 45,
+          "unit": "cd/m2"
+        },
+        "method": "uncalibrated-render-estimate",
+        "notes": "绝对输出尚未校准；不能把此参数当作实测灯光。"
+      },
+      "colorTemperatureK": {
+        "value": 6500,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 800,
+          "unit": "K"
+        },
+        "method": "uncalibrated-white-light-estimate",
+        "notes": ""
+      },
+      "distribution": {
+        "value": {
+          "kind": "lambertian",
+          "coneAngleRad": null,
+          "iesAssetId": null
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.25,
+          "unit": "rad"
+        },
+        "method": "analytic-distribution-approximation",
+        "notes": "coneAngleRad 为全锥角；没有 IES，灯罩和真实配光未标定。"
+      },
+      "sizeM": {
+        "value": [
+          0.5977,
+          0.3362,
+          0
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.02,
+          "unit": "m"
+        },
+        "method": "photo-emitter-size-estimate",
+        "notes": ""
+      },
+      "castsShadow": {
+        "value": false,
+        "status": "observed",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": null,
+        "method": "realtime-backend-setting",
+        "notes": "渲染后端近似，不是实物事实。"
+      },
+      "notes": "WebGL 面光源无原生阴影；屏幕仅作近似照明，Cycles 参考使用真实发光面。"
+    },
+    {
+      "id": "light.laptop",
+      "label": "笔记本屏幕出光",
+      "kind": "area",
+      "pose": {
+        "value": {
+          "positionM": [
+            0.311,
+            0.95,
+            1.424
+          ],
+          "quaternionXyzw": [
+            0.07294157889707137,
+            -0.8355629146223912,
+            0.1144850527516633,
+            0.5323601360659773
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "m"
+        },
+        "method": "photo-fixture-location",
+        "notes": ""
+      },
+      "enabled": {
+        "value": true,
+        "status": "observed",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": null,
+        "method": "draft-render-baseline",
+        "notes": "可视化默认状态，不声明照片拍摄时的真实开关状态。"
+      },
+      "output": {
+        "value": {
+          "value": 65,
+          "unit": "cd/m2"
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 39,
+          "unit": "cd/m2"
+        },
+        "method": "uncalibrated-render-estimate",
+        "notes": "绝对输出尚未校准；不能把此参数当作实测灯光。"
+      },
+      "colorTemperatureK": {
+        "value": 6500,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 800,
+          "unit": "K"
+        },
+        "method": "uncalibrated-white-light-estimate",
+        "notes": ""
+      },
+      "distribution": {
+        "value": {
+          "kind": "lambertian",
+          "coneAngleRad": null,
+          "iesAssetId": null
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.25,
+          "unit": "rad"
+        },
+        "method": "analytic-distribution-approximation",
+        "notes": "coneAngleRad 为全锥角；没有 IES，灯罩和真实配光未标定。"
+      },
+      "sizeM": {
+        "value": [
+          0.342,
+          0.186,
+          0
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.02,
+          "unit": "m"
+        },
+        "method": "photo-emitter-size-estimate",
+        "notes": ""
+      },
+      "castsShadow": {
+        "value": false,
+        "status": "observed",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": null,
+        "method": "realtime-backend-setting",
+        "notes": "渲染后端近似，不是实物事实。"
+      },
+      "notes": "WebGL 面光源无原生阴影；屏幕仅作近似照明，Cycles 参考使用真实发光面。"
+    },
+    {
+      "id": "light.window",
+      "label": "窗帘后的等效自然光",
+      "kind": "spot",
+      "pose": {
+        "value": {
+          "positionM": [
+            1.665,
+            1.65,
+            0.12
+          ],
+          "quaternionXyzw": [
+            0.008123351971463102,
+            0.9537810693608983,
+            0.2992748692478017,
+            -0.025888907243065983
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "m"
+        },
+        "method": "photo-fixture-location",
+        "notes": ""
+      },
+      "enabled": {
+        "value": false,
+        "status": "observed",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": null,
+        "method": "draft-render-baseline",
+        "notes": "可视化默认状态，不声明照片拍摄时的真实开关状态。"
+      },
+      "output": {
+        "value": {
+          "value": 1100,
+          "unit": "lm"
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 660,
+          "unit": "lm"
+        },
+        "method": "uncalibrated-render-estimate",
+        "notes": "绝对输出尚未校准；不能把此参数当作实测灯光。"
+      },
+      "colorTemperatureK": {
+        "value": 6500,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 800,
+          "unit": "K"
+        },
+        "method": "uncalibrated-white-light-estimate",
+        "notes": ""
+      },
+      "distribution": {
+        "value": {
+          "kind": "cone",
+          "coneAngleRad": 2.7,
+          "iesAssetId": null
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.25,
+          "unit": "rad"
+        },
+        "method": "analytic-distribution-approximation",
+        "notes": "coneAngleRad 为全锥角；没有 IES，灯罩和真实配光未标定。"
+      },
+      "sizeM": {
+        "value": [
+          1.83,
+          1.45,
+          0.01
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.02,
+          "unit": "m"
+        },
+        "method": "photo-emitter-size-estimate",
+        "notes": ""
+      },
+      "castsShadow": {
+        "value": true,
+        "status": "observed",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": null,
+        "method": "realtime-backend-setting",
+        "notes": "渲染后端近似，不是实物事实。"
+      },
+      "notes": "实时模式用聚光/点光近似实际发光面，软阴影与间接光未物理校准。"
+    },
+    {
+      "id": "light.fan",
+      "label": "吊扇中心发光面（功能待确认）",
+      "kind": "spot",
+      "pose": {
+        "value": {
+          "positionM": [
+            1.778,
+            2.205,
+            1.65
+          ],
+          "quaternionXyzw": [
+            -0.7070714249637373,
+            0,
+            0,
+            0.7071421356415908
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "m"
+        },
+        "method": "photo-fixture-location",
+        "notes": ""
+      },
+      "enabled": {
+        "value": false,
+        "status": "observed",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": null,
+        "method": "draft-render-baseline",
+        "notes": "可视化默认状态，不声明照片拍摄时的真实开关状态。"
+      },
+      "output": {
+        "value": {
+          "value": 750,
+          "unit": "lm"
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 450,
+          "unit": "lm"
+        },
+        "method": "uncalibrated-render-estimate",
+        "notes": "绝对输出尚未校准；不能把此参数当作实测灯光。"
+      },
+      "colorTemperatureK": {
+        "value": 4000,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 800,
+          "unit": "K"
+        },
+        "method": "uncalibrated-white-light-estimate",
+        "notes": ""
+      },
+      "distribution": {
+        "value": {
+          "kind": "cone",
+          "coneAngleRad": 2.7,
+          "iesAssetId": null
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.25,
+          "unit": "rad"
+        },
+        "method": "analytic-distribution-approximation",
+        "notes": "coneAngleRad 为全锥角；没有 IES，灯罩和真实配光未标定。"
+      },
+      "sizeM": {
+        "value": [
+          0.14,
+          0.14,
+          0.01
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.02,
+          "unit": "m"
+        },
+        "method": "photo-emitter-size-estimate",
+        "notes": ""
+      },
+      "castsShadow": {
+        "value": true,
+        "status": "observed",
+        "sourceIds": [
+          "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": null,
+        "method": "realtime-backend-setting",
+        "notes": "渲染后端近似，不是实物事实。"
+      },
+      "notes": "实时模式用聚光/点光近似实际发光面，软阴影与间接光未物理校准。"
+    }
+  ],
+  "measurements": [
+    {
+      "id": "measurement.desk.width",
+      "targetId": "object.desk",
+      "property": "dimensions.width",
+      "reading": {
+        "value": 1.397,
+        "status": "confirmed",
+        "sourceIds": [
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": null,
+        "method": "user-nominal-size",
+        "notes": "英寸精确换算；用户没有提供测量工具或实物公差。"
+      },
+      "unit": "m"
+    },
+    {
+      "id": "measurement.desk.depth",
+      "targetId": "object.desk",
+      "property": "dimensions.depth",
+      "reading": {
+        "value": 0.7112,
+        "status": "confirmed",
+        "sourceIds": [
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": null,
+        "method": "user-nominal-size",
+        "notes": "英寸精确换算；用户没有提供测量工具或实物公差。"
+      },
+      "unit": "m"
+    },
+    {
+      "id": "measurement.mattress.width",
+      "targetId": "object.mattress",
+      "property": "dimensions.width",
+      "reading": {
+        "value": 1.5,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "m"
+        },
+        "method": "user-approximate-size",
+        "notes": "英寸精确换算；用户没有提供测量工具或实物公差。"
+      },
+      "unit": "m"
+    },
+    {
+      "id": "measurement.mattress.depth",
+      "targetId": "object.mattress",
+      "property": "dimensions.depth",
+      "reading": {
+        "value": 2,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "m"
+        },
+        "method": "user-approximate-size",
+        "notes": "英寸精确换算；用户没有提供测量工具或实物公差。"
+      },
+      "unit": "m"
+    },
+    {
+      "id": "measurement.black-shelf.width",
+      "targetId": "object.black-shelf",
+      "property": "dimensions.width",
+      "reading": {
+        "value": 0.299974,
+        "status": "confirmed",
+        "sourceIds": [
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": null,
+        "method": "user-nominal-size",
+        "notes": "英寸精确换算；用户没有提供测量工具或实物公差。"
+      },
+      "unit": "m"
+    },
+    {
+      "id": "measurement.black-shelf.height",
+      "targetId": "object.black-shelf",
+      "property": "dimensions.height",
+      "reading": {
+        "value": 1.65989,
+        "status": "confirmed",
+        "sourceIds": [
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": null,
+        "method": "user-nominal-size",
+        "notes": "英寸精确换算；用户没有提供测量工具或实物公差。"
+      },
+      "unit": "m"
+    },
+    {
+      "id": "measurement.black-shelf.depth",
+      "targetId": "object.black-shelf",
+      "property": "dimensions.depth",
+      "reading": {
+        "value": 0.48006,
+        "status": "confirmed",
+        "sourceIds": [
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": null,
+        "method": "user-nominal-size",
+        "notes": "英寸精确换算；用户没有提供测量工具或实物公差。"
+      },
+      "unit": "m"
+    },
+    {
+      "id": "measurement.clear-shelf.width",
+      "targetId": "object.clear-shelf",
+      "property": "dimensions.width",
+      "reading": {
+        "value": 0.39878,
+        "status": "confirmed",
+        "sourceIds": [
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": null,
+        "method": "user-nominal-size",
+        "notes": "英寸精确换算；用户没有提供测量工具或实物公差。"
+      },
+      "unit": "m"
+    },
+    {
+      "id": "measurement.clear-shelf.height",
+      "targetId": "object.clear-shelf",
+      "property": "dimensions.height",
+      "reading": {
+        "value": 0.6096,
+        "status": "confirmed",
+        "sourceIds": [
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": null,
+        "method": "user-nominal-size",
+        "notes": "英寸精确换算；用户没有提供测量工具或实物公差。"
+      },
+      "unit": "m"
+    },
+    {
+      "id": "measurement.clear-shelf.depth",
+      "targetId": "object.clear-shelf",
+      "property": "dimensions.depth",
+      "reading": {
+        "value": 0.29972,
+        "status": "confirmed",
+        "sourceIds": [
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": null,
+        "method": "user-nominal-size",
+        "notes": "英寸精确换算；用户没有提供测量工具或实物公差。"
+      },
+      "unit": "m"
+    },
+    {
+      "id": "measurement.pegboard.width",
+      "targetId": "object.pegboard",
+      "property": "dimensions.width",
+      "reading": {
+        "value": 0.5588,
+        "status": "confirmed",
+        "sourceIds": [
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": null,
+        "method": "user-nominal-size",
+        "notes": "英寸精确换算；用户没有提供测量工具或实物公差。"
+      },
+      "unit": "m"
+    },
+    {
+      "id": "measurement.pegboard.height",
+      "targetId": "object.pegboard",
+      "property": "dimensions.height",
+      "reading": {
+        "value": 0.5588,
+        "status": "confirmed",
+        "sourceIds": [
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": null,
+        "method": "user-nominal-size",
+        "notes": "英寸精确换算；用户没有提供测量工具或实物公差。"
+      },
+      "unit": "m"
+    },
+    {
+      "id": "measurement.felt-board.width",
+      "targetId": "object.felt-board",
+      "property": "dimensions.width",
+      "reading": {
+        "value": 0.889,
+        "status": "confirmed",
+        "sourceIds": [
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": null,
+        "method": "user-nominal-size",
+        "notes": "英寸精确换算；用户没有提供测量工具或实物公差。"
+      },
+      "unit": "m"
+    },
+    {
+      "id": "measurement.felt-board.height",
+      "targetId": "object.felt-board",
+      "property": "dimensions.height",
+      "reading": {
+        "value": 0.4572,
+        "status": "confirmed",
+        "sourceIds": [
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": null,
+        "method": "user-nominal-size",
+        "notes": "英寸精确换算；用户没有提供测量工具或实物公差。"
+      },
+      "unit": "m"
+    },
+    {
+      "id": "measurement.monitor.diagonal",
+      "targetId": "object.monitor",
+      "property": "active-screen.diagonal",
+      "reading": {
+        "value": 0.6858,
+        "status": "confirmed",
+        "sourceIds": [
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+        ],
+        "uncertainty": null,
+        "method": "user-nominal-diagonal",
+        "notes": "只约束对角线；16:9 来自照片比例估计，外壳及支架尺寸仍估算。"
+      },
+      "unit": "m"
+    },
+    {
+      "id": "measurement.door-entry.casing-width",
+      "targetId": "object.door-entry",
+      "property": "casing.outerWidth",
+      "reading": {
+        "value": 1.0413999999999999,
+        "status": "confirmed",
+        "sourceIds": [
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": null,
+        "method": "user-reported-door-casing-width",
+        "notes": "暂按每扇门含两侧门框总宽解释；门叶宽度扣除的框宽仍为估计。"
+      },
+      "unit": "m"
+    },
+    {
+      "id": "measurement.door-closet.casing-width",
+      "targetId": "object.door-closet",
+      "property": "casing.outerWidth",
+      "reading": {
+        "value": 1.0413999999999999,
+        "status": "confirmed",
+        "sourceIds": [
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": null,
+        "method": "user-reported-door-casing-width",
+        "notes": "暂按每扇门含两侧门框总宽解释；门叶宽度扣除的框宽仍为估计。"
+      },
+      "unit": "m"
+    },
+    {
+      "id": "measurement.bed-door-clearance",
+      "targetId": "object.bed-frame",
+      "property": "foot-edge-to-nearest-black-door",
+      "reading": {
+        "value": 1.1683999999999999,
+        "status": "confirmed",
+        "sourceIds": [
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": null,
+        "method": "user-reported-clearance",
+        "notes": "床边缘具体指床架/床垫/被褥仍有歧义；模型暂用床架床尾外缘。"
+      },
+      "unit": "m"
+    },
+    {
+      "id": "measurement.entry-depth-step",
+      "targetId": "room.shell",
+      "property": "entry.recessDepth",
+      "reading": {
+        "value": 0.508,
+        "status": "confirmed",
+        "sourceIds": [
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+        ],
+        "uncertainty": null,
+        "method": "user-reported-depth-step",
+        "notes": "与房间长向平行。"
+      },
+      "unit": "m"
+    }
+  ],
+  "relationships": [],
+  "cameras": [],
+  "presets": [
+    {
+      "id": "preset.photo-evening",
+      "label": "照片近似 · 落地灯与桌灯",
+      "kind": "lighting",
+      "sourceIds": [
+        "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+        "ref.d36f4b40bebf4030e3c2681a3e96b22be9589ab9315d626988912c81c3b1bbbb"
+      ],
+      "objectPoses": [],
+      "lightOverrides": [
+        {
+          "lightId": "light.floor",
+          "enabled": true,
+          "multiplier": 1,
+          "colorTemperatureK": null
+        },
+        {
+          "lightId": "light.halo-front",
+          "enabled": true,
+          "multiplier": 1,
+          "colorTemperatureK": null
+        },
+        {
+          "lightId": "light.halo-back",
+          "enabled": true,
+          "multiplier": 1,
+          "colorTemperatureK": null
+        },
+        {
+          "lightId": "light.monitor",
+          "enabled": true,
+          "multiplier": 1,
+          "colorTemperatureK": null
+        },
+        {
+          "lightId": "light.laptop",
+          "enabled": true,
+          "multiplier": 1,
+          "colorTemperatureK": null
+        },
+        {
+          "lightId": "light.window",
+          "enabled": false,
+          "multiplier": 1,
+          "colorTemperatureK": null
+        },
+        {
+          "lightId": "light.fan",
+          "enabled": false,
+          "multiplier": 1,
+          "colorTemperatureK": null
+        }
+      ]
+    },
+    {
+      "id": "preset.desk-only",
+      "label": "仅桌面灯与屏幕",
+      "kind": "lighting",
+      "sourceIds": [
+        "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+      ],
+      "objectPoses": [],
+      "lightOverrides": [
+        {
+          "lightId": "light.floor",
+          "enabled": false,
+          "multiplier": 1,
+          "colorTemperatureK": null
+        },
+        {
+          "lightId": "light.halo-front",
+          "enabled": true,
+          "multiplier": 1,
+          "colorTemperatureK": null
+        },
+        {
+          "lightId": "light.halo-back",
+          "enabled": true,
+          "multiplier": 1,
+          "colorTemperatureK": null
+        },
+        {
+          "lightId": "light.monitor",
+          "enabled": true,
+          "multiplier": 1,
+          "colorTemperatureK": null
+        },
+        {
+          "lightId": "light.laptop",
+          "enabled": true,
+          "multiplier": 1,
+          "colorTemperatureK": null
+        },
+        {
+          "lightId": "light.window",
+          "enabled": false,
+          "multiplier": 1,
+          "colorTemperatureK": null
+        },
+        {
+          "lightId": "light.fan",
+          "enabled": false,
+          "multiplier": 1,
+          "colorTemperatureK": null
+        }
+      ]
+    },
+    {
+      "id": "preset.daylight",
+      "label": "自然光试验（未标定）",
+      "kind": "lighting",
+      "sourceIds": [
+        "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9"
+      ],
+      "objectPoses": [],
+      "lightOverrides": [
+        {
+          "lightId": "light.floor",
+          "enabled": false,
+          "multiplier": 1,
+          "colorTemperatureK": null
+        },
+        {
+          "lightId": "light.halo-front",
+          "enabled": false,
+          "multiplier": 1,
+          "colorTemperatureK": null
+        },
+        {
+          "lightId": "light.halo-back",
+          "enabled": false,
+          "multiplier": 1,
+          "colorTemperatureK": null
+        },
+        {
+          "lightId": "light.monitor",
+          "enabled": false,
+          "multiplier": 1,
+          "colorTemperatureK": null
+        },
+        {
+          "lightId": "light.laptop",
+          "enabled": false,
+          "multiplier": 1,
+          "colorTemperatureK": null
+        },
+        {
+          "lightId": "light.window",
+          "enabled": true,
+          "multiplier": 1,
+          "colorTemperatureK": null
+        },
+        {
+          "lightId": "light.fan",
+          "enabled": false,
+          "multiplier": 1,
+          "colorTemperatureK": null
+        }
+      ]
+    },
+    {
+      "id": "preset.all-off",
+      "label": "全部可控光源关闭",
+      "kind": "lighting",
+      "sourceIds": [
+        "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+      ],
+      "objectPoses": [],
+      "lightOverrides": [
+        {
+          "lightId": "light.floor",
+          "enabled": false,
+          "multiplier": 1,
+          "colorTemperatureK": null
+        },
+        {
+          "lightId": "light.halo-front",
+          "enabled": false,
+          "multiplier": 1,
+          "colorTemperatureK": null
+        },
+        {
+          "lightId": "light.halo-back",
+          "enabled": false,
+          "multiplier": 1,
+          "colorTemperatureK": null
+        },
+        {
+          "lightId": "light.monitor",
+          "enabled": false,
+          "multiplier": 1,
+          "colorTemperatureK": null
+        },
+        {
+          "lightId": "light.laptop",
+          "enabled": false,
+          "multiplier": 1,
+          "colorTemperatureK": null
+        },
+        {
+          "lightId": "light.window",
+          "enabled": false,
+          "multiplier": 1,
+          "colorTemperatureK": null
+        },
+        {
+          "lightId": "light.fan",
+          "enabled": false,
+          "multiplier": 1,
+          "colorTemperatureK": null
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "id": "issue.room-scale",
+      "title": "总进深、层高和门窗位置仍需复核",
+      "priority": "P0",
+      "status": "open",
+      "targetIds": [
+        "room.shell"
+      ],
+      "sourceIds": [
+        "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+        "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
+        "ref.eac604a3356fd2dfd8410af972da660b7499fee8a9770591df85b5813974f3f2",
+        "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859",
+        "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+      ],
+      "acceptance": "已采用约 140 in 房宽、41 in 门框、46 in 床门净距和 20 in 进深差；需确认床边缘定义与总长、层高。"
+    },
+    {
+      "id": "issue.ikea-identification",
+      "title": "确认宜家柜子和推车的具体型号",
+      "priority": "P1",
+      "status": "open",
+      "targetIds": [
+        "object.white-cabinet",
+        "object.trolley"
+      ],
+      "sourceIds": [
+        "ref.c6ee66db4cc661262128c9c03b45722c8a0a2cd6c784ec8a1b9c3967001a15a5"
+      ],
+      "acceptance": "白柜候选 BAGGEBO；推车候选 RÅSHULT，也可能为 61 cm 高的 RÅSKOG 小号。"
+    },
+    {
+      "id": "issue.chair-model",
+      "title": "确认 Staples 椅子型号及高度",
+      "priority": "P1",
+      "status": "open",
+      "targetIds": [
+        "object.chair"
+      ],
+      "sourceIds": [
+        "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+      ],
+      "acceptance": "提供标签或商品链接，替换照片曲面近似。"
+    },
+    {
+      "id": "issue.collectibles",
+      "title": "陈列品和墙面图案尚未逐件建模",
+      "priority": "P1",
+      "status": "open",
+      "targetIds": [
+        "object.black-shelf",
+        "object.white-cabinet",
+        "object.felt-board"
+      ],
+      "sourceIds": [
+        "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674"
+      ],
+      "acceptance": "第一版不把整柜照片冒充可重光照网格；后续逐件建立可编辑模型/平面印刷资产。"
+    },
+    {
+      "id": "issue.lighting",
+      "title": "实际光度、色温和间接光尚未校准",
+      "priority": "P1",
+      "status": "open",
+      "targetIds": [
+        "light.floor",
+        "light.halo-front",
+        "light.halo-back",
+        "light.monitor",
+        "light.laptop",
+        "light.window",
+        "light.fan"
+      ],
+      "sourceIds": [
+        "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+      ],
+      "acceptance": "固定机位、锁定曝光的全关/逐灯照及灯具设置；先验证直射光，再校准反弹光。"
+    }
+  ],
+  "workspace": {
+    "objectPoses": [],
+    "lightOverrides": []
+  }
+}

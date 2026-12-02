@@ -1,0 +1,18 @@
+{
+  "version": "v2",
+  "baseScene": "assets/source/v1/room-v1.blend",
+  "objects": [
+    {
+      "id": "object.white-cabinet-near",
+      "source": "assets/source/v2/white-cabinet-near.blend",
+      "runtime": "assets/runtime/v2/white-cabinet-near.glb",
+      "triangles": 1316
+    },
+    {
+      "id": "object.trolley",
+      "source": "assets/source/v2/trolley.blend",
+      "runtime": "assets/runtime/v2/trolley.glb",
+      "triangles": 6772
+    }
+  ]
+}

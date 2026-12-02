@@ -1,0 +1,47 @@
+{
+  "name": "personal-room-digital-twin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "packageManager": "npm@10.9.8",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "predev": "npm run assets:sync",
+    "model:build": "node scripts/build-v5.mjs",
+    "build": "npm run validate && npm run validate:render && npm run assets:sync && tsc --noEmit && vite build",
+    "assets:sync": "node scripts/sync-assets.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "tsx --test tests/*.test.ts",
+    "validate": "tsx scripts/validate-project.ts",
+    "references:index": "node scripts/index-references.mjs",
+    "source:register": "tsx scripts/register-source.ts",
+    "doctor": "node scripts/doctor.mjs",
+    "check": "npm run test && npm run build",
+    "model:patch-v2": "node scripts/build-v2.mjs",
+    "model:build-v1": "node scripts/build-models.mjs",
+    "lighting:build": "node scripts/build-lighting.mjs",
+    "lighting:verify": "node scripts/build-lighting.mjs --verify-only",
+    "validate:render": "tsx scripts/validate-render.ts",
+    "validate:public": "tsx scripts/validate-project.ts --allow-missing-private-references",
+    "build:public": "npm run validate:public && npm run validate:render && npm run assets:sync && tsc --noEmit && vite build"
+  },
+  "dependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "ajv": "8.20.0",
+    "meshoptimizer": "1.3.0",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "@types/three": "0.187.0",
+    "sharp": "0.35.6",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vite": "8.4.1"
+  }
+}

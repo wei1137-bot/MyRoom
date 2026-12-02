@@ -1,0 +1,28 @@
+{
+  "checkedAt": "2026-12-02T07:12:26.305Z",
+  "url": "http://127.0.0.1:5173/",
+  "referenceCards": 37,
+  "saveVerified": true,
+  "restoreVerified": true,
+  "validImportVerified": true,
+  "jsonDownloadVerified": true,
+  "previewDialogVerified": true,
+  "desktop": {
+    "width": 1440,
+    "scrollWidth": 1425
+  },
+  "mobile": {
+    "width": 390,
+    "scrollWidth": 375
+  },
+  "gpuReport": "WebGL2 已运行：ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Laptop GPU (0x00002820) Direct3D11 vs_5_0 ps_5_0, D3D11)。仅显示技术辅助轴；不代表房间。 WebGPU 适配器可获取；尚未进行 WebGPU 渲染验证。",
+  "consoleErrorsAndWarnings": [],
+  "limits": [
+    "WebGPU adapter acquisition only; no WebGPU rendering test",
+    "No actual room geometry or visual fidelity benchmark",
+    "Single browser tested"
+  ],
+  "keyboardImportVerified": true,
+  "invalidImportPreservesStateVerified": true,
+  "finalInteractionCheckedAt": "2026-12-02T07:19:24.816Z"
+}

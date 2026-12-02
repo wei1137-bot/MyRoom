@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "room.personal",
+  "label": "个人房间",
+  "revision": 0,
+  "updatedAt": "2026-12-02T07:15:29.847Z",
+  "units": "m",
+  "referenceCatalog": "data/references/index.json",
+  "coordinateSystem": {
+    "handedness": "right",
+    "up": "+Y",
+    "rotation": "quaternion-xyzw",
+    "origin": {
+      "value": null,
+      "status": "unknown",
+      "sourceIds": [],
+      "uncertainty": null,
+      "method": "not-collected",
+      "notes": "待在实拍平面草图上选定可重复定位的墙地交点；原点未确认前不放置房间物体。"
+    },
+    "xDirection": "待标定；建议从原点沿第一面墙指向相邻角点",
+    "zDirection": "由右手系及 +Y 向上确定；须在草图画出"
+  },
+  "room": {
+    "id": "room.shell",
+    "label": "房间结构",
+    "widthM": {
+      "value": null,
+      "status": "unknown",
+      "sourceIds": [],
+      "uncertainty": null,
+      "method": "not-collected",
+      "notes": "需实测；非矩形房间以轮廓点及分段墙长为准"
+    },
+    "depthM": {
+      "value": null,
+      "status": "unknown",
+      "sourceIds": [],
+      "uncertainty": null,
+      "method": "not-collected",
+      "notes": "需实测"
+    },
+    "heightM": {
+      "value": null,
+      "status": "unknown",
+      "sourceIds": [],
+      "uncertainty": null,
+      "method": "not-collected",
+      "notes": "需实测，多点检查"
+    },
+    "notes": "空场景。尚未进行照片语义标注或几何建模。"
+  },
+  "assets": [],
+  "materials": [],
+  "objects": [],
+  "lights": [],
+  "measurements": [],
+  "relationships": [],
+  "cameras": [],
+  "presets": [],
+  "issues": [
+    {
+      "id": "issue.coordinate-frame",
+      "title": "确认原点、轴向和房间轮廓",
+      "priority": "P0",
+      "status": "open",
+      "targetIds": [
+        "room.shell"
+      ],
+      "sourceIds": [],
+      "acceptance": "标注草图与可复测原点照片；墙段、对角线与层高录入并附误差。"
+    },
+    {
+      "id": "issue.photo-provenance",
+      "title": "确认现有照片的拍摄时间、设备、房间状态和内容分组",
+      "priority": "P0",
+      "status": "open",
+      "targetIds": [
+        "room.shell"
+      ],
+      "sourceIds": [],
+      "acceptance": "逐张或逐批关联拍摄状态，识别原图与聊天压缩图、同一房间及布局版本。"
+    },
+    {
+      "id": "issue.room-measurements",
+      "title": "采集房间、门窗和主要家具实测尺寸",
+      "priority": "P0",
+      "status": "open",
+      "targetIds": [
+        "room.shell"
+      ],
+      "sourceIds": [],
+      "acceptance": "填写首批测量表；未知值留空，补充工具及误差。"
+    },
+    {
+      "id": "issue.lighting-baseline",
+      "title": "采集固定机位下的独立光源和自然光基线",
+      "priority": "P1",
+      "status": "open",
+      "targetIds": [
+        "room.shell"
+      ],
+      "sourceIds": [],
+      "acceptance": "固定曝光白平衡、全关、逐灯开启、常用组合、设备型号和设置均有记录。"
+    }
+  ]
+}

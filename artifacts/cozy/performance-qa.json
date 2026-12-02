@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-03",
+  "device": "NVIDIA RTX4070 Laptop / ANGLE D3D11",
+  "buffer": [
+    821,
+    619
+  ],
+  "dpr": 1,
+  "tier": "balanced",
+  "durationMs": 5000,
+  "before": {
+    "orbit": {
+      "cpuP50": 0.9,
+      "gpuP50": 0.379,
+      "gpuP95": 1.568,
+      "callsP50": 76,
+      "frames": 138
+    },
+    "lights": {
+      "cpuP50": 0.9,
+      "gpuP50": 1.416,
+      "gpuP95": 1.842,
+      "callsP50": 85,
+      "frames": 137,
+      "updateCpuTotal": 11.9
+    }
+  },
+  "firstAfter": {
+    "orbit": {
+      "cpuP50": 1,
+      "gpuP50": 0.584,
+      "gpuP95": 0.892,
+      "callsP50": 76,
+      "frames": 138
+    },
+    "lights": {
+      "cpuP50": 1,
+      "gpuP50": 2.221,
+      "gpuP95": 2.794,
+      "callsP50": 85,
+      "frames": 137,
+      "updateCpuTotal": 173.6
+    }
+  },
+  "afterReflectionThrottle": {
+    "lights": {
+      "cpuP50": 1.2,
+      "gpuP50": 1.949,
+      "gpuP95": 2.554,
+      "callsP50": 86,
+      "frames": 137,
+      "updateCpuTotal": 35.2
+    },
+    "note": "Includes one extra selection-box draw; compare update CPU with this caveat",
+    "reflectionTargetMiB": 0.5
+  },
+  "idle": {
+    "frames": 0,
+    "ms": 5010.3
+  },
+  "ecoIdle": {
+    "frames": 0,
+    "ms": 5013.2,
+    "reflectionTargetMiB": 0
+  },
+  "checks": {
+    "tests": 49,
+    "passed": 49,
+    "build": "passed",
+    "consoleErrors": [],
+    "mobileViewport": [
+      390,
+      844
+    ],
+    "mobileClientWidth": 375,
+    "mobileScrollWidth": 375
+  },
+  "limitations": "GPU timer queries and JS submission costs; not power, RSS or measured VRAM; no integrated GPU tested"
+}

@@ -1,0 +1,979 @@
+{
+  "version": "room-v1.0",
+  "blenderVersion": "5.2.5 LTS",
+  "generatedAt": "2026-12-02T16:41:04+0800",
+  "objects": [
+    {
+      "id": "object.floor",
+      "source": "assets/source/v1/floor.blend",
+      "runtime": "assets/runtime/v1/floor.glb",
+      "boundsM": {
+        "min": [
+          -1.777999997138977,
+          0.0,
+          -1.8982000350952148
+        ],
+        "max": [
+          1.777999997138977,
+          0.03500000014901161,
+          1.8982000350952148
+        ]
+      },
+      "vertices": 12,
+      "triangles": 20,
+      "materials": [
+        "material.carpet"
+      ]
+    },
+    {
+      "id": "object.wall-west",
+      "source": "assets/source/v1/wall-west.blend",
+      "runtime": "assets/runtime/v1/wall-west.glb",
+      "boundsM": {
+        "min": [
+          -0.05000000074505806,
+          0.0,
+          -1.8982000350952148
+        ],
+        "max": [
+          0.06700000166893005,
+          2.440000057220459,
+          1.8982000350952148
+        ]
+      },
+      "vertices": 104,
+      "triangles": 200,
+      "materials": [
+        "material.wall-gray",
+        "material.black-paint"
+      ]
+    },
+    {
+      "id": "object.wall-east",
+      "source": "assets/source/v1/wall-east.blend",
+      "runtime": "assets/runtime/v1/wall-east.glb",
+      "boundsM": {
+        "min": [
+          -0.06700000166893005,
+          0.0,
+          -1.6441999673843384
+        ],
+        "max": [
+          0.05000000074505806,
+          2.440000057220459,
+          1.6441999673843384
+        ]
+      },
+      "vertices": 104,
+      "triangles": 200,
+      "materials": [
+        "material.wall-white",
+        "material.black-paint"
+      ]
+    },
+    {
+      "id": "object.wall-window",
+      "source": "assets/source/v1/wall-window.blend",
+      "runtime": "assets/runtime/v1/wall-window.glb",
+      "boundsM": {
+        "min": [
+          -1.777999997138977,
+          0.0,
+          -0.05000000074505806
+        ],
+        "max": [
+          1.777999758720398,
+          2.440000057220459,
+          0.06700000166893005
+        ]
+      },
+      "vertices": 320,
+      "triangles": 612,
+      "materials": [
+        "material.wall-white",
+        "material.black-paint"
+      ]
+    },
+    {
+      "id": "object.wall-entry",
+      "source": "assets/source/v1/wall-entry.blend",
+      "runtime": "assets/runtime/v1/wall-entry.glb",
+      "boundsM": {
+        "min": [
+          -0.6399999856948853,
+          0.0,
+          -0.05000000074505806
+        ],
+        "max": [
+          0.6399999856948853,
+          2.440000057220459,
+          0.06700000166893005
+        ]
+      },
+      "vertices": 216,
+      "triangles": 412,
+      "materials": [
+        "material.wall-white",
+        "material.black-paint"
+      ]
+    },
+    {
+      "id": "object.wall-closet",
+      "source": "assets/source/v1/wall-closet.blend",
+      "runtime": "assets/runtime/v1/wall-closet.glb",
+      "boundsM": {
+        "min": [
+          -1.1380000114440918,
+          0.0,
+          -0.05000000074505806
+        ],
+        "max": [
+          1.1379998922348022,
+          2.440000057220459,
+          0.06700000166893005
+        ]
+      },
+      "vertices": 216,
+      "triangles": 412,
+      "materials": [
+        "material.wall-white",
+        "material.black-paint"
+      ]
+    },
+    {
+      "id": "object.wall-recess-return",
+      "source": "assets/source/v1/wall-recess-return.blend",
+      "runtime": "assets/runtime/v1/wall-recess-return.glb",
+      "boundsM": {
+        "min": [
+          -0.06700000166893005,
+          0.0,
+          -0.2540000081062317
+        ],
+        "max": [
+          0.05000000074505806,
+          2.440000057220459,
+          0.2540000081062317
+        ]
+      },
+      "vertices": 104,
+      "triangles": 200,
+      "materials": [
+        "material.wall-white",
+        "material.black-paint"
+      ]
+    },
+    {
+      "id": "object.ceiling",
+      "source": "assets/source/v1/ceiling.blend",
+      "runtime": "assets/runtime/v1/ceiling.glb",
+      "boundsM": {
+        "min": [
+          -1.777999997138977,
+          0.0,
+          -1.8982000350952148
+        ],
+        "max": [
+          1.777999997138977,
+          0.03999999910593033,
+          1.8982000350952148
+        ]
+      },
+      "vertices": 12,
+      "triangles": 20,
+      "materials": [
+        "material.wall-white"
+      ]
+    },
+    {
+      "id": "object.door-entry",
+      "source": "assets/source/v1/door-entry.blend",
+      "runtime": "assets/runtime/v1/door-entry.glb",
+      "boundsM": {
+        "min": [
+          -0.5206999778747559,
+          -0.03250002861022949,
+          -0.01899999938905239
+        ],
+        "max": [
+          0.5206999778747559,
+          2.127500057220459,
+          0.08900000154972076
+        ]
+      },
+      "vertices": 1968,
+      "triangles": 3856,
+      "materials": [
+        "material.black-paint",
+        "material.dark-metal"
+      ]
+    },
+    {
+      "id": "object.door-closet",
+      "source": "assets/source/v1/door-closet.blend",
+      "runtime": "assets/runtime/v1/door-closet.glb",
+      "boundsM": {
+        "min": [
+          -0.5206999778747559,
+          -0.03250002861022949,
+          -0.01899999938905239
+        ],
+        "max": [
+          0.5206999778747559,
+          2.127500057220459,
+          0.08900000154972076
+        ]
+      },
+      "vertices": 1968,
+      "triangles": 3856,
+      "materials": [
+        "material.black-paint",
+        "material.dark-metal"
+      ]
+    },
+    {
+      "id": "object.window-blinds",
+      "source": "assets/source/v1/window-blinds.blend",
+      "runtime": "assets/runtime/v1/window-blinds.glb",
+      "boundsM": {
+        "min": [
+          -0.9925000071525574,
+          0.0,
+          -0.05000000074505806
+        ],
+        "max": [
+          0.9925000071525574,
+          1.5299999713897705,
+          0.08119958639144897
+        ]
+      },
+      "vertices": 3992,
+      "triangles": 7812,
+      "materials": [
+        "material.blind-white"
+      ]
+    },
+    {
+      "id": "object.desk",
+      "source": "assets/source/v1/desk.blend",
+      "runtime": "assets/runtime/v1/desk.glb",
+      "boundsM": {
+        "min": [
+          -0.6984999775886536,
+          0.0,
+          -0.3555999994277954
+        ],
+        "max": [
+          0.6984999775886536,
+          0.75,
+          0.3555999994277954
+        ]
+      },
+      "vertices": 1868,
+      "triangles": 3652,
+      "materials": [
+        "material.desk-wood",
+        "material.black-paint",
+        "material.dark-metal",
+        "material.keycap-white",
+        "material.rubber"
+      ]
+    },
+    {
+      "id": "object.bed-frame",
+      "source": "assets/source/v1/bed-frame.blend",
+      "runtime": "assets/runtime/v1/bed-frame.glb",
+      "boundsM": {
+        "min": [
+          -0.7799999713897705,
+          0.0,
+          -1.040000081062317
+        ],
+        "max": [
+          0.7799999713897705,
+          0.9699999690055847,
+          1.0325000286102295
+        ]
+      },
+      "vertices": 2688,
+      "triangles": 5264,
+      "materials": [
+        "material.black-paint",
+        "material.fabric-gray"
+      ]
+    },
+    {
+      "id": "object.mattress",
+      "source": "assets/source/v1/mattress.blend",
+      "runtime": "assets/runtime/v1/mattress.glb",
+      "boundsM": {
+        "min": [
+          -0.75,
+          0.0,
+          -1.0
+        ],
+        "max": [
+          0.75,
+          0.23000000417232513,
+          1.0
+        ]
+      },
+      "vertices": 96,
+      "triangles": 188,
+      "materials": [
+        "material.fabric-white"
+      ]
+    },
+    {
+      "id": "object.duvet",
+      "source": "assets/source/v1/duvet.blend",
+      "runtime": "assets/runtime/v1/duvet.glb",
+      "boundsM": {
+        "min": [
+          -0.7690768241882324,
+          -0.41207441687583923,
+          -1.0408214330673218
+        ],
+        "max": [
+          0.7690768241882324,
+          0.11786901205778122,
+          1.0399999618530273
+        ]
+      },
+      "vertices": 14162,
+      "triangles": 28320,
+      "materials": [
+        "material.fabric-white"
+      ]
+    },
+    {
+      "id": "object.chair",
+      "source": "assets/source/v1/chair.blend",
+      "runtime": "assets/runtime/v1/chair.glb",
+      "boundsM": {
+        "min": [
+          -0.3174999952316284,
+          0.0029999911785125732,
+          -0.34552693367004395
+        ],
+        "max": [
+          0.3175000250339508,
+          1.2000000476837158,
+          0.3270000219345093
+        ]
+      },
+      "vertices": 13300,
+      "triangles": 26452,
+      "materials": [
+        "material.dark-metal",
+        "material.black-mesh",
+        "material.rubber",
+        "material.black-paint",
+        "material.black-plastic"
+      ]
+    },
+    {
+      "id": "object.black-shelf",
+      "source": "assets/source/v1/black-shelf.blend",
+      "runtime": "assets/runtime/v1/black-shelf.glb",
+      "boundsM": {
+        "min": [
+          -0.14998699724674225,
+          0.0,
+          -0.24003000557422638
+        ],
+        "max": [
+          0.14998699724674225,
+          1.659890055656433,
+          0.24003002047538757
+        ]
+      },
+      "vertices": 2784,
+      "triangles": 5452,
+      "materials": [
+        "material.black-paint",
+        "material.glass"
+      ]
+    },
+    {
+      "id": "object.white-cabinet",
+      "source": "assets/source/v1/white-cabinet.blend",
+      "runtime": "assets/runtime/v1/white-cabinet.glb",
+      "boundsM": {
+        "min": [
+          -0.17000000178813934,
+          0.0,
+          -0.15000000596046448
+        ],
+        "max": [
+          0.17000000178813934,
+          1.159999966621399,
+          0.1705000102519989
+        ]
+      },
+      "vertices": 13754,
+      "triangles": 26864,
+      "materials": [
+        "material.white-metal",
+        "material.glass"
+      ]
+    },
+    {
+      "id": "object.clear-shelf",
+      "source": "assets/source/v1/clear-shelf.blend",
+      "runtime": "assets/runtime/v1/clear-shelf.glb",
+      "boundsM": {
+        "min": [
+          -0.1993899941444397,
+          0.0,
+          -0.14985999464988708
+        ],
+        "max": [
+          0.1993900090456009,
+          0.6096000075340271,
+          0.14986000955104828
+        ]
+      },
+      "vertices": 576,
+      "triangles": 1128,
+      "materials": [
+        "material.acrylic"
+      ]
+    },
+    {
+      "id": "object.trolley",
+      "source": "assets/source/v1/trolley.blend",
+      "runtime": "assets/runtime/v1/trolley.glb",
+      "boundsM": {
+        "min": [
+          -0.18700000643730164,
+          0.0,
+          -0.15821675956249237
+        ],
+        "max": [
+          0.18700000643730164,
+          0.6699999570846558,
+          0.1582167148590088
+        ]
+      },
+      "vertices": 3184,
+      "triangles": 6244,
+      "materials": [
+        "material.white-metal",
+        "material.rubber"
+      ]
+    },
+    {
+      "id": "object.monitor",
+      "source": "assets/source/v1/monitor.blend",
+      "runtime": "assets/runtime/v1/monitor.glb",
+      "boundsM": {
+        "min": [
+          -0.3075000047683716,
+          0.0,
+          -0.10499999672174454
+        ],
+        "max": [
+          0.3075000047683716,
+          0.45500001311302185,
+          0.10499999672174454
+        ]
+      },
+      "vertices": 1112,
+      "triangles": 1382,
+      "materials": [
+        "material.black-plastic",
+        "emit.monitor",
+        "material.keycap-white"
+      ]
+    },
+    {
+      "id": "object.speaker-south",
+      "source": "assets/source/v1/speaker-south.blend",
+      "runtime": "assets/runtime/v1/speaker-south.glb",
+      "boundsM": {
+        "min": [
+          -0.08900000154972076,
+          0.0,
+          -0.10999999940395355
+        ],
+        "max": [
+          0.08900000154972076,
+          0.33500000834465027,
+          0.11030000448226929
+        ]
+      },
+      "vertices": 1140,
+      "triangles": 1312,
+      "materials": [
+        "material.black-plastic",
+        "material.speaker-cloth",
+        "material.fabric-gray"
+      ]
+    },
+    {
+      "id": "object.speaker-north",
+      "source": "assets/source/v1/speaker-north.blend",
+      "runtime": "assets/runtime/v1/speaker-north.glb",
+      "boundsM": {
+        "min": [
+          -0.08900000154972076,
+          0.0,
+          -0.10999999940395355
+        ],
+        "max": [
+          0.08900000154972076,
+          0.33500000834465027,
+          0.11030000448226929
+        ]
+      },
+      "vertices": 1140,
+      "triangles": 1312,
+      "materials": [
+        "material.black-plastic",
+        "material.speaker-cloth",
+        "material.fabric-gray"
+      ]
+    },
+    {
+      "id": "object.speaker-stand-south",
+      "source": "assets/source/v1/speaker-stand-south.blend",
+      "runtime": "assets/runtime/v1/speaker-stand-south.glb",
+      "boundsM": {
+        "min": [
+          -0.08500000089406967,
+          0.0,
+          -0.0949999988079071
+        ],
+        "max": [
+          0.08500000089406967,
+          0.1300000101327896,
+          0.0949999988079071
+        ]
+      },
+      "vertices": 312,
+      "triangles": 612,
+      "materials": [
+        "material.black-paint"
+      ]
+    },
+    {
+      "id": "object.speaker-stand-north",
+      "source": "assets/source/v1/speaker-stand-north.blend",
+      "runtime": "assets/runtime/v1/speaker-stand-north.glb",
+      "boundsM": {
+        "min": [
+          -0.08500000089406967,
+          0.0,
+          -0.0949999988079071
+        ],
+        "max": [
+          0.08500000089406967,
+          0.1300000101327896,
+          0.0949999988079071
+        ]
+      },
+      "vertices": 312,
+      "triangles": 612,
+      "materials": [
+        "material.black-paint"
+      ]
+    },
+    {
+      "id": "object.halo2",
+      "source": "assets/source/v1/halo2.blend",
+      "runtime": "assets/runtime/v1/halo2.glb",
+      "boundsM": {
+        "min": [
+          -0.25,
+          0.0,
+          -0.1080000251531601
+        ],
+        "max": [
+          0.25,
+          0.10900001227855682,
+          0.03500001132488251
+        ]
+      },
+      "vertices": 864,
+      "triangles": 1708,
+      "materials": [
+        "material.dark-metal",
+        "emit.halo-front",
+        "emit.halo-back"
+      ]
+    },
+    {
+      "id": "object.halo2-controller",
+      "source": "assets/source/v1/halo2-controller.blend",
+      "runtime": "assets/runtime/v1/halo2-controller.glb",
+      "boundsM": {
+        "min": [
+          -0.03700000047683716,
+          0.0,
+          -0.03700000047683716
+        ],
+        "max": [
+          0.03700000047683716,
+          0.04020000249147415,
+          0.03700000047683716
+        ]
+      },
+      "vertices": 834,
+      "triangles": 1648,
+      "materials": [
+        "material.dark-metal",
+        "material.black-plastic",
+        "material.fabric-gray"
+      ]
+    },
+    {
+      "id": "object.laptop",
+      "source": "assets/source/v1/laptop.blend",
+      "runtime": "assets/runtime/v1/laptop.glb",
+      "boundsM": {
+        "min": [
+          -0.18000000715255737,
+          0.0,
+          -0.16857779026031494
+        ],
+        "max": [
+          0.18000000715255737,
+          0.23499999940395355,
+          0.140500009059906
+        ]
+      },
+      "vertices": 6924,
+      "triangles": 13550,
+      "materials": [
+        "material.black-plastic",
+        "material.black-paint",
+        "material.dark-metal",
+        "emit.laptop"
+      ]
+    },
+    {
+      "id": "object.laptop-riser",
+      "source": "assets/source/v1/laptop-riser.blend",
+      "runtime": "assets/runtime/v1/laptop-riser.glb",
+      "boundsM": {
+        "min": [
+          -0.17000000178813934,
+          0.0,
+          -0.11999999731779099
+        ],
+        "max": [
+          0.17000000178813934,
+          0.07000000029802322,
+          0.11999999731779099
+        ]
+      },
+      "vertices": 96,
+      "triangles": 188,
+      "materials": [
+        "material.cardboard"
+      ]
+    },
+    {
+      "id": "object.computer-keyboard",
+      "source": "assets/source/v1/computer-keyboard.blend",
+      "runtime": "assets/runtime/v1/computer-keyboard.glb",
+      "boundsM": {
+        "min": [
+          -0.17000000178813934,
+          0.0005000000819563866,
+          -0.0625
+        ],
+        "max": [
+          0.17000000178813934,
+          0.032999999821186066,
+          0.0625
+        ]
+      },
+      "vertices": 7872,
+      "triangles": 15416,
+      "materials": [
+        "material.keycap-purple",
+        "material.keycap-white"
+      ]
+    },
+    {
+      "id": "object.mousepad",
+      "source": "assets/source/v1/mousepad.blend",
+      "runtime": "assets/runtime/v1/mousepad.glb",
+      "boundsM": {
+        "min": [
+          -0.17000000178813934,
+          0.0,
+          -0.11999999731779099
+        ],
+        "max": [
+          0.17000000178813934,
+          0.003000000026077032,
+          0.11999999731779099
+        ]
+      },
+      "vertices": 96,
+      "triangles": 188,
+      "materials": [
+        "material.black-mesh"
+      ]
+    },
+    {
+      "id": "object.mouse",
+      "source": "assets/source/v1/mouse.blend",
+      "runtime": "assets/runtime/v1/mouse.glb",
+      "boundsM": {
+        "min": [
+          -0.03249996900558472,
+          0.0,
+          -0.05400000140070915
+        ],
+        "max": [
+          0.03249998763203621,
+          0.04082000255584717,
+          0.05399996414780617
+        ]
+      },
+      "vertices": 778,
+      "triangles": 1532,
+      "materials": [
+        "material.mouse-olive",
+        "material.dark-metal",
+        "material.rubber"
+      ]
+    },
+    {
+      "id": "object.tablet",
+      "source": "assets/source/v1/tablet.blend",
+      "runtime": "assets/runtime/v1/tablet.glb",
+      "boundsM": {
+        "min": [
+          -0.12999999523162842,
+          0.0,
+          -0.09000000357627869
+        ],
+        "max": [
+          0.12999999523162842,
+          0.013000000268220901,
+          0.10430000722408295
+        ]
+      },
+      "vertices": 288,
+      "triangles": 564,
+      "materials": [
+        "material.black-plastic",
+        "material.dark-metal",
+        "material.blind-white"
+      ]
+    },
+    {
+      "id": "object.pegboard",
+      "source": "assets/source/v1/pegboard.blend",
+      "runtime": "assets/runtime/v1/pegboard.glb",
+      "boundsM": {
+        "min": [
+          -0.2793999910354614,
+          0.0,
+          -0.01600000075995922
+        ],
+        "max": [
+          0.2793999910354614,
+          0.5587999820709229,
+          0.029856953769922256
+        ]
+      },
+      "vertices": 10016,
+      "triangles": 19968,
+      "materials": [
+        "material.white-metal",
+        "material.chrome"
+      ]
+    },
+    {
+      "id": "object.felt-board",
+      "source": "assets/source/v1/felt-board.blend",
+      "runtime": "assets/runtime/v1/felt-board.glb",
+      "boundsM": {
+        "min": [
+          -0.44449999928474426,
+          0.0,
+          -0.008999999612569809
+        ],
+        "max": [
+          0.44449999928474426,
+          0.45719999074935913,
+          0.008999999612569809
+        ]
+      },
+      "vertices": 96,
+      "triangles": 188,
+      "materials": [
+        "material.black-mesh"
+      ]
+    },
+    {
+      "id": "object.piano",
+      "source": "assets/source/v1/piano.blend",
+      "runtime": "assets/runtime/v1/piano.glb",
+      "boundsM": {
+        "min": [
+          -0.6535000205039978,
+          0.0,
+          -0.16600000858306885
+        ],
+        "max": [
+          0.6535000205039978,
+          0.12310000509023666,
+          0.16599999368190765
+        ]
+      },
+      "vertices": 34268,
+      "triangles": 65164,
+      "materials": [
+        "material.black-plastic",
+        "material.keycap-white",
+        "material.rubber",
+        "material.dark-metal"
+      ]
+    },
+    {
+      "id": "object.piano-stand",
+      "source": "assets/source/v1/piano-stand.blend",
+      "runtime": "assets/runtime/v1/piano-stand.glb",
+      "boundsM": {
+        "min": [
+          -0.4700000286102295,
+          0.006999939680099487,
+          -0.21500004827976227
+        ],
+        "max": [
+          0.4699999988079071,
+          0.689000129699707,
+          0.21500003337860107
+        ]
+      },
+      "vertices": 1080,
+      "triangles": 2124,
+      "materials": [
+        "material.black-paint"
+      ]
+    },
+    {
+      "id": "object.music-rest",
+      "source": "assets/source/v1/music-rest.blend",
+      "runtime": "assets/runtime/v1/music-rest.glb",
+      "boundsM": {
+        "min": [
+          -0.24500000476837158,
+          0.0,
+          -0.031109366565942764
+        ],
+        "max": [
+          0.24500000476837158,
+          0.24776744842529297,
+          0.034999996423721313
+        ]
+      },
+      "vertices": 192,
+      "triangles": 376,
+      "materials": [
+        "material.black-plastic"
+      ]
+    },
+    {
+      "id": "object.piano-chair",
+      "source": "assets/source/v1/piano-chair.blend",
+      "runtime": "assets/runtime/v1/piano-chair.glb",
+      "boundsM": {
+        "min": [
+          -0.22000013291835785,
+          0.009508758783340454,
+          -0.25
+        ],
+        "max": [
+          0.22000005841255188,
+          0.8789892196655273,
+          0.21500010788440704
+        ]
+      },
+      "vertices": 3204,
+      "triangles": 6320,
+      "materials": [
+        "material.black-paint",
+        "material.fabric-gray",
+        "material.black-plastic"
+      ]
+    },
+    {
+      "id": "object.floor-lamp",
+      "source": "assets/source/v1/floor-lamp.blend",
+      "runtime": "assets/runtime/v1/floor-lamp.glb",
+      "boundsM": {
+        "min": [
+          -0.3406054675579071,
+          -0.0016256710514426231,
+          -0.12999999523162842
+        ],
+        "max": [
+          0.12999999523162842,
+          1.7471909523010254,
+          0.17242184281349182
+        ]
+      },
+      "vertices": 1376,
+      "triangles": 2716,
+      "materials": [
+        "material.black-paint",
+        "emit.floor",
+        "material.rubber"
+      ]
+    },
+    {
+      "id": "object.fan",
+      "source": "assets/source/v1/fan.blend",
+      "runtime": "assets/runtime/v1/fan.glb",
+      "boundsM": {
+        "min": [
+          -0.6029956936836243,
+          0.05499999225139618,
+          -0.6029956936836243
+        ],
+        "max": [
+          0.6029956936836243,
+          0.25,
+          0.6029956936836243
+        ]
+      },
+      "vertices": 1402,
+      "triangles": 2772,
+      "materials": [
+        "material.black-paint",
+        "emit.fan"
+      ]
+    },
+    {
+      "id": "object.ceiling-vent",
+      "source": "assets/source/v1/ceiling-vent.blend",
+      "runtime": "assets/runtime/v1/ceiling-vent.glb",
+      "boundsM": {
+        "min": [
+          -0.15000000596046448,
+          -0.004999999888241291,
+          -0.07999999821186066
+        ],
+        "max": [
+          0.15000000596046448,
+          0.014000000432133675,
+          0.07999999821186066
+        ]
+      },
+      "vertices": 2496,
+      "triangles": 4888,
+      "materials": [
+        "material.white-metal",
+        "material.black-plastic"
+      ]
+    }
+  ]
+}

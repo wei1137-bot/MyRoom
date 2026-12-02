@@ -1,0 +1,11 @@
+{
+  "objects": 42,
+  "assets": 103,
+  "originalAssetsUnchanged": 98,
+  "changedMeshes": [
+    "object.white-cabinet-near",
+    "object.window-blinds"
+  ],
+  "removed": "object.laptop-riser",
+  "sourceSceneSha256": "ba79d4716900df41dad0dc10ce10872613447ccd5a15a4c6c6f58b6c9acf773f"
+}
