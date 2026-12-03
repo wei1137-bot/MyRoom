@@ -31,6 +31,7 @@ async function basisTexture(renderer:WebGLRenderer,asset:RenderAsset,width:numbe
 export async function createPrecomputedLighting(renderer:WebGLRenderer,manifest:LightingManifest,onRestored:()=>void=()=>{}){
   if(!renderer.extensions.has('EXT_color_buffer_float'))throw new Error('此设备不支持浮点光照合成目标，使用动态低开销预览。');
   const count=manifest.lights.length;
+  const [probeWidth,probeHeight]=manifest.reflectionSize??[512,256];
   if(count>8)throw new Error('当前合成器最多8个独立基底；请扩展分批累加，不能静默漏灯。');
   const load=async(assets:RenderAsset[],width:number,height:number,flip:boolean)=>{
     const results=await Promise.allSettled(assets.map(a=>basisTexture(renderer,a,width,height,flip))),failed=results.find(r=>r.status==='rejected');
@@ -39,18 +40,18 @@ export async function createPrecomputedLighting(renderer:WebGLRenderer,manifest:
   };
   const diffuse=await load(manifest.lights.map(l=>l.diffuse),manifest.atlasSize,manifest.atlasSize,false);
   let probes:DataTexture[];
-  try{probes=await load(manifest.lights.map(l=>l.reflection),512,256,true);}catch(error){for(const t of diffuse)t.dispose();throw error;}
+  try{probes=await load(manifest.lights.map(l=>l.reflection),probeWidth,probeHeight,true);}catch(error){for(const t of diffuse)t.dispose();throw error;}
   const uniforms:Record<string,{value:unknown}>={};
   for(let i=0;i<count;i++){uniforms['basis'+i]={value:diffuse[i]};uniforms['range'+i]={value:manifest.lights[i].diffuse.range};uniforms['weight'+i]={value:new Vector3()};}
   const material=new ShaderMaterial({toneMapped:false,depthTest:false,depthWrite:false,uniforms,vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`varying vec2 vUv;${manifest.lights.map((_,i)=>`uniform sampler2D basis${i};uniform float range${i};uniform vec3 weight${i};`).join('')}void main(){vec3 sum=vec3(0.);${manifest.lights.map((_,i)=>`{vec4 t=texture2D(basis${i},vUv);sum+=t.rgb*t.a*range${i}*weight${i};}`).join('')}gl_FragColor=vec4(sum,1.);}`});
   const quad=new Mesh(new PlaneGeometry(2,2),material),scene=new ThreeScene(),camera=new OrthographicCamera(-1,1,1,-1,0,1);scene.add(quad);
   const target=(w:number,h:number)=>{const t=new WebGLRenderTarget(w,h,{type:HalfFloatType,minFilter:LinearFilter,magFilter:LinearFilter,depthBuffer:false,stencilBuffer:false});t.texture.colorSpace=LinearSRGBColorSpace;return t;};
-  const lightmap=target(manifest.atlasSize,manifest.atlasSize),probeTarget=target(512,256);probeTarget.texture.mapping=EquirectangularReflectionMapping;
+  const lightmap=target(manifest.atlasSize,manifest.atlasSize),probeTarget=target(probeWidth,probeHeight);probeTarget.texture.mapping=EquirectangularReflectionMapping;
   const pmrem=new PMREMGenerator(renderer);let reflection:ReturnType<PMREMGenerator['fromEquirectangular']>|null=null,dirty=true,probeDirty=true;
   let weightKey='',lastProbe=-Infinity,disposed=false;
   const restore=async()=>{
     try{
-      await Promise.all(manifest.lights.flatMap((l,i)=>[[l.diffuse,diffuse[i],manifest.atlasSize,manifest.atlasSize,false],[l.reflection,probes[i],512,256,true]].map(async entry=>{
+      await Promise.all(manifest.lights.flatMap((l,i)=>[[l.diffuse,diffuse[i],manifest.atlasSize,manifest.atlasSize,false],[l.reflection,probes[i],probeWidth,probeHeight,true]].map(async entry=>{
         const [asset,texture,w,h,flip]=entry as [RenderAsset,DataTexture,number,number,boolean];const raw=await basisPixels(asset,w,h,flip);if(disposed)return;texture.image.data=raw;texture.needsUpdate=true;renderer.initTexture(texture);
       })));
       if(!disposed){dirty=probeDirty=true;onRestored();}
@@ -66,13 +67,16 @@ export async function createPrecomputedLighting(renderer:WebGLRenderer,manifest:
     texture:lightmap.texture,
     get environment(){return reflection?.texture??null;},
     validate(){
-      let maxAbsoluteError=0,signal=0,error=0;const pixel=new Uint16Array(4),size=manifest.atlasSize;
+      let maxAbsoluteError=0,signal=0,error=0,outsideHalfFloatTolerance=0;const pixel=new Uint16Array(4),size=manifest.atlasSize;
       for(const [index,[u,v]] of samplePoints.entries()){
         const x=Math.floor(u*size),y=Math.floor(v*size);renderer.readRenderTargetPixels(lightmap,x,y,1,1,pixel);
         for(let c=0;c<3;c++){let expected=0;for(let i=0;i<count;i++){const bytes=diffuse[i].userData.samples[index] as number[];expected+=bytes[c]/255*bytes[3]/255*manifest.lights[i].diffuse.range*weights[i].getComponent(c)*Math.PI;}
-          const actual=DataUtils.fromHalfFloat(pixel[c]),delta=Math.abs(actual-expected);maxAbsoluteError=Math.max(maxAbsoluteError,delta);signal+=expected**2;error+=delta**2;}
+          const actual=DataUtils.fromHalfFloat(pixel[c]),delta=Math.abs(actual-expected);maxAbsoluteError=Math.max(maxAbsoluteError,delta);signal+=expected**2;error+=delta**2;
+          // Binary16 has ten fraction bits. Bright V5 texels need a relative bound;
+          // the absolute floor only covers float arithmetic and subnormal values.
+          if(!Number.isFinite(actual)||delta>Math.max(1e-6,Math.abs(expected)/1024))outsideHalfFloatTolerance++;}
       }
-      return {maxAbsoluteError,signal,relativeRmse:Math.sqrt(error/Math.max(signal,1e-20)),passed:maxAbsoluteError<.001,description:'64 GPU atlas readbacks versus CPU linear RGB basis sum; half-float rounding expected'};
+      return {maxAbsoluteError,signal,relativeRmse:Math.sqrt(error/Math.max(signal,1e-20)),outsideHalfFloatTolerance,passed:outsideHalfFloatTolerance===0,description:'64 GPU atlas readbacks versus CPU linear RGB basis sum; per-channel bound max(1e-6, abs(expected)/1024) for binary16 precision'};
     },
     setWeights(value:[number,number,number][]){const key=JSON.stringify(value);if(key===weightKey)return;weightKey=key;value.forEach((v,i)=>weights[i].fromArray(v));dirty=probeDirty=true;},
     render(reflections:boolean,forceProbe=false){
@@ -83,7 +87,7 @@ export async function createPrecomputedLighting(renderer:WebGLRenderer,manifest:
       }
       return reflections&&probeDirty;
     },
-    resourceEstimate(){return {basisTextureMiB:+((manifest.atlasSize**2*4*count+512*256*4*count)/1048576).toFixed(2),compositeTargetsMiB:+((manifest.atlasSize**2*8+512*256*8)/1048576).toFixed(2),reflectionProbeMiB:reflection?+(reflection.width*reflection.height*8/1048576).toFixed(2):0,estimateNote:'GPU byte budget estimate; not driver-measured VRAM'};},
+    resourceEstimate(){return {basisTextureMiB:+((manifest.atlasSize**2*4*count+probeWidth*probeHeight*4*count)/1048576).toFixed(2),compositeTargetsMiB:+((manifest.atlasSize**2*8+probeWidth*probeHeight*8)/1048576).toFixed(2),reflectionProbeMiB:reflection?+(reflection.width*reflection.height*8/1048576).toFixed(2):0,estimateNote:'GPU byte budget estimate; not driver-measured VRAM'};},
     dispose(){disposed=true;renderer.domElement.removeEventListener('webglcontextrestored',restore);for(const t of [...diffuse,...probes])t.dispose();lightmap.dispose();probeTarget.dispose();reflection?.dispose();pmrem.dispose();quad.geometry.dispose();material.dispose();},
   };
 }

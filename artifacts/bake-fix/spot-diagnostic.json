@@ -1,0 +1,287 @@
+{
+  "errors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "profiles": {},
+  "spotPicks": [
+    {
+      "x": 630,
+      "y": 405,
+      "id": "object.duvet"
+    },
+    {
+      "x": 797,
+      "y": 449,
+      "id": "object.duvet"
+    },
+    {
+      "x": 497,
+      "y": 405,
+      "id": "object.duvet"
+    }
+  ],
+  "composition": {
+    "maxAbsoluteError": 0.0050211108268936044,
+    "signal": 1134.7974778335022,
+    "relativeRmse": 0.0003040040706211812,
+    "outsideHalfFloatTolerance": 0,
+    "passed": true,
+    "description": "64 GPU atlas readbacks versus CPU linear RGB basis sum; per-channel bound max(1e-6, abs(expected)/1024) for binary16 precision",
+    "receivers": [
+      {
+        "id": "object.window-blinds",
+        "materials": [
+          {
+            "name": "material.blind-white",
+            "hybrid": true,
+            "atlas": false,
+            "key": "room-night-v1-false-receiver-v2-false",
+            "env": "e11bc13b-91a8-46af-a1b2-cf641557582c"
+          }
+        ]
+      },
+      {
+        "id": "object.duvet",
+        "materials": [
+          {
+            "name": "material.fabric-white",
+            "hybrid": true,
+            "atlas": false,
+            "key": "room-night-v1-false-receiver-v2-false",
+            "env": "e11bc13b-91a8-46af-a1b2-cf641557582c"
+          }
+        ]
+      },
+      {
+        "id": "object.chair",
+        "materials": [
+          {
+            "name": "material.black-paint",
+            "hybrid": true,
+            "atlas": false,
+            "key": "room-night-v1-false-receiver-v2-false",
+            "env": "e11bc13b-91a8-46af-a1b2-cf641557582c"
+          },
+          {
+            "name": "material.black-plastic",
+            "hybrid": true,
+            "atlas": false,
+            "key": "room-night-v1-false-receiver-v2-false",
+            "env": "e11bc13b-91a8-46af-a1b2-cf641557582c"
+          },
+          {
+            "name": "material.rubber",
+            "hybrid": true,
+            "atlas": false,
+            "key": "room-night-v1-false-receiver-v2-false",
+            "env": "e11bc13b-91a8-46af-a1b2-cf641557582c"
+          },
+          {
+            "name": "material.dark-metal",
+            "hybrid": true,
+            "atlas": false,
+            "key": "room-night-v1-false-receiver-v2-false",
+            "env": "e11bc13b-91a8-46af-a1b2-cf641557582c"
+          },
+          {
+            "name": "material.black-mesh",
+            "hybrid": true,
+            "atlas": false,
+            "key": "room-night-v1-false-receiver-v2-false",
+            "env": "e11bc13b-91a8-46af-a1b2-cf641557582c"
+          }
+        ]
+      },
+      {
+        "id": "object.black-shelf",
+        "materials": [
+          {
+            "name": "material.glass",
+            "hybrid": true,
+            "atlas": false,
+            "key": "room-night-v1-false-receiver-v2-false",
+            "env": "e11bc13b-91a8-46af-a1b2-cf641557582c"
+          },
+          {
+            "name": "material.black-paint",
+            "hybrid": true,
+            "atlas": false,
+            "key": "room-night-v1-false-receiver-v2-false",
+            "env": "e11bc13b-91a8-46af-a1b2-cf641557582c"
+          }
+        ]
+      },
+      {
+        "id": "object.white-cabinet",
+        "materials": [
+          {
+            "name": "material.white-metal",
+            "hybrid": true,
+            "atlas": false,
+            "key": "room-night-v1-false-receiver-v2-false",
+            "env": "e11bc13b-91a8-46af-a1b2-cf641557582c"
+          },
+          {
+            "name": "material.glass",
+            "hybrid": true,
+            "atlas": false,
+            "key": "room-night-v1-false-receiver-v2-false",
+            "env": "e11bc13b-91a8-46af-a1b2-cf641557582c"
+          }
+        ]
+      },
+      {
+        "id": "object.clear-shelf",
+        "materials": [
+          {
+            "name": "material.acrylic",
+            "hybrid": true,
+            "atlas": false,
+            "key": "room-night-v1-false-receiver-v2-false",
+            "env": "e11bc13b-91a8-46af-a1b2-cf641557582c"
+          }
+        ]
+      },
+      {
+        "id": "object.trolley",
+        "materials": [
+          {
+            "name": "material.rubber",
+            "hybrid": true,
+            "atlas": false,
+            "key": "room-night-v1-false-receiver-v2-false",
+            "env": "e11bc13b-91a8-46af-a1b2-cf641557582c"
+          },
+          {
+            "name": "material.white-metal",
+            "hybrid": true,
+            "atlas": false,
+            "key": "room-night-v1-false-receiver-v2-false",
+            "env": "e11bc13b-91a8-46af-a1b2-cf641557582c"
+          }
+        ]
+      },
+      {
+        "id": "object.computer-keyboard",
+        "materials": [
+          {
+            "name": "material.keycap-purple",
+            "hybrid": true,
+            "atlas": false,
+            "key": "room-night-v1-false-receiver-v2-false",
+            "env": "e11bc13b-91a8-46af-a1b2-cf641557582c"
+          },
+          {
+            "name": "material.keycap-white",
+            "hybrid": true,
+            "atlas": false,
+            "key": "room-night-v1-false-receiver-v2-false",
+            "env": "e11bc13b-91a8-46af-a1b2-cf641557582c"
+          }
+        ]
+      },
+      {
+        "id": "object.pegboard",
+        "materials": [
+          {
+            "name": "material.white-metal",
+            "hybrid": true,
+            "atlas": false,
+            "key": "room-night-v1-false-receiver-v2-false",
+            "env": "e11bc13b-91a8-46af-a1b2-cf641557582c"
+          },
+          {
+            "name": "material.chrome",
+            "hybrid": true,
+            "atlas": false,
+            "key": "room-night-v1-false-receiver-v2-false",
+            "env": "e11bc13b-91a8-46af-a1b2-cf641557582c"
+          }
+        ]
+      },
+      {
+        "id": "object.piano",
+        "materials": [
+          {
+            "name": "material.rubber",
+            "hybrid": true,
+            "atlas": false,
+            "key": "room-night-v1-false-receiver-v2-false",
+            "env": "e11bc13b-91a8-46af-a1b2-cf641557582c"
+          },
+          {
+            "name": "material.keycap-white",
+            "hybrid": true,
+            "atlas": false,
+            "key": "room-night-v1-false-receiver-v2-false",
+            "env": "e11bc13b-91a8-46af-a1b2-cf641557582c"
+          },
+          {
+            "name": "material.black-plastic",
+            "hybrid": true,
+            "atlas": false,
+            "key": "room-night-v1-false-receiver-v2-false",
+            "env": "e11bc13b-91a8-46af-a1b2-cf641557582c"
+          },
+          {
+            "name": "material.dark-metal",
+            "hybrid": true,
+            "atlas": false,
+            "key": "room-night-v1-false-receiver-v2-false",
+            "env": "e11bc13b-91a8-46af-a1b2-cf641557582c"
+          }
+        ]
+      },
+      {
+        "id": "object.piano-stand",
+        "materials": [
+          {
+            "name": "material.black-paint",
+            "hybrid": true,
+            "atlas": false,
+            "key": "room-night-v1-false-receiver-v2-false",
+            "env": "e11bc13b-91a8-46af-a1b2-cf641557582c"
+          }
+        ]
+      },
+      {
+        "id": "object.ceiling-vent",
+        "materials": [
+          {
+            "name": "material.white-metal",
+            "hybrid": true,
+            "atlas": false,
+            "key": "room-night-v1-false-receiver-v2-false",
+            "env": "e11bc13b-91a8-46af-a1b2-cf641557582c"
+          },
+          {
+            "name": "material.black-plastic",
+            "hybrid": true,
+            "atlas": false,
+            "key": "room-night-v1-false-receiver-v2-false",
+            "env": "e11bc13b-91a8-46af-a1b2-cf641557582c"
+          }
+        ]
+      },
+      {
+        "id": "object.white-cabinet-near",
+        "materials": [
+          {
+            "name": "material.bookcase-back",
+            "hybrid": true,
+            "atlas": false,
+            "key": "room-night-v1-false-receiver-v2-false",
+            "env": "e11bc13b-91a8-46af-a1b2-cf641557582c"
+          },
+          {
+            "name": "material.white-foil",
+            "hybrid": true,
+            "atlas": false,
+            "key": "room-night-v1-false-receiver-v2-false",
+            "env": "e11bc13b-91a8-46af-a1b2-cf641557582c"
+          }
+        ]
+      }
+    ]
+  }
+}

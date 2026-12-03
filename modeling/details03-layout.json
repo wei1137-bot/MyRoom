@@ -1,0 +1,17 @@
+{
+  "sourceIds": [
+    "ref.3feb51b2113f7b106db426ac276cf3050162b3c84bb4f17f3b98cd42fa2c5e01",
+    "ref.8380401453c3b2c65c2840c8381586b2140588e307e021c6444ae8fad896eb87",
+    "ref.41677493677b2145fff9f18b0aa14585e728304b833e76f242cc719bbb321a91",
+    "ref.281621a0248346248fcbfaa6bd5bd58ecc1b9dabc0c3cd49a7691e69f502858a",
+    "ref.2892866e4fa2e26dbc20ff7f4e1b23edeae0d26e20f040a04d400a78f08c3762"
+  ],
+  "changed": [
+    "object.chair",
+    "object.piano-chair",
+    "object.door-entry",
+    "object.door-closet"
+  ],
+  "source": "assets/source/v6/sill02/room-v6-sill02.blend",
+  "fabricMaterial": "material.fabric-charcoal.details03"
+}

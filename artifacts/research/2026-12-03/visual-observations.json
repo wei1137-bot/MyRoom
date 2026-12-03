@@ -1,0 +1,7 @@
+{
+  "dawnBoxAblation": {
+    "displayRmse255": 1.6207990570497421,
+    "maxDifference255": 25,
+    "interpretation": "Bed camera dominated by matte surfaces; small whole-frame difference does not establish reflection accuracy. Distant box is an approximation to uncorrected probe."
+  }
+}

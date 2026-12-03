@@ -1,0 +1,30 @@
+{
+  "version": "v6",
+  "objects": [
+    {
+      "id": "object.monitor",
+      "source": "assets/source/v6/monitor.blend",
+      "runtime": "assets/runtime/v6/monitor.glb"
+    },
+    {
+      "id": "object.chair",
+      "source": "assets/source/v6/chair.blend",
+      "runtime": "assets/runtime/v6/chair.glb"
+    },
+    {
+      "id": "object.felt-board",
+      "source": "assets/source/v6/felt-board.blend",
+      "runtime": "assets/runtime/v6/felt-board.glb"
+    },
+    {
+      "id": "object.window-blinds",
+      "source": "assets/source/v6/window-blinds.blend",
+      "runtime": "assets/runtime/v6/window-blinds.glb"
+    },
+    {
+      "id": "object.footstool",
+      "source": "assets/source/v6/footstool.blend",
+      "runtime": "assets/runtime/v6/footstool.glb"
+    }
+  ]
+}

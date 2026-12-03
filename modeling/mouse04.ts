@@ -1,0 +1,24 @@
+import {readFile,writeFile,mkdir,copyFile,access} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import sharp from 'sharp';
+import {Color} from 'three';
+import {NodeIO} from '@gltf-transform/core';
+import {ALL_EXTENSIONS} from '@gltf-transform/extensions';
+import type {Scene,ReferenceCatalog,Fact,Vec3} from '../src/domain/types';
+const archive='data/archive/v6-details03',directory='data/raw/2026-12-04-mx3s/',hash=async(p:string)=>createHash('sha256').update(await readFile(p)).digest('hex');
+if(process.argv[2]==='prepare'){
+ await mkdir(archive,{recursive:true});try{await access(archive+'/scene.json');}catch{await copyFile('data/scene.json',archive+'/scene.json');await copyFile('data/runtime/manifest.json',archive+'/runtime-manifest.json');}
+ const scene=JSON.parse(await readFile(archive+'/scene.json','utf8')) as Scene,catalog=JSON.parse(await readFile('data/references/index.json','utf8')) as ReferenceCatalog,sourceIds:string[]=[];
+ for(const a of scene.assets)if(await hash(a.path)!==a.sha256)throw Error('Delivered asset changed '+a.path);
+ for(const name of ['user-request.txt','official-notes.txt','official-top.png','official-angle.png']){const data=await readFile(directory+name),sha256=await hash(directory+name),id='ref.'+sha256,png=name.endsWith('.png'),meta=png?await sharp(data).metadata():null;sourceIds.push(id);if(!catalog.sources.some(s=>s.id===id))catalog.sources.push({id,kind:png?'product':'document',path:directory+name,sha256,bytes:data.length,mimeType:png?'image/png':'text/plain',widthPx:meta?.width??null,heightPx:meta?.height??null,orientation:null,thumbnailPath:null,ingestedAt:new Date().toISOString(),capturedAt:null,batchId:'2026-12-04-mx3s',lightingState:null,reviewStatus:'reviewed',notes:'用户确认白色MX Master 3S；官方规格/同系列白壳图参考，不认定用户为Mac版。产品图不进房间照片图库。'});}
+ await writeFile('data/references/index.json',JSON.stringify(catalog,null,2)+'\n');
+ const estimate=<T>(value:T,unit:string,error:number):Fact<T>=>({value,status:'estimated',sourceIds,method:'official-product-image-constrained-material',uncertainty:{absolute:error,unit},notes:'浅灰白类别按用户确认，精确材质参数为中性光估计，非照片阴影采色。'});
+ const colors={shell:['#e6e7e4',.57,0],grip:['#d1d3cf',.86,0],trim:['#a4aaa7',.68,0],metal:['#c2c7c9',.31,.85],gap:['#5c6362',.83,0]} as const;
+ const materials:Record<string,string>={};for(const[key,[color,roughness,metalness]]of Object.entries(colors)){const id='material.mx3s-'+key+'.v6';materials[key]=id;scene.materials.push({id,label:'MX Master 3S '+key,baseColorLinear:estimate(new Color(color).toArray() as Vec3,'linear-reflectance',.04),roughness:estimate(roughness,'1',.08),metalness:estimate(metalness,'1',.05),transmission:estimate(0,'1',.02),ior:estimate(1.5,'1',.08),textureAssetIds:[],notes:'局部材质，不修改既有mouse-olive或共用白色材质；无图片烘焙阴影。'});}
+ await writeFile('modeling/mouse04-prepared.json',JSON.stringify(scene,null,2)+'\n');await writeFile('modeling/mouse04-layout.json',JSON.stringify({sourceIds,materials,sizeM:[.0843,.051,.1249],bottomYM:-.001,source:'assets/source/v6/details03/room-v6-details03.blend',notes:'Nominal manufacturer bbox; detailed curvature is estimated. Bottom offset keeps feet on existing 3mm pad with unchanged mouse root.'},null,2)+'\n');
+}else{
+ const scene=JSON.parse(await readFile('modeling/mouse04-prepared.json','utf8')) as Scene,cfg=JSON.parse(await readFile('modeling/mouse04-layout.json','utf8')),mouse=scene.objects.find(o=>o.id==='object.mouse')!,io=new NodeIO().registerExtensions(ALL_EXTENSIONS),runtime='assets/runtime/v6/mouse04/mouse.glb',doc=await io.read(runtime);await io.write(runtime,doc);
+ const assets=[{id:'asset.mouse.source.v6-mouse04',path:'assets/source/v6/mouse04/mouse.blend',kind:'editable-model' as const,derivedFrom:['asset.room-full.source.v6-details03',mouse.assetId!]},{id:'asset.mouse.mesh.v6-mouse04',path:runtime,kind:'mesh' as const,derivedFrom:['asset.mouse.source.v6-mouse04']},{id:'asset.room-full.source.v6-mouse04',path:'assets/source/v6/mouse04/room-v6-mouse04.blend',kind:'editable-model' as const,derivedFrom:['asset.room-full.source.v6-details03','asset.mouse.source.v6-mouse04']}];
+ for(const a of assets)scene.assets.push({...a,label:a.id,sha256:await hash(a.path),sourceIds:cfg.sourceIds,license:'Project-authored geometry',notes:'仅替换MX Master 3S鼠标，旧140资产和全部根位姿保留。'});
+ mouse.label='Logitech MX Master 3S · 白色';mouse.assetId=assets[1].id;mouse.materialIds=[...Object.values(cfg.materials) as string[],'material.rubber'];mouse.dimensionsM={value:cfg.sizeM,status:'confirmed',sourceIds:cfg.sourceIds,method:'manufacturer-published-nominal-bounding-box',uncertainty:null,notes:'厂标宽84.3/高51/长124.9mm；不是用户实物测量或公差。模型外包按厂标约束，曲面/按键位置仍估计。'};mouse.notes='用户确认白色罗技MX Master 3S。按官方Pale Gray外壳参考建立右手非对称掌托/拇指翼、双金属滚轮及滚花、左右按键分缝、侧键/轮模式键/手势键和USB-C口。参考图含Mac系列，仅借外形，不认定用户SKU。位置与角度保持。未使用官方产品图作为运行纹理，细节为估计，非扫描/CAD。';scene.revision++;scene.updatedAt=new Date().toISOString();await writeFile('data/scene.json',JSON.stringify(scene,null,2)+'\n');
+}

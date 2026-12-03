@@ -2,8 +2,8 @@
   "schemaVersion": "1.0.0",
   "id": "room.personal",
   "label": "个人房间 · V5 外退百叶帘、桌面比例与低位琴架",
-  "revision": 5,
-  "updatedAt": "2026-12-02T19:43:09.743Z",
+  "revision": 9,
+  "updatedAt": "2026-12-03T20:08:21.746Z",
   "units": "m",
   "referenceCatalog": "data/references/index.json",
   "coordinateSystem": {
@@ -2289,6 +2289,571 @@
       ],
       "license": "Project-authored geometry",
       "notes": "V4 retained. Blinds moved outward, laptop dimensions and desktop arrangement updated; piano rests just above duvet."
+    },
+    {
+      "id": "asset.monitor.source.v6",
+      "label": "27英寸显示器 · AOC AM400G机械臂 · editable V6",
+      "kind": "editable-model",
+      "path": "assets/source/v6/monitor.blend",
+      "sha256": "f55a323bcff0b9c50bc55cd6df4f2d6905d076335338a7a5422440198e00e410",
+      "sourceIds": [
+        "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+        "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+        "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
+        "ref.91fe9c2354eb6f58a3ad99c37aad79e1fdd9a6f39cbac4d5d8aa5b999c511a52",
+        "ref.595ddfbb01b816324f1807393e3fe9304735eaea153364558fe5ee8d2e790160",
+        "ref.a3465649bb1940e2084c1cc1f5259dc58193c86f5ea3f7ca8f8665626eec25af",
+        "ref.1b1b8168240b96b1aafc465ad78f451e47da70e9c111e60c38612292044d5987",
+        "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+        "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+        "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+        "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859",
+        "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+        "ref.b676196e9c2933ecbced16b0524a45408cad021ffe5c5aa7897df080c173354d"
+      ],
+      "derivedFrom": [
+        "asset.room-full.source.v5"
+      ],
+      "license": "Project-authored geometry",
+      "notes": "Localized V6 correction; earlier assets and stable object roots preserved."
+    },
+    {
+      "id": "asset.monitor.mesh.v6",
+      "label": "27英寸显示器 · AOC AM400G机械臂 · GLB V6",
+      "kind": "mesh",
+      "path": "assets/runtime/v6/monitor.glb",
+      "sha256": "3746bd904cd4c5589a6172e478771f1656ebc7e2645635a6efe487afd502e82d",
+      "sourceIds": [
+        "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+        "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+        "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
+        "ref.91fe9c2354eb6f58a3ad99c37aad79e1fdd9a6f39cbac4d5d8aa5b999c511a52",
+        "ref.595ddfbb01b816324f1807393e3fe9304735eaea153364558fe5ee8d2e790160",
+        "ref.a3465649bb1940e2084c1cc1f5259dc58193c86f5ea3f7ca8f8665626eec25af",
+        "ref.1b1b8168240b96b1aafc465ad78f451e47da70e9c111e60c38612292044d5987",
+        "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+        "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+        "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+        "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859",
+        "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+        "ref.b676196e9c2933ecbced16b0524a45408cad021ffe5c5aa7897df080c173354d"
+      ],
+      "derivedFrom": [
+        "asset.monitor.source.v6"
+      ],
+      "license": "Project-authored geometry",
+      "notes": "Metric Y-up. Mesh seat/back/headrest use fine RGBA weave alpha mask; no room illumination in material images."
+    },
+    {
+      "id": "asset.chair.source.v6",
+      "label": "Staples Dexley UN56946 网布椅 · editable V6",
+      "kind": "editable-model",
+      "path": "assets/source/v6/chair.blend",
+      "sha256": "12b056dfed61e3b271fdcd8bd7caac9c2a93e24840f2b5af609c752e0114d06f",
+      "sourceIds": [
+        "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+        "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+        "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
+        "ref.1b1b8168240b96b1aafc465ad78f451e47da70e9c111e60c38612292044d5987",
+        "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+        "ref.df04ddfd0e2f1be06e1f23334fec20b0108c28d673c6da13bdc6713856d6c78b",
+        "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+        "ref.4e009685d49bf63c339ebeb25b6b1c7bbaf2064e0118d7b6ba7fbb8e1ccc18ae",
+        "ref.ca5deec17fc14f7195b3129aecc9636c964e25b885aa649ba443f620a295aeb7",
+        "ref.d6de29f14c76142328f4c660315a58f391a630d61dd6b3d7454a46acd350f85a",
+        "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+        "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d"
+      ],
+      "derivedFrom": [
+        "asset.room-full.source.v5"
+      ],
+      "license": "Project-authored geometry",
+      "notes": "Localized V6 correction; earlier assets and stable object roots preserved."
+    },
+    {
+      "id": "asset.chair.mesh.v6",
+      "label": "Staples Dexley UN56946 网布椅 · GLB V6",
+      "kind": "mesh",
+      "path": "assets/runtime/v6/chair.glb",
+      "sha256": "3230e4be03a9b632e85c04c6d777ff5618470f4a56170420d8c70bff23f51d64",
+      "sourceIds": [
+        "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+        "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+        "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
+        "ref.1b1b8168240b96b1aafc465ad78f451e47da70e9c111e60c38612292044d5987",
+        "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+        "ref.df04ddfd0e2f1be06e1f23334fec20b0108c28d673c6da13bdc6713856d6c78b",
+        "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+        "ref.4e009685d49bf63c339ebeb25b6b1c7bbaf2064e0118d7b6ba7fbb8e1ccc18ae",
+        "ref.ca5deec17fc14f7195b3129aecc9636c964e25b885aa649ba443f620a295aeb7",
+        "ref.d6de29f14c76142328f4c660315a58f391a630d61dd6b3d7454a46acd350f85a",
+        "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+        "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d"
+      ],
+      "derivedFrom": [
+        "asset.chair.source.v6"
+      ],
+      "license": "Project-authored geometry",
+      "notes": "Metric Y-up. Mesh seat/back/headrest use fine RGBA weave alpha mask; no room illumination in material images."
+    },
+    {
+      "id": "asset.felt-board.source.v6",
+      "label": "35 × 18 英寸墙面毛毡板 · editable V6",
+      "kind": "editable-model",
+      "path": "assets/source/v6/felt-board.blend",
+      "sha256": "b9c83c13e3e72a252259126be08942474e0996e2a5eacd59670499de85060a58",
+      "sourceIds": [
+        "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+        "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+        "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
+        "ref.0be4c7e50087a3e713e9048d75455ffbc1e1e8269fcf225f9d8ca74a10f6a636",
+        "ref.b06b3689d192af22e42cf1df83923cd863f8bd0e47d197a6f8901ae3ec4a998c",
+        "ref.2497249e6ffc38cbb723e5d78c7323bd74272cfab25c6d87f06b5e979968429c",
+        "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+        "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+      ],
+      "derivedFrom": [
+        "asset.room-full.source.v5"
+      ],
+      "license": "Project-authored geometry",
+      "notes": "Localized V6 correction; earlier assets and stable object roots preserved."
+    },
+    {
+      "id": "asset.felt-board.mesh.v6",
+      "label": "35 × 18 英寸墙面毛毡板 · GLB V6",
+      "kind": "mesh",
+      "path": "assets/runtime/v6/felt-board.glb",
+      "sha256": "9d151aa3a73f6430f78b7d92cb3ce2b7730b3f8afe90ba0f89491fbf1cfe09b5",
+      "sourceIds": [
+        "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+        "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+        "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
+        "ref.0be4c7e50087a3e713e9048d75455ffbc1e1e8269fcf225f9d8ca74a10f6a636",
+        "ref.b06b3689d192af22e42cf1df83923cd863f8bd0e47d197a6f8901ae3ec4a998c",
+        "ref.2497249e6ffc38cbb723e5d78c7323bd74272cfab25c6d87f06b5e979968429c",
+        "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+        "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+      ],
+      "derivedFrom": [
+        "asset.felt-board.source.v6"
+      ],
+      "license": "Project-authored geometry",
+      "notes": "Metric Y-up. Mesh seat/back/headrest use fine RGBA weave alpha mask; no room illumination in material images."
+    },
+    {
+      "id": "asset.window-blinds.source.v6",
+      "label": "窗框与百叶帘 · editable V6",
+      "kind": "editable-model",
+      "path": "assets/source/v6/window-blinds.blend",
+      "sha256": "f08991f661b3b0537481ecc1be4b28009062ff5a29bd07a4d875cfa36a4a3a71",
+      "sourceIds": [
+        "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+        "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+        "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
+        "ref.e20e20b8e71d864f93bedcd9cc777d6f7186d598152d09ef4d7055a179cb9cc9",
+        "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+        "ref.895f0ba86608790983a05bcf7d78f92d7f927f5306ce27bf9b0439405b28eaa4",
+        "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+        "ref.4e009685d49bf63c339ebeb25b6b1c7bbaf2064e0118d7b6ba7fbb8e1ccc18ae",
+        "ref.ca5deec17fc14f7195b3129aecc9636c964e25b885aa649ba443f620a295aeb7",
+        "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+        "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+        "ref.a566c81293c89742f606882363f74ba9275881af85f8e3c26400b1922db0addd"
+      ],
+      "derivedFrom": [
+        "asset.room-full.source.v5"
+      ],
+      "license": "Project-authored geometry",
+      "notes": "Localized V6 correction; earlier assets and stable object roots preserved."
+    },
+    {
+      "id": "asset.window-blinds.mesh.v6",
+      "label": "窗框与百叶帘 · GLB V6",
+      "kind": "mesh",
+      "path": "assets/runtime/v6/window-blinds.glb",
+      "sha256": "0ca26814ca50ac71942d352203fd432a4738610a5cee1118f34a4b74a1aa9f0f",
+      "sourceIds": [
+        "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+        "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+        "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
+        "ref.e20e20b8e71d864f93bedcd9cc777d6f7186d598152d09ef4d7055a179cb9cc9",
+        "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+        "ref.895f0ba86608790983a05bcf7d78f92d7f927f5306ce27bf9b0439405b28eaa4",
+        "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+        "ref.4e009685d49bf63c339ebeb25b6b1c7bbaf2064e0118d7b6ba7fbb8e1ccc18ae",
+        "ref.ca5deec17fc14f7195b3129aecc9636c964e25b885aa649ba443f620a295aeb7",
+        "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+        "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+        "ref.a566c81293c89742f606882363f74ba9275881af85f8e3c26400b1922db0addd"
+      ],
+      "derivedFrom": [
+        "asset.window-blinds.source.v6"
+      ],
+      "license": "Project-authored geometry",
+      "notes": "Metric Y-up. Mesh seat/back/headrest use fine RGBA weave alpha mask; no room illumination in material images."
+    },
+    {
+      "id": "asset.footstool.source.v6",
+      "label": "桌下脚凳 · 米色软垫/黑腿 · editable V6",
+      "kind": "editable-model",
+      "path": "assets/source/v6/footstool.blend",
+      "sha256": "70327e729302abe00e166c3098103a4812f196abdacc2bb4e7703692b210488e",
+      "sourceIds": [
+        "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+        "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+        "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
+        "ref.a3465649bb1940e2084c1cc1f5259dc58193c86f5ea3f7ca8f8665626eec25af",
+        "ref.064a3c832515f6cfa32887ffdc6f2c700e3fdba1c31a01e036fb8e0366750866",
+        "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+        "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+        "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d"
+      ],
+      "derivedFrom": [],
+      "license": "Project-authored geometry",
+      "notes": "Localized V6 correction; earlier assets and stable object roots preserved."
+    },
+    {
+      "id": "asset.footstool.mesh.v6",
+      "label": "桌下脚凳 · 米色软垫/黑腿 · GLB V6",
+      "kind": "mesh",
+      "path": "assets/runtime/v6/footstool.glb",
+      "sha256": "8e2c743ed608bdac508b2b04f2150312fe0a7ae9d6c938505a972e54c45ca1ce",
+      "sourceIds": [
+        "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+        "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+        "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
+        "ref.a3465649bb1940e2084c1cc1f5259dc58193c86f5ea3f7ca8f8665626eec25af",
+        "ref.064a3c832515f6cfa32887ffdc6f2c700e3fdba1c31a01e036fb8e0366750866",
+        "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+        "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+        "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d"
+      ],
+      "derivedFrom": [
+        "asset.footstool.source.v6"
+      ],
+      "license": "Project-authored geometry",
+      "notes": "Metric Y-up. Mesh seat/back/headrest use fine RGBA weave alpha mask; no room illumination in material images."
+    },
+    {
+      "id": "asset.texture.dexley-weave.v6",
+      "label": "Dexley细织网布RGBA",
+      "kind": "texture",
+      "path": "assets/source/v6/dexley-weave.png",
+      "sha256": "a07c89ce84e49fd1b0ee3e82aa43424ef4fc0bcc63d153116df611976fa7af01",
+      "sourceIds": [
+        "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+        "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+        "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624"
+      ],
+      "derivedFrom": [
+        "asset.chair.source.v6"
+      ],
+      "license": "Project-authored procedural texture",
+      "notes": "Neutral fiber color + repeated cutout weave. No photographed shadows."
+    },
+    {
+      "id": "asset.room-full.source.v6",
+      "label": "完整可编辑房间 · V6",
+      "kind": "editable-model",
+      "path": "assets/source/v6/room-v6.blend",
+      "sha256": "ed5f576655b00e21a1a64402bef1612f1f76448a30847951b85766784ae2c5bd",
+      "sourceIds": [
+        "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+        "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+        "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624"
+      ],
+      "derivedFrom": [
+        "asset.room-full.source.v5",
+        "asset.monitor.source.v6",
+        "asset.chair.source.v6",
+        "asset.felt-board.source.v6",
+        "asset.window-blinds.source.v6",
+        "asset.footstool.source.v6"
+      ],
+      "license": "Project-authored geometry",
+      "notes": "AM400G arm, Dexley chair, confirmed footstool and localized dark materials. Existing root poses unchanged."
+    },
+    {
+      "id": "asset.window-blinds.source.v6-sill02",
+      "path": "assets/source/v6/sill02/window-blinds.blend",
+      "kind": "editable-model",
+      "derivedFrom": [
+        "asset.window-blinds.source.v6",
+        "asset.window-blinds.mesh.v6"
+      ],
+      "label": "asset.window-blinds.source.v6-sill02",
+      "sha256": "c90080537c0fc71dbf328ab15760ec5bced0f76f9a7107759983f191c628e198",
+      "sourceIds": [
+        "ref.fb8f761ede322b6c74ecd42efb5e23b123771ff8479239f861fac2a1bb48a138"
+      ],
+      "license": "Project-authored geometry",
+      "notes": "Only existing black sill translated downward; all previously delivered assets and root poses preserved."
+    },
+    {
+      "id": "asset.window-blinds.mesh.v6-sill02",
+      "path": "assets/runtime/v6/sill02/window-blinds.glb",
+      "kind": "mesh",
+      "derivedFrom": [
+        "asset.window-blinds.source.v6-sill02"
+      ],
+      "label": "asset.window-blinds.mesh.v6-sill02",
+      "sha256": "a491d8e1c76a0fde1c99c3ba5e4a49af78a3a170855de2ccd725cb89edfdb3fd",
+      "sourceIds": [
+        "ref.fb8f761ede322b6c74ecd42efb5e23b123771ff8479239f861fac2a1bb48a138"
+      ],
+      "license": "Project-authored geometry",
+      "notes": "Only existing black sill translated downward; all previously delivered assets and root poses preserved."
+    },
+    {
+      "id": "asset.room-full.source.v6-sill02",
+      "path": "assets/source/v6/sill02/room-v6-sill02.blend",
+      "kind": "editable-model",
+      "derivedFrom": [
+        "asset.room-full.source.v6",
+        "asset.window-blinds.source.v6-sill02"
+      ],
+      "label": "asset.room-full.source.v6-sill02",
+      "sha256": "52dc7994a32adc8bfb10653fd0faedf8cc05f6b521993941c073300ca977dd24",
+      "sourceIds": [
+        "ref.fb8f761ede322b6c74ecd42efb5e23b123771ff8479239f861fac2a1bb48a138"
+      ],
+      "license": "Project-authored geometry",
+      "notes": "Only existing black sill translated downward; all previously delivered assets and root poses preserved."
+    },
+    {
+      "id": "asset.chair.source.v6-details03",
+      "label": "Staples Dexley UN56946 网布椅 · details03可编辑源",
+      "kind": "editable-model",
+      "path": "assets/source/v6/details03/chair.blend",
+      "sha256": "b3aec7e308e35f8f8e31568ff8e5f893728168b903384f43b6f15a5ca5a73891",
+      "sourceIds": [
+        "ref.3feb51b2113f7b106db426ac276cf3050162b3c84bb4f17f3b98cd42fa2c5e01",
+        "ref.8380401453c3b2c65c2840c8381586b2140588e307e021c6444ae8fad896eb87",
+        "ref.41677493677b2145fff9f18b0aa14585e728304b833e76f242cc719bbb321a91",
+        "ref.281621a0248346248fcbfaa6bd5bd58ecc1b9dabc0c3cd49a7691e69f502858a",
+        "ref.2892866e4fa2e26dbc20ff7f4e1b23edeae0d26e20f040a04d400a78f08c3762"
+      ],
+      "derivedFrom": [
+        "asset.room-full.source.v6-sill02",
+        "asset.chair.mesh.v6"
+      ],
+      "license": "Project-authored geometry",
+      "notes": "局部修正，全部旧交付资产保留。"
+    },
+    {
+      "id": "asset.chair.mesh.v6-details03",
+      "label": "Staples Dexley UN56946 网布椅 · details03",
+      "kind": "mesh",
+      "path": "assets/runtime/v6/details03/chair.glb",
+      "sha256": "2c7a4c59b8034c65a4cc712c03c0553efcdbf789bbbcdd98eaf9a065559f2af5",
+      "sourceIds": [
+        "ref.3feb51b2113f7b106db426ac276cf3050162b3c84bb4f17f3b98cd42fa2c5e01",
+        "ref.8380401453c3b2c65c2840c8381586b2140588e307e021c6444ae8fad896eb87",
+        "ref.41677493677b2145fff9f18b0aa14585e728304b833e76f242cc719bbb321a91",
+        "ref.281621a0248346248fcbfaa6bd5bd58ecc1b9dabc0c3cd49a7691e69f502858a",
+        "ref.2892866e4fa2e26dbc20ff7f4e1b23edeae0d26e20f040a04d400a78f08c3762"
+      ],
+      "derivedFrom": [
+        "asset.chair.source.v6-details03"
+      ],
+      "license": "Project-authored geometry",
+      "notes": "米/Y-up，仅本对象修改；旧根位姿不动。"
+    },
+    {
+      "id": "asset.piano-chair.source.v6-details03",
+      "label": "钢琴旁灰色座椅 · details03可编辑源",
+      "kind": "editable-model",
+      "path": "assets/source/v6/details03/piano-chair.blend",
+      "sha256": "6fb91b66057aa2daf54a1dc7226b5abbcd4b3c92ca83a048709ded929101a92f",
+      "sourceIds": [
+        "ref.3feb51b2113f7b106db426ac276cf3050162b3c84bb4f17f3b98cd42fa2c5e01",
+        "ref.8380401453c3b2c65c2840c8381586b2140588e307e021c6444ae8fad896eb87",
+        "ref.41677493677b2145fff9f18b0aa14585e728304b833e76f242cc719bbb321a91",
+        "ref.281621a0248346248fcbfaa6bd5bd58ecc1b9dabc0c3cd49a7691e69f502858a",
+        "ref.2892866e4fa2e26dbc20ff7f4e1b23edeae0d26e20f040a04d400a78f08c3762"
+      ],
+      "derivedFrom": [
+        "asset.room-full.source.v6-sill02",
+        "asset.piano-chair.mesh.v1"
+      ],
+      "license": "Project-authored geometry",
+      "notes": "局部修正，全部旧交付资产保留。"
+    },
+    {
+      "id": "asset.piano-chair.mesh.v6-details03",
+      "label": "钢琴旁灰色座椅 · details03",
+      "kind": "mesh",
+      "path": "assets/runtime/v6/details03/piano-chair.glb",
+      "sha256": "8d7a0f4f7a9523d400c730ee1306041fbba1a49fbc30a13ab5f929bbee0793f4",
+      "sourceIds": [
+        "ref.3feb51b2113f7b106db426ac276cf3050162b3c84bb4f17f3b98cd42fa2c5e01",
+        "ref.8380401453c3b2c65c2840c8381586b2140588e307e021c6444ae8fad896eb87",
+        "ref.41677493677b2145fff9f18b0aa14585e728304b833e76f242cc719bbb321a91",
+        "ref.281621a0248346248fcbfaa6bd5bd58ecc1b9dabc0c3cd49a7691e69f502858a",
+        "ref.2892866e4fa2e26dbc20ff7f4e1b23edeae0d26e20f040a04d400a78f08c3762"
+      ],
+      "derivedFrom": [
+        "asset.piano-chair.source.v6-details03"
+      ],
+      "license": "Project-authored geometry",
+      "notes": "米/Y-up，仅本对象修改；旧根位姿不动。"
+    },
+    {
+      "id": "asset.door-entry.source.v6-details03",
+      "label": "入口黑色双嵌板门 · details03可编辑源",
+      "kind": "editable-model",
+      "path": "assets/source/v6/details03/door-entry.blend",
+      "sha256": "b45f51f2ca6c4a661b8be3c80ebaa556a5777d2342b67ddc78350e1e62fbdd17",
+      "sourceIds": [
+        "ref.3feb51b2113f7b106db426ac276cf3050162b3c84bb4f17f3b98cd42fa2c5e01",
+        "ref.8380401453c3b2c65c2840c8381586b2140588e307e021c6444ae8fad896eb87",
+        "ref.41677493677b2145fff9f18b0aa14585e728304b833e76f242cc719bbb321a91",
+        "ref.281621a0248346248fcbfaa6bd5bd58ecc1b9dabc0c3cd49a7691e69f502858a",
+        "ref.2892866e4fa2e26dbc20ff7f4e1b23edeae0d26e20f040a04d400a78f08c3762"
+      ],
+      "derivedFrom": [
+        "asset.room-full.source.v6-sill02",
+        "asset.door-entry.mesh.v1"
+      ],
+      "license": "Project-authored geometry",
+      "notes": "局部修正，全部旧交付资产保留。"
+    },
+    {
+      "id": "asset.door-entry.mesh.v6-details03",
+      "label": "入口黑色双嵌板门 · details03",
+      "kind": "mesh",
+      "path": "assets/runtime/v6/details03/door-entry.glb",
+      "sha256": "ad33f2a70167499081a5428b973627ac3b2c2d99db75de0f83f327db1d53128c",
+      "sourceIds": [
+        "ref.3feb51b2113f7b106db426ac276cf3050162b3c84bb4f17f3b98cd42fa2c5e01",
+        "ref.8380401453c3b2c65c2840c8381586b2140588e307e021c6444ae8fad896eb87",
+        "ref.41677493677b2145fff9f18b0aa14585e728304b833e76f242cc719bbb321a91",
+        "ref.281621a0248346248fcbfaa6bd5bd58ecc1b9dabc0c3cd49a7691e69f502858a",
+        "ref.2892866e4fa2e26dbc20ff7f4e1b23edeae0d26e20f040a04d400a78f08c3762"
+      ],
+      "derivedFrom": [
+        "asset.door-entry.source.v6-details03"
+      ],
+      "license": "Project-authored geometry",
+      "notes": "米/Y-up，仅本对象修改；旧根位姿不动。"
+    },
+    {
+      "id": "asset.door-closet.source.v6-details03",
+      "label": "衣橱黑色双嵌板门 · details03可编辑源",
+      "kind": "editable-model",
+      "path": "assets/source/v6/details03/door-closet.blend",
+      "sha256": "7aec6d26ffc12f2d85819543f2833c52905fc524a75b1a4fde23e3893c52ccbf",
+      "sourceIds": [
+        "ref.3feb51b2113f7b106db426ac276cf3050162b3c84bb4f17f3b98cd42fa2c5e01",
+        "ref.8380401453c3b2c65c2840c8381586b2140588e307e021c6444ae8fad896eb87",
+        "ref.41677493677b2145fff9f18b0aa14585e728304b833e76f242cc719bbb321a91",
+        "ref.281621a0248346248fcbfaa6bd5bd58ecc1b9dabc0c3cd49a7691e69f502858a",
+        "ref.2892866e4fa2e26dbc20ff7f4e1b23edeae0d26e20f040a04d400a78f08c3762"
+      ],
+      "derivedFrom": [
+        "asset.room-full.source.v6-sill02",
+        "asset.door-closet.mesh.v1"
+      ],
+      "license": "Project-authored geometry",
+      "notes": "局部修正，全部旧交付资产保留。"
+    },
+    {
+      "id": "asset.door-closet.mesh.v6-details03",
+      "label": "衣橱黑色双嵌板门 · details03",
+      "kind": "mesh",
+      "path": "assets/runtime/v6/details03/door-closet.glb",
+      "sha256": "18b694bb51bd9634b5f8c819a53a6cfc95e339388d28ad829576e3e7e846813c",
+      "sourceIds": [
+        "ref.3feb51b2113f7b106db426ac276cf3050162b3c84bb4f17f3b98cd42fa2c5e01",
+        "ref.8380401453c3b2c65c2840c8381586b2140588e307e021c6444ae8fad896eb87",
+        "ref.41677493677b2145fff9f18b0aa14585e728304b833e76f242cc719bbb321a91",
+        "ref.281621a0248346248fcbfaa6bd5bd58ecc1b9dabc0c3cd49a7691e69f502858a",
+        "ref.2892866e4fa2e26dbc20ff7f4e1b23edeae0d26e20f040a04d400a78f08c3762"
+      ],
+      "derivedFrom": [
+        "asset.door-closet.source.v6-details03"
+      ],
+      "license": "Project-authored geometry",
+      "notes": "米/Y-up，仅本对象修改；旧根位姿不动。"
+    },
+    {
+      "id": "asset.room-full.source.v6-details03",
+      "label": "V6细节修正完整源",
+      "kind": "editable-model",
+      "path": "assets/source/v6/details03/room-v6-details03.blend",
+      "sha256": "65aecf9c1dcde0b57bfdac6a97ec0c91a74c432eaa0af6bceb6c5cb744652b56",
+      "sourceIds": [
+        "ref.3feb51b2113f7b106db426ac276cf3050162b3c84bb4f17f3b98cd42fa2c5e01",
+        "ref.8380401453c3b2c65c2840c8381586b2140588e307e021c6444ae8fad896eb87",
+        "ref.41677493677b2145fff9f18b0aa14585e728304b833e76f242cc719bbb321a91",
+        "ref.281621a0248346248fcbfaa6bd5bd58ecc1b9dabc0c3cd49a7691e69f502858a",
+        "ref.2892866e4fa2e26dbc20ff7f4e1b23edeae0d26e20f040a04d400a78f08c3762"
+      ],
+      "derivedFrom": [
+        "asset.room-full.source.v6-sill02",
+        "asset.chair.source.v6-details03",
+        "asset.piano-chair.source.v6-details03",
+        "asset.door-entry.source.v6-details03",
+        "asset.door-closet.source.v6-details03"
+      ],
+      "license": "Project-authored geometry",
+      "notes": "保留降低的窗棱与所有原根位姿，只修网椅/布椅/双门顶部内衬。"
+    },
+    {
+      "id": "asset.mouse.source.v6-mouse04",
+      "path": "assets/source/v6/mouse04/mouse.blend",
+      "kind": "editable-model",
+      "derivedFrom": [
+        "asset.room-full.source.v6-details03",
+        "asset.mouse.mesh.v1"
+      ],
+      "label": "asset.mouse.source.v6-mouse04",
+      "sha256": "2883c58c6d69eec96f2c0cf03f28e3f1df36d1e6d2c3520c59d0b23d88c56213",
+      "sourceIds": [
+        "ref.fce13a065e1a53072f290a1ef4b72954702584fed3282e87a89160f905d2abb7",
+        "ref.09ea2a39f770e15fb898049afdbdde72ef020b2f612a57d586395ea84b31f975",
+        "ref.e8295de38b1207a45fddc9c0e7f927b71e4f4390e7f6804228c99c9806a36a03",
+        "ref.bc7589f63f5757b0c5a4684a15d29b7b5fc3bdec5b9334fc2f89f2779028ae25"
+      ],
+      "license": "Project-authored geometry",
+      "notes": "仅替换MX Master 3S鼠标，旧140资产和全部根位姿保留。"
+    },
+    {
+      "id": "asset.mouse.mesh.v6-mouse04",
+      "path": "assets/runtime/v6/mouse04/mouse.glb",
+      "kind": "mesh",
+      "derivedFrom": [
+        "asset.mouse.source.v6-mouse04"
+      ],
+      "label": "asset.mouse.mesh.v6-mouse04",
+      "sha256": "effdfc985e60a19757093571187811bbbbf6dd967652c02c98a79f18f8c1504e",
+      "sourceIds": [
+        "ref.fce13a065e1a53072f290a1ef4b72954702584fed3282e87a89160f905d2abb7",
+        "ref.09ea2a39f770e15fb898049afdbdde72ef020b2f612a57d586395ea84b31f975",
+        "ref.e8295de38b1207a45fddc9c0e7f927b71e4f4390e7f6804228c99c9806a36a03",
+        "ref.bc7589f63f5757b0c5a4684a15d29b7b5fc3bdec5b9334fc2f89f2779028ae25"
+      ],
+      "license": "Project-authored geometry",
+      "notes": "仅替换MX Master 3S鼠标，旧140资产和全部根位姿保留。"
+    },
+    {
+      "id": "asset.room-full.source.v6-mouse04",
+      "path": "assets/source/v6/mouse04/room-v6-mouse04.blend",
+      "kind": "editable-model",
+      "derivedFrom": [
+        "asset.room-full.source.v6-details03",
+        "asset.mouse.source.v6-mouse04"
+      ],
+      "label": "asset.room-full.source.v6-mouse04",
+      "sha256": "bd5e652f0e8024e41a4bc0e451150df281255c899945f4d80f0b677006ab2fce",
+      "sourceIds": [
+        "ref.fce13a065e1a53072f290a1ef4b72954702584fed3282e87a89160f905d2abb7",
+        "ref.09ea2a39f770e15fb898049afdbdde72ef020b2f612a57d586395ea84b31f975",
+        "ref.e8295de38b1207a45fddc9c0e7f927b71e4f4390e7f6804228c99c9806a36a03",
+        "ref.bc7589f63f5757b0c5a4684a15d29b7b5fc3bdec5b9334fc2f89f2779028ae25"
+      ],
+      "license": "Project-authored geometry",
+      "notes": "仅替换MX Master 3S鼠标，旧140资产和全部根位姿保留。"
     }
   ],
   "materials": [
@@ -4088,6 +4653,1010 @@
       },
       "textureAssetIds": [],
       "notes": "薄背板外侧棕色、柜内一侧白色；不是独立垫高盒。"
+    },
+    {
+      "id": "material.felt-charcoal.v6",
+      "label": "深灰毛毡",
+      "baseColorLinear": {
+        "value": [
+          0.06480326668529614,
+          0.06662593863608139,
+          0.07227185067438519
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+          "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+          "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
+          "ref.0be4c7e50087a3e713e9048d75455ffbc1e1e8269fcf225f9d8ca74a10f6a636"
+        ],
+        "method": "user-confirmed-type-and-photo-fit-v6",
+        "uncertainty": {
+          "absolute": 0.04,
+          "unit": "linear-reflectance"
+        },
+        "notes": "颜色类别按用户确认；精确线性RGB为中性光下视觉估计，未从照片烘焙阴影。"
+      },
+      "roughness": {
+        "value": 0.99,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+          "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+          "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
+          "ref.0be4c7e50087a3e713e9048d75455ffbc1e1e8269fcf225f9d8ca74a10f6a636"
+        ],
+        "method": "user-confirmed-type-and-photo-fit-v6",
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "notes": "视觉材质估计。"
+      },
+      "metalness": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+          "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+          "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
+          "ref.0be4c7e50087a3e713e9048d75455ffbc1e1e8269fcf225f9d8ca74a10f6a636"
+        ],
+        "method": "user-confirmed-type-and-photo-fit-v6",
+        "uncertainty": {
+          "absolute": 0.05,
+          "unit": "1"
+        },
+        "notes": "涂漆/织物表面近似。"
+      },
+      "transmission": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+          "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+          "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
+          "ref.0be4c7e50087a3e713e9048d75455ffbc1e1e8269fcf225f9d8ca74a10f6a636"
+        ],
+        "method": "user-confirmed-type-and-photo-fit-v6",
+        "uncertainty": {
+          "absolute": 0.03,
+          "unit": "1"
+        },
+        "notes": "网布空隙使用alpha裁切，不用整体透射。"
+      },
+      "ior": {
+        "value": 1.5,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+          "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+          "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
+          "ref.0be4c7e50087a3e713e9048d75455ffbc1e1e8269fcf225f9d8ca74a10f6a636"
+        ],
+        "method": "user-confirmed-type-and-photo-fit-v6",
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "1"
+        },
+        "notes": "介质类别先验。"
+      },
+      "textureAssetIds": [],
+      "notes": "V6局部材质；不修改共用的旧白色/黑色材质。"
+    },
+    {
+      "id": "material.window-charcoal.v6",
+      "label": "黑色窄窗棱",
+      "baseColorLinear": {
+        "value": [
+          0.02217388478862708,
+          0.024157632443547246,
+          0.026241221889696346
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+          "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+          "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
+          "ref.a566c81293c89742f606882363f74ba9275881af85f8e3c26400b1922db0addd"
+        ],
+        "method": "user-confirmed-type-and-photo-fit-v6",
+        "uncertainty": {
+          "absolute": 0.04,
+          "unit": "linear-reflectance"
+        },
+        "notes": "颜色类别按用户确认；精确线性RGB为中性光下视觉估计，未从照片烘焙阴影。"
+      },
+      "roughness": {
+        "value": 0.62,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+          "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+          "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
+          "ref.a566c81293c89742f606882363f74ba9275881af85f8e3c26400b1922db0addd"
+        ],
+        "method": "user-confirmed-type-and-photo-fit-v6",
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "notes": "视觉材质估计。"
+      },
+      "metalness": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+          "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+          "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
+          "ref.a566c81293c89742f606882363f74ba9275881af85f8e3c26400b1922db0addd"
+        ],
+        "method": "user-confirmed-type-and-photo-fit-v6",
+        "uncertainty": {
+          "absolute": 0.05,
+          "unit": "1"
+        },
+        "notes": "涂漆/织物表面近似。"
+      },
+      "transmission": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+          "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+          "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
+          "ref.a566c81293c89742f606882363f74ba9275881af85f8e3c26400b1922db0addd"
+        ],
+        "method": "user-confirmed-type-and-photo-fit-v6",
+        "uncertainty": {
+          "absolute": 0.03,
+          "unit": "1"
+        },
+        "notes": "网布空隙使用alpha裁切，不用整体透射。"
+      },
+      "ior": {
+        "value": 1.5,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+          "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+          "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
+          "ref.a566c81293c89742f606882363f74ba9275881af85f8e3c26400b1922db0addd"
+        ],
+        "method": "user-confirmed-type-and-photo-fit-v6",
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "1"
+        },
+        "notes": "介质类别先验。"
+      },
+      "textureAssetIds": [],
+      "notes": "V6局部材质；不修改共用的旧白色/黑色材质。"
+    },
+    {
+      "id": "material.am400g-gray.v6",
+      "label": "AM400G 灰色臂壳",
+      "baseColorLinear": {
+        "value": [
+          0.09084171117479915,
+          0.09989872823822872,
+          0.10461648408208657
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+          "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+          "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
+          "ref.b676196e9c2933ecbced16b0524a45408cad021ffe5c5aa7897df080c173354d"
+        ],
+        "method": "user-confirmed-type-and-photo-fit-v6",
+        "uncertainty": {
+          "absolute": 0.04,
+          "unit": "linear-reflectance"
+        },
+        "notes": "颜色类别按用户确认；精确线性RGB为中性光下视觉估计，未从照片烘焙阴影。"
+      },
+      "roughness": {
+        "value": 0.43,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+          "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+          "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
+          "ref.b676196e9c2933ecbced16b0524a45408cad021ffe5c5aa7897df080c173354d"
+        ],
+        "method": "user-confirmed-type-and-photo-fit-v6",
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "notes": "视觉材质估计。"
+      },
+      "metalness": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+          "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+          "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
+          "ref.b676196e9c2933ecbced16b0524a45408cad021ffe5c5aa7897df080c173354d"
+        ],
+        "method": "user-confirmed-type-and-photo-fit-v6",
+        "uncertainty": {
+          "absolute": 0.05,
+          "unit": "1"
+        },
+        "notes": "涂漆/织物表面近似。"
+      },
+      "transmission": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+          "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+          "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
+          "ref.b676196e9c2933ecbced16b0524a45408cad021ffe5c5aa7897df080c173354d"
+        ],
+        "method": "user-confirmed-type-and-photo-fit-v6",
+        "uncertainty": {
+          "absolute": 0.03,
+          "unit": "1"
+        },
+        "notes": "网布空隙使用alpha裁切，不用整体透射。"
+      },
+      "ior": {
+        "value": 1.5,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+          "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+          "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
+          "ref.b676196e9c2933ecbced16b0524a45408cad021ffe5c5aa7897df080c173354d"
+        ],
+        "method": "user-confirmed-type-and-photo-fit-v6",
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "1"
+        },
+        "notes": "介质类别先验。"
+      },
+      "textureAssetIds": [],
+      "notes": "V6局部材质；不修改共用的旧白色/黑色材质。"
+    },
+    {
+      "id": "material.dexley-mesh.v6",
+      "label": "Dexley 黑色细织网布",
+      "baseColorLinear": {
+        "value": [
+          0.0343398068028541,
+          0.036889450395083165,
+          0.03820437158923601
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+          "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+          "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
+          "ref.d6de29f14c76142328f4c660315a58f391a630d61dd6b3d7454a46acd350f85a"
+        ],
+        "method": "user-confirmed-type-and-photo-fit-v6",
+        "uncertainty": {
+          "absolute": 0.04,
+          "unit": "linear-reflectance"
+        },
+        "notes": "颜色类别按用户确认；精确线性RGB为中性光下视觉估计，未从照片烘焙阴影。"
+      },
+      "roughness": {
+        "value": 0.96,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+          "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+          "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
+          "ref.d6de29f14c76142328f4c660315a58f391a630d61dd6b3d7454a46acd350f85a"
+        ],
+        "method": "user-confirmed-type-and-photo-fit-v6",
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "notes": "视觉材质估计。"
+      },
+      "metalness": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+          "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+          "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
+          "ref.d6de29f14c76142328f4c660315a58f391a630d61dd6b3d7454a46acd350f85a"
+        ],
+        "method": "user-confirmed-type-and-photo-fit-v6",
+        "uncertainty": {
+          "absolute": 0.05,
+          "unit": "1"
+        },
+        "notes": "涂漆/织物表面近似。"
+      },
+      "transmission": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+          "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+          "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
+          "ref.d6de29f14c76142328f4c660315a58f391a630d61dd6b3d7454a46acd350f85a"
+        ],
+        "method": "user-confirmed-type-and-photo-fit-v6",
+        "uncertainty": {
+          "absolute": 0.03,
+          "unit": "1"
+        },
+        "notes": "网布空隙使用alpha裁切，不用整体透射。"
+      },
+      "ior": {
+        "value": 1.5,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+          "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+          "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
+          "ref.d6de29f14c76142328f4c660315a58f391a630d61dd6b3d7454a46acd350f85a"
+        ],
+        "method": "user-confirmed-type-and-photo-fit-v6",
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "1"
+        },
+        "notes": "介质类别先验。"
+      },
+      "textureAssetIds": [
+        "asset.texture.dexley-weave.v6"
+      ],
+      "notes": "V6局部材质；不修改共用的旧白色/黑色材质。"
+    },
+    {
+      "id": "material.stool-ivory.v6",
+      "label": "脚凳米色软垫",
+      "baseColorLinear": {
+        "value": [
+          0.508881320845802,
+          0.47353149613845735,
+          0.3967552307153359
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+          "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+          "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
+          "ref.064a3c832515f6cfa32887ffdc6f2c700e3fdba1c31a01e036fb8e0366750866",
+          "ref.a3465649bb1940e2084c1cc1f5259dc58193c86f5ea3f7ca8f8665626eec25af"
+        ],
+        "method": "user-confirmed-type-and-photo-fit-v6",
+        "uncertainty": {
+          "absolute": 0.04,
+          "unit": "linear-reflectance"
+        },
+        "notes": "颜色类别按用户确认；精确线性RGB为中性光下视觉估计，未从照片烘焙阴影。"
+      },
+      "roughness": {
+        "value": 0.96,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+          "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+          "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
+          "ref.064a3c832515f6cfa32887ffdc6f2c700e3fdba1c31a01e036fb8e0366750866",
+          "ref.a3465649bb1940e2084c1cc1f5259dc58193c86f5ea3f7ca8f8665626eec25af"
+        ],
+        "method": "user-confirmed-type-and-photo-fit-v6",
+        "uncertainty": {
+          "absolute": 0.1,
+          "unit": "1"
+        },
+        "notes": "视觉材质估计。"
+      },
+      "metalness": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+          "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+          "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
+          "ref.064a3c832515f6cfa32887ffdc6f2c700e3fdba1c31a01e036fb8e0366750866",
+          "ref.a3465649bb1940e2084c1cc1f5259dc58193c86f5ea3f7ca8f8665626eec25af"
+        ],
+        "method": "user-confirmed-type-and-photo-fit-v6",
+        "uncertainty": {
+          "absolute": 0.05,
+          "unit": "1"
+        },
+        "notes": "涂漆/织物表面近似。"
+      },
+      "transmission": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+          "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+          "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
+          "ref.064a3c832515f6cfa32887ffdc6f2c700e3fdba1c31a01e036fb8e0366750866",
+          "ref.a3465649bb1940e2084c1cc1f5259dc58193c86f5ea3f7ca8f8665626eec25af"
+        ],
+        "method": "user-confirmed-type-and-photo-fit-v6",
+        "uncertainty": {
+          "absolute": 0.03,
+          "unit": "1"
+        },
+        "notes": "网布空隙使用alpha裁切，不用整体透射。"
+      },
+      "ior": {
+        "value": 1.5,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+          "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+          "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
+          "ref.064a3c832515f6cfa32887ffdc6f2c700e3fdba1c31a01e036fb8e0366750866",
+          "ref.a3465649bb1940e2084c1cc1f5259dc58193c86f5ea3f7ca8f8665626eec25af"
+        ],
+        "method": "user-confirmed-type-and-photo-fit-v6",
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "1"
+        },
+        "notes": "介质类别先验。"
+      },
+      "textureAssetIds": [],
+      "notes": "V6局部材质；不修改共用的旧白色/黑色材质。"
+    },
+    {
+      "id": "material.fabric-charcoal.details03",
+      "label": "灰色座椅细织软包",
+      "baseColorLinear": {
+        "value": [
+          0.08021982030622662,
+          0.08437621153575764,
+          0.09084171117479915
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.3feb51b2113f7b106db426ac276cf3050162b3c84bb4f17f3b98cd42fa2c5e01",
+          "ref.8380401453c3b2c65c2840c8381586b2140588e307e021c6444ae8fad896eb87",
+          "ref.41677493677b2145fff9f18b0aa14585e728304b833e76f242cc719bbb321a91",
+          "ref.281621a0248346248fcbfaa6bd5bd58ecc1b9dabc0c3cd49a7691e69f502858a",
+          "ref.2892866e4fa2e26dbc20ff7f4e1b23edeae0d26e20f040a04d400a78f08c3762"
+        ],
+        "method": "user-photo-constrained-local-model-details03",
+        "uncertainty": {
+          "absolute": 0.05,
+          "unit": "linear-reflectance"
+        },
+        "notes": "按用户灰色布椅实拍估计；未采样照片阴影作为颜色。"
+      },
+      "roughness": {
+        "value": 0.96,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.3feb51b2113f7b106db426ac276cf3050162b3c84bb4f17f3b98cd42fa2c5e01",
+          "ref.8380401453c3b2c65c2840c8381586b2140588e307e021c6444ae8fad896eb87",
+          "ref.41677493677b2145fff9f18b0aa14585e728304b833e76f242cc719bbb321a91",
+          "ref.281621a0248346248fcbfaa6bd5bd58ecc1b9dabc0c3cd49a7691e69f502858a",
+          "ref.2892866e4fa2e26dbc20ff7f4e1b23edeae0d26e20f040a04d400a78f08c3762"
+        ],
+        "method": "user-photo-constrained-local-model-details03",
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "1"
+        },
+        "notes": "按用户灰色布椅实拍估计；未采样照片阴影作为颜色。"
+      },
+      "metalness": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.3feb51b2113f7b106db426ac276cf3050162b3c84bb4f17f3b98cd42fa2c5e01",
+          "ref.8380401453c3b2c65c2840c8381586b2140588e307e021c6444ae8fad896eb87",
+          "ref.41677493677b2145fff9f18b0aa14585e728304b833e76f242cc719bbb321a91",
+          "ref.281621a0248346248fcbfaa6bd5bd58ecc1b9dabc0c3cd49a7691e69f502858a",
+          "ref.2892866e4fa2e26dbc20ff7f4e1b23edeae0d26e20f040a04d400a78f08c3762"
+        ],
+        "method": "user-photo-constrained-local-model-details03",
+        "uncertainty": {
+          "absolute": 0.02,
+          "unit": "1"
+        },
+        "notes": "按用户灰色布椅实拍估计；未采样照片阴影作为颜色。"
+      },
+      "transmission": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.3feb51b2113f7b106db426ac276cf3050162b3c84bb4f17f3b98cd42fa2c5e01",
+          "ref.8380401453c3b2c65c2840c8381586b2140588e307e021c6444ae8fad896eb87",
+          "ref.41677493677b2145fff9f18b0aa14585e728304b833e76f242cc719bbb321a91",
+          "ref.281621a0248346248fcbfaa6bd5bd58ecc1b9dabc0c3cd49a7691e69f502858a",
+          "ref.2892866e4fa2e26dbc20ff7f4e1b23edeae0d26e20f040a04d400a78f08c3762"
+        ],
+        "method": "user-photo-constrained-local-model-details03",
+        "uncertainty": {
+          "absolute": 0.02,
+          "unit": "1"
+        },
+        "notes": "按用户灰色布椅实拍估计；未采样照片阴影作为颜色。"
+      },
+      "ior": {
+        "value": 1.5,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.3feb51b2113f7b106db426ac276cf3050162b3c84bb4f17f3b98cd42fa2c5e01",
+          "ref.8380401453c3b2c65c2840c8381586b2140588e307e021c6444ae8fad896eb87",
+          "ref.41677493677b2145fff9f18b0aa14585e728304b833e76f242cc719bbb321a91",
+          "ref.281621a0248346248fcbfaa6bd5bd58ecc1b9dabc0c3cd49a7691e69f502858a",
+          "ref.2892866e4fa2e26dbc20ff7f4e1b23edeae0d26e20f040a04d400a78f08c3762"
+        ],
+        "method": "user-photo-constrained-local-model-details03",
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "1"
+        },
+        "notes": "按用户灰色布椅实拍估计；未采样照片阴影作为颜色。"
+      },
+      "textureAssetIds": [
+        "asset.texture.cloth-normal.v1"
+      ],
+      "notes": "复用原细织法线，不烘焙照片阴影。精确颜色与材料参数未测量。"
+    },
+    {
+      "id": "material.mx3s-shell.v6",
+      "label": "MX Master 3S shell",
+      "baseColorLinear": {
+        "value": [
+          0.7912979403281553,
+          0.7991027380100881,
+          0.775822218312646
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.fce13a065e1a53072f290a1ef4b72954702584fed3282e87a89160f905d2abb7",
+          "ref.09ea2a39f770e15fb898049afdbdde72ef020b2f612a57d586395ea84b31f975",
+          "ref.e8295de38b1207a45fddc9c0e7f927b71e4f4390e7f6804228c99c9806a36a03",
+          "ref.bc7589f63f5757b0c5a4684a15d29b7b5fc3bdec5b9334fc2f89f2779028ae25"
+        ],
+        "method": "official-product-image-constrained-material",
+        "uncertainty": {
+          "absolute": 0.04,
+          "unit": "linear-reflectance"
+        },
+        "notes": "浅灰白类别按用户确认，精确材质参数为中性光估计，非照片阴影采色。"
+      },
+      "roughness": {
+        "value": 0.57,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.fce13a065e1a53072f290a1ef4b72954702584fed3282e87a89160f905d2abb7",
+          "ref.09ea2a39f770e15fb898049afdbdde72ef020b2f612a57d586395ea84b31f975",
+          "ref.e8295de38b1207a45fddc9c0e7f927b71e4f4390e7f6804228c99c9806a36a03",
+          "ref.bc7589f63f5757b0c5a4684a15d29b7b5fc3bdec5b9334fc2f89f2779028ae25"
+        ],
+        "method": "official-product-image-constrained-material",
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "1"
+        },
+        "notes": "浅灰白类别按用户确认，精确材质参数为中性光估计，非照片阴影采色。"
+      },
+      "metalness": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.fce13a065e1a53072f290a1ef4b72954702584fed3282e87a89160f905d2abb7",
+          "ref.09ea2a39f770e15fb898049afdbdde72ef020b2f612a57d586395ea84b31f975",
+          "ref.e8295de38b1207a45fddc9c0e7f927b71e4f4390e7f6804228c99c9806a36a03",
+          "ref.bc7589f63f5757b0c5a4684a15d29b7b5fc3bdec5b9334fc2f89f2779028ae25"
+        ],
+        "method": "official-product-image-constrained-material",
+        "uncertainty": {
+          "absolute": 0.05,
+          "unit": "1"
+        },
+        "notes": "浅灰白类别按用户确认，精确材质参数为中性光估计，非照片阴影采色。"
+      },
+      "transmission": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.fce13a065e1a53072f290a1ef4b72954702584fed3282e87a89160f905d2abb7",
+          "ref.09ea2a39f770e15fb898049afdbdde72ef020b2f612a57d586395ea84b31f975",
+          "ref.e8295de38b1207a45fddc9c0e7f927b71e4f4390e7f6804228c99c9806a36a03",
+          "ref.bc7589f63f5757b0c5a4684a15d29b7b5fc3bdec5b9334fc2f89f2779028ae25"
+        ],
+        "method": "official-product-image-constrained-material",
+        "uncertainty": {
+          "absolute": 0.02,
+          "unit": "1"
+        },
+        "notes": "浅灰白类别按用户确认，精确材质参数为中性光估计，非照片阴影采色。"
+      },
+      "ior": {
+        "value": 1.5,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.fce13a065e1a53072f290a1ef4b72954702584fed3282e87a89160f905d2abb7",
+          "ref.09ea2a39f770e15fb898049afdbdde72ef020b2f612a57d586395ea84b31f975",
+          "ref.e8295de38b1207a45fddc9c0e7f927b71e4f4390e7f6804228c99c9806a36a03",
+          "ref.bc7589f63f5757b0c5a4684a15d29b7b5fc3bdec5b9334fc2f89f2779028ae25"
+        ],
+        "method": "official-product-image-constrained-material",
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "1"
+        },
+        "notes": "浅灰白类别按用户确认，精确材质参数为中性光估计，非照片阴影采色。"
+      },
+      "textureAssetIds": [],
+      "notes": "局部材质，不修改既有mouse-olive或共用白色材质；无图片烘焙阴影。"
+    },
+    {
+      "id": "material.mx3s-grip.v6",
+      "label": "MX Master 3S grip",
+      "baseColorLinear": {
+        "value": [
+          0.6375968739867731,
+          0.651405637412793,
+          0.623960391667596
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.fce13a065e1a53072f290a1ef4b72954702584fed3282e87a89160f905d2abb7",
+          "ref.09ea2a39f770e15fb898049afdbdde72ef020b2f612a57d586395ea84b31f975",
+          "ref.e8295de38b1207a45fddc9c0e7f927b71e4f4390e7f6804228c99c9806a36a03",
+          "ref.bc7589f63f5757b0c5a4684a15d29b7b5fc3bdec5b9334fc2f89f2779028ae25"
+        ],
+        "method": "official-product-image-constrained-material",
+        "uncertainty": {
+          "absolute": 0.04,
+          "unit": "linear-reflectance"
+        },
+        "notes": "浅灰白类别按用户确认，精确材质参数为中性光估计，非照片阴影采色。"
+      },
+      "roughness": {
+        "value": 0.86,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.fce13a065e1a53072f290a1ef4b72954702584fed3282e87a89160f905d2abb7",
+          "ref.09ea2a39f770e15fb898049afdbdde72ef020b2f612a57d586395ea84b31f975",
+          "ref.e8295de38b1207a45fddc9c0e7f927b71e4f4390e7f6804228c99c9806a36a03",
+          "ref.bc7589f63f5757b0c5a4684a15d29b7b5fc3bdec5b9334fc2f89f2779028ae25"
+        ],
+        "method": "official-product-image-constrained-material",
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "1"
+        },
+        "notes": "浅灰白类别按用户确认，精确材质参数为中性光估计，非照片阴影采色。"
+      },
+      "metalness": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.fce13a065e1a53072f290a1ef4b72954702584fed3282e87a89160f905d2abb7",
+          "ref.09ea2a39f770e15fb898049afdbdde72ef020b2f612a57d586395ea84b31f975",
+          "ref.e8295de38b1207a45fddc9c0e7f927b71e4f4390e7f6804228c99c9806a36a03",
+          "ref.bc7589f63f5757b0c5a4684a15d29b7b5fc3bdec5b9334fc2f89f2779028ae25"
+        ],
+        "method": "official-product-image-constrained-material",
+        "uncertainty": {
+          "absolute": 0.05,
+          "unit": "1"
+        },
+        "notes": "浅灰白类别按用户确认，精确材质参数为中性光估计，非照片阴影采色。"
+      },
+      "transmission": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.fce13a065e1a53072f290a1ef4b72954702584fed3282e87a89160f905d2abb7",
+          "ref.09ea2a39f770e15fb898049afdbdde72ef020b2f612a57d586395ea84b31f975",
+          "ref.e8295de38b1207a45fddc9c0e7f927b71e4f4390e7f6804228c99c9806a36a03",
+          "ref.bc7589f63f5757b0c5a4684a15d29b7b5fc3bdec5b9334fc2f89f2779028ae25"
+        ],
+        "method": "official-product-image-constrained-material",
+        "uncertainty": {
+          "absolute": 0.02,
+          "unit": "1"
+        },
+        "notes": "浅灰白类别按用户确认，精确材质参数为中性光估计，非照片阴影采色。"
+      },
+      "ior": {
+        "value": 1.5,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.fce13a065e1a53072f290a1ef4b72954702584fed3282e87a89160f905d2abb7",
+          "ref.09ea2a39f770e15fb898049afdbdde72ef020b2f612a57d586395ea84b31f975",
+          "ref.e8295de38b1207a45fddc9c0e7f927b71e4f4390e7f6804228c99c9806a36a03",
+          "ref.bc7589f63f5757b0c5a4684a15d29b7b5fc3bdec5b9334fc2f89f2779028ae25"
+        ],
+        "method": "official-product-image-constrained-material",
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "1"
+        },
+        "notes": "浅灰白类别按用户确认，精确材质参数为中性光估计，非照片阴影采色。"
+      },
+      "textureAssetIds": [],
+      "notes": "局部材质，不修改既有mouse-olive或共用白色材质；无图片烘焙阴影。"
+    },
+    {
+      "id": "material.mx3s-trim.v6",
+      "label": "MX Master 3S trim",
+      "baseColorLinear": {
+        "value": [
+          0.3712376804636741,
+          0.4019777798219466,
+          0.3864294337766795
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.fce13a065e1a53072f290a1ef4b72954702584fed3282e87a89160f905d2abb7",
+          "ref.09ea2a39f770e15fb898049afdbdde72ef020b2f612a57d586395ea84b31f975",
+          "ref.e8295de38b1207a45fddc9c0e7f927b71e4f4390e7f6804228c99c9806a36a03",
+          "ref.bc7589f63f5757b0c5a4684a15d29b7b5fc3bdec5b9334fc2f89f2779028ae25"
+        ],
+        "method": "official-product-image-constrained-material",
+        "uncertainty": {
+          "absolute": 0.04,
+          "unit": "linear-reflectance"
+        },
+        "notes": "浅灰白类别按用户确认，精确材质参数为中性光估计，非照片阴影采色。"
+      },
+      "roughness": {
+        "value": 0.68,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.fce13a065e1a53072f290a1ef4b72954702584fed3282e87a89160f905d2abb7",
+          "ref.09ea2a39f770e15fb898049afdbdde72ef020b2f612a57d586395ea84b31f975",
+          "ref.e8295de38b1207a45fddc9c0e7f927b71e4f4390e7f6804228c99c9806a36a03",
+          "ref.bc7589f63f5757b0c5a4684a15d29b7b5fc3bdec5b9334fc2f89f2779028ae25"
+        ],
+        "method": "official-product-image-constrained-material",
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "1"
+        },
+        "notes": "浅灰白类别按用户确认，精确材质参数为中性光估计，非照片阴影采色。"
+      },
+      "metalness": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.fce13a065e1a53072f290a1ef4b72954702584fed3282e87a89160f905d2abb7",
+          "ref.09ea2a39f770e15fb898049afdbdde72ef020b2f612a57d586395ea84b31f975",
+          "ref.e8295de38b1207a45fddc9c0e7f927b71e4f4390e7f6804228c99c9806a36a03",
+          "ref.bc7589f63f5757b0c5a4684a15d29b7b5fc3bdec5b9334fc2f89f2779028ae25"
+        ],
+        "method": "official-product-image-constrained-material",
+        "uncertainty": {
+          "absolute": 0.05,
+          "unit": "1"
+        },
+        "notes": "浅灰白类别按用户确认，精确材质参数为中性光估计，非照片阴影采色。"
+      },
+      "transmission": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.fce13a065e1a53072f290a1ef4b72954702584fed3282e87a89160f905d2abb7",
+          "ref.09ea2a39f770e15fb898049afdbdde72ef020b2f612a57d586395ea84b31f975",
+          "ref.e8295de38b1207a45fddc9c0e7f927b71e4f4390e7f6804228c99c9806a36a03",
+          "ref.bc7589f63f5757b0c5a4684a15d29b7b5fc3bdec5b9334fc2f89f2779028ae25"
+        ],
+        "method": "official-product-image-constrained-material",
+        "uncertainty": {
+          "absolute": 0.02,
+          "unit": "1"
+        },
+        "notes": "浅灰白类别按用户确认，精确材质参数为中性光估计，非照片阴影采色。"
+      },
+      "ior": {
+        "value": 1.5,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.fce13a065e1a53072f290a1ef4b72954702584fed3282e87a89160f905d2abb7",
+          "ref.09ea2a39f770e15fb898049afdbdde72ef020b2f612a57d586395ea84b31f975",
+          "ref.e8295de38b1207a45fddc9c0e7f927b71e4f4390e7f6804228c99c9806a36a03",
+          "ref.bc7589f63f5757b0c5a4684a15d29b7b5fc3bdec5b9334fc2f89f2779028ae25"
+        ],
+        "method": "official-product-image-constrained-material",
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "1"
+        },
+        "notes": "浅灰白类别按用户确认，精确材质参数为中性光估计，非照片阴影采色。"
+      },
+      "textureAssetIds": [],
+      "notes": "局部材质，不修改既有mouse-olive或共用白色材质；无图片烘焙阴影。"
+    },
+    {
+      "id": "material.mx3s-metal.v6",
+      "label": "MX Master 3S metal",
+      "baseColorLinear": {
+        "value": [
+          0.5394794890033748,
+          0.5711248294565854,
+          0.5840784178830671
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.fce13a065e1a53072f290a1ef4b72954702584fed3282e87a89160f905d2abb7",
+          "ref.09ea2a39f770e15fb898049afdbdde72ef020b2f612a57d586395ea84b31f975",
+          "ref.e8295de38b1207a45fddc9c0e7f927b71e4f4390e7f6804228c99c9806a36a03",
+          "ref.bc7589f63f5757b0c5a4684a15d29b7b5fc3bdec5b9334fc2f89f2779028ae25"
+        ],
+        "method": "official-product-image-constrained-material",
+        "uncertainty": {
+          "absolute": 0.04,
+          "unit": "linear-reflectance"
+        },
+        "notes": "浅灰白类别按用户确认，精确材质参数为中性光估计，非照片阴影采色。"
+      },
+      "roughness": {
+        "value": 0.31,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.fce13a065e1a53072f290a1ef4b72954702584fed3282e87a89160f905d2abb7",
+          "ref.09ea2a39f770e15fb898049afdbdde72ef020b2f612a57d586395ea84b31f975",
+          "ref.e8295de38b1207a45fddc9c0e7f927b71e4f4390e7f6804228c99c9806a36a03",
+          "ref.bc7589f63f5757b0c5a4684a15d29b7b5fc3bdec5b9334fc2f89f2779028ae25"
+        ],
+        "method": "official-product-image-constrained-material",
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "1"
+        },
+        "notes": "浅灰白类别按用户确认，精确材质参数为中性光估计，非照片阴影采色。"
+      },
+      "metalness": {
+        "value": 0.85,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.fce13a065e1a53072f290a1ef4b72954702584fed3282e87a89160f905d2abb7",
+          "ref.09ea2a39f770e15fb898049afdbdde72ef020b2f612a57d586395ea84b31f975",
+          "ref.e8295de38b1207a45fddc9c0e7f927b71e4f4390e7f6804228c99c9806a36a03",
+          "ref.bc7589f63f5757b0c5a4684a15d29b7b5fc3bdec5b9334fc2f89f2779028ae25"
+        ],
+        "method": "official-product-image-constrained-material",
+        "uncertainty": {
+          "absolute": 0.05,
+          "unit": "1"
+        },
+        "notes": "浅灰白类别按用户确认，精确材质参数为中性光估计，非照片阴影采色。"
+      },
+      "transmission": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.fce13a065e1a53072f290a1ef4b72954702584fed3282e87a89160f905d2abb7",
+          "ref.09ea2a39f770e15fb898049afdbdde72ef020b2f612a57d586395ea84b31f975",
+          "ref.e8295de38b1207a45fddc9c0e7f927b71e4f4390e7f6804228c99c9806a36a03",
+          "ref.bc7589f63f5757b0c5a4684a15d29b7b5fc3bdec5b9334fc2f89f2779028ae25"
+        ],
+        "method": "official-product-image-constrained-material",
+        "uncertainty": {
+          "absolute": 0.02,
+          "unit": "1"
+        },
+        "notes": "浅灰白类别按用户确认，精确材质参数为中性光估计，非照片阴影采色。"
+      },
+      "ior": {
+        "value": 1.5,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.fce13a065e1a53072f290a1ef4b72954702584fed3282e87a89160f905d2abb7",
+          "ref.09ea2a39f770e15fb898049afdbdde72ef020b2f612a57d586395ea84b31f975",
+          "ref.e8295de38b1207a45fddc9c0e7f927b71e4f4390e7f6804228c99c9806a36a03",
+          "ref.bc7589f63f5757b0c5a4684a15d29b7b5fc3bdec5b9334fc2f89f2779028ae25"
+        ],
+        "method": "official-product-image-constrained-material",
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "1"
+        },
+        "notes": "浅灰白类别按用户确认，精确材质参数为中性光估计，非照片阴影采色。"
+      },
+      "textureAssetIds": [],
+      "notes": "局部材质，不修改既有mouse-olive或共用白色材质；无图片烘焙阴影。"
+    },
+    {
+      "id": "material.mx3s-gap.v6",
+      "label": "MX Master 3S gap",
+      "baseColorLinear": {
+        "value": [
+          0.10702310296918527,
+          0.12477181755144427,
+          0.12213877222015301
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.fce13a065e1a53072f290a1ef4b72954702584fed3282e87a89160f905d2abb7",
+          "ref.09ea2a39f770e15fb898049afdbdde72ef020b2f612a57d586395ea84b31f975",
+          "ref.e8295de38b1207a45fddc9c0e7f927b71e4f4390e7f6804228c99c9806a36a03",
+          "ref.bc7589f63f5757b0c5a4684a15d29b7b5fc3bdec5b9334fc2f89f2779028ae25"
+        ],
+        "method": "official-product-image-constrained-material",
+        "uncertainty": {
+          "absolute": 0.04,
+          "unit": "linear-reflectance"
+        },
+        "notes": "浅灰白类别按用户确认，精确材质参数为中性光估计，非照片阴影采色。"
+      },
+      "roughness": {
+        "value": 0.83,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.fce13a065e1a53072f290a1ef4b72954702584fed3282e87a89160f905d2abb7",
+          "ref.09ea2a39f770e15fb898049afdbdde72ef020b2f612a57d586395ea84b31f975",
+          "ref.e8295de38b1207a45fddc9c0e7f927b71e4f4390e7f6804228c99c9806a36a03",
+          "ref.bc7589f63f5757b0c5a4684a15d29b7b5fc3bdec5b9334fc2f89f2779028ae25"
+        ],
+        "method": "official-product-image-constrained-material",
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "1"
+        },
+        "notes": "浅灰白类别按用户确认，精确材质参数为中性光估计，非照片阴影采色。"
+      },
+      "metalness": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.fce13a065e1a53072f290a1ef4b72954702584fed3282e87a89160f905d2abb7",
+          "ref.09ea2a39f770e15fb898049afdbdde72ef020b2f612a57d586395ea84b31f975",
+          "ref.e8295de38b1207a45fddc9c0e7f927b71e4f4390e7f6804228c99c9806a36a03",
+          "ref.bc7589f63f5757b0c5a4684a15d29b7b5fc3bdec5b9334fc2f89f2779028ae25"
+        ],
+        "method": "official-product-image-constrained-material",
+        "uncertainty": {
+          "absolute": 0.05,
+          "unit": "1"
+        },
+        "notes": "浅灰白类别按用户确认，精确材质参数为中性光估计，非照片阴影采色。"
+      },
+      "transmission": {
+        "value": 0,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.fce13a065e1a53072f290a1ef4b72954702584fed3282e87a89160f905d2abb7",
+          "ref.09ea2a39f770e15fb898049afdbdde72ef020b2f612a57d586395ea84b31f975",
+          "ref.e8295de38b1207a45fddc9c0e7f927b71e4f4390e7f6804228c99c9806a36a03",
+          "ref.bc7589f63f5757b0c5a4684a15d29b7b5fc3bdec5b9334fc2f89f2779028ae25"
+        ],
+        "method": "official-product-image-constrained-material",
+        "uncertainty": {
+          "absolute": 0.02,
+          "unit": "1"
+        },
+        "notes": "浅灰白类别按用户确认，精确材质参数为中性光估计，非照片阴影采色。"
+      },
+      "ior": {
+        "value": 1.5,
+        "status": "estimated",
+        "sourceIds": [
+          "ref.fce13a065e1a53072f290a1ef4b72954702584fed3282e87a89160f905d2abb7",
+          "ref.09ea2a39f770e15fb898049afdbdde72ef020b2f612a57d586395ea84b31f975",
+          "ref.e8295de38b1207a45fddc9c0e7f927b71e4f4390e7f6804228c99c9806a36a03",
+          "ref.bc7589f63f5757b0c5a4684a15d29b7b5fc3bdec5b9334fc2f89f2779028ae25"
+        ],
+        "method": "official-product-image-constrained-material",
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "1"
+        },
+        "notes": "浅灰白类别按用户确认，精确材质参数为中性光估计，非照片阴影采色。"
+      },
+      "textureAssetIds": [],
+      "notes": "局部材质，不修改既有mouse-olive或共用白色材质；无图片烘焙阴影。"
     }
   ],
   "objects": [
@@ -4588,29 +6157,34 @@
       },
       "dimensionsM": {
         "value": [
-          0.9113999999999999,
-          2.04,
-          0.06
+          1.0413999557495117,
+          2.167499989271164,
+          0.14649999886751175
         ],
         "status": "estimated",
         "sourceIds": [
           "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
           "ref.d36f4b40bebf4030e3c2681a3e96b22be9589ab9315d626988912c81c3b1bbbb",
-          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+          "ref.3feb51b2113f7b106db426ac276cf3050162b3c84bb4f17f3b98cd42fa2c5e01",
+          "ref.8380401453c3b2c65c2840c8381586b2140588e307e021c6444ae8fad896eb87",
+          "ref.41677493677b2145fff9f18b0aa14585e728304b833e76f242cc719bbb321a91",
+          "ref.281621a0248346248fcbfaa6bd5bd58ecc1b9dabc0c3cd49a7691e69f502858a",
+          "ref.2892866e4fa2e26dbc20ff7f4e1b23edeae0d26e20f040a04d400a78f08c3762"
         ],
         "uncertainty": {
           "absolute": 0.08,
           "unit": "m"
         },
-        "method": "mixed-nominal-and-photo-estimate",
-        "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+        "method": "photo-fit-and-derived-glb-bounds-details03",
+        "notes": "几何细节和尺寸均为照片约束的第一版估计。 details03实际网格外包，非现场实测。"
       },
-      "assetId": "asset.door-entry.mesh.v1",
+      "assetId": "asset.door-entry.mesh.v6-details03",
       "materialIds": [
         "material.black-paint"
       ],
       "modelingStatus": "draft",
-      "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      "notes": "几何细节和尺寸均为照片约束的第一版估计。 details03补齐黑色上门框内衬，封闭门叶与上框之间透光条缝，不改变门洞、门叶宽度或门根位姿。"
     },
     {
       "id": "object.door-closet",
@@ -4645,29 +6219,34 @@
       },
       "dimensionsM": {
         "value": [
-          0.9113999999999999,
-          2.04,
-          0.06
+          1.0413999557495117,
+          2.167499989271164,
+          0.14649999886751175
         ],
         "status": "estimated",
         "sourceIds": [
           "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
           "ref.d36f4b40bebf4030e3c2681a3e96b22be9589ab9315d626988912c81c3b1bbbb",
-          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+          "ref.3feb51b2113f7b106db426ac276cf3050162b3c84bb4f17f3b98cd42fa2c5e01",
+          "ref.8380401453c3b2c65c2840c8381586b2140588e307e021c6444ae8fad896eb87",
+          "ref.41677493677b2145fff9f18b0aa14585e728304b833e76f242cc719bbb321a91",
+          "ref.281621a0248346248fcbfaa6bd5bd58ecc1b9dabc0c3cd49a7691e69f502858a",
+          "ref.2892866e4fa2e26dbc20ff7f4e1b23edeae0d26e20f040a04d400a78f08c3762"
         ],
         "uncertainty": {
           "absolute": 0.08,
           "unit": "m"
         },
-        "method": "mixed-nominal-and-photo-estimate",
-        "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+        "method": "photo-fit-and-derived-glb-bounds-details03",
+        "notes": "几何细节和尺寸均为照片约束的第一版估计。 details03实际网格外包，非现场实测。"
       },
-      "assetId": "asset.door-closet.mesh.v1",
+      "assetId": "asset.door-closet.mesh.v6-details03",
       "materialIds": [
         "material.black-paint"
       ],
       "modelingStatus": "draft",
-      "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      "notes": "几何细节和尺寸均为照片约束的第一版估计。 details03补齐黑色上门框内衬，封闭门叶与上框之间透光条缝，不改变门洞、门叶宽度或门根位姿。"
     },
     {
       "id": "object.window-blinds",
@@ -4704,31 +6283,39 @@
       "dimensionsM": {
         "value": [
           1.9850000143051147,
-          1.5699999555945396,
+          1.6304403990507126,
           0.22049999982118607
         ],
         "status": "estimated",
         "sourceIds": [
+          "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+          "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+          "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
           "ref.e20e20b8e71d864f93bedcd9cc777d6f7186d598152d09ef4d7055a179cb9cc9",
           "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
           "ref.895f0ba86608790983a05bcf7d78f92d7f927f5306ce27bf9b0439405b28eaa4",
           "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
           "ref.4e009685d49bf63c339ebeb25b6b1c7bbaf2064e0118d7b6ba7fbb8e1ccc18ae",
-          "ref.ca5deec17fc14f7195b3129aecc9636c964e25b885aa649ba443f620a295aeb7"
+          "ref.ca5deec17fc14f7195b3129aecc9636c964e25b885aa649ba443f620a295aeb7",
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.a566c81293c89742f606882363f74ba9275881af85f8e3c26400b1922db0addd",
+          "ref.fb8f761ede322b6c74ecd42efb5e23b123771ff8479239f861fac2a1bb48a138"
         ],
         "uncertainty": {
           "absolute": 0.08,
           "unit": "m"
         },
-        "method": "user-corrected-layout-v4",
-        "notes": "外装帘片/顶盒与保留窗框的派生外包；不是窗洞尺寸，待实测。 最终数值由实际派生GLB的外包计算，仍是估算模型尺寸，不是现场实测。 最终数值由实际派生GLB的外包计算，仍是估算模型尺寸，不是现场实测。"
+        "method": "sill-only-lowering-and-derived-glb-bounds",
+        "notes": "外装帘片/顶盒与保留窗框的派生外包；不是窗洞尺寸，待实测。 最终数值由实际派生GLB的外包计算，仍是估算模型尺寸，不是现场实测。 最终数值由实际派生GLB的外包计算，仍是估算模型尺寸，不是现场实测。 V6实际GLB外包；并非现场实测。 2026-12-04仅窄窗棱降低；下沿约在推车顶上1cm，间隙估计误差约1cm，非实测。"
       },
-      "assetId": "asset.window-blinds.mesh.v5",
+      "assetId": "asset.window-blinds.mesh.v6-sill02",
       "materialIds": [
-        "material.blind-white"
+        "material.blind-white",
+        "material.window-charcoal.v6"
       ],
       "modelingStatus": "draft",
-      "notes": "V5覆盖此前方向误解：用户确认向墙外、远离床头/床尾（世界-Z）退。帘片、顶盒、梯带和拉绳相对V4向-Z移动20cm，保留此前上移4cm；相对V2为向外10cm。厘米数仍估算，窗框/窗台不动。"
+      "notes": "V5覆盖此前方向误解：用户确认向墙外、远离床头/床尾（世界-Z）退。帘片、顶盒、梯带和拉绳相对V4向-Z移动20cm，保留此前上移4cm；相对V2为向外10cm。厘米数仍估算，窗框/窗台不动。 V6最新用户确认：只有原有窄窗棱为黑色，墙体和推车保持白色；不增加窗下板带、横饰线或第二条踢脚线。窗棱/窗框/百叶高度保持V5原位，不再上移；原底部黑踢脚线不改。窗棱约在推车顶上方，准确间隙未实测。来源user-window-correction-02及照片f869c7c326986d204ba693bf8c6c1b0f。 2026-12-04最新要求覆盖此前窗棱高度不变：仅黑色窄窗棱下降约6.29cm，窗框/百叶/对象根位姿不变，无新板带或踢脚线。"
     },
     {
       "id": "object.desk",
@@ -4972,7 +6559,7 @@
     },
     {
       "id": "object.chair",
-      "label": "Staples 网布椅（具体型号未确认）",
+      "label": "Staples Dexley UN56946 网布椅",
       "category": "furniture",
       "pose": {
         "value": {
@@ -5006,30 +6593,45 @@
       },
       "dimensionsM": {
         "value": [
-          0.68,
-          1.2,
-          0.68
+          0.6987184584140778,
+          1.1905463933944702,
+          0.6752213835716248
         ],
         "status": "estimated",
         "sourceIds": [
+          "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+          "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+          "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
           "ref.1b1b8168240b96b1aafc465ad78f451e47da70e9c111e60c38612292044d5987",
           "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
           "ref.df04ddfd0e2f1be06e1f23334fec20b0108c28d673c6da13bdc6713856d6c78b",
-          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+          "ref.4e009685d49bf63c339ebeb25b6b1c7bbaf2064e0118d7b6ba7fbb8e1ccc18ae",
+          "ref.ca5deec17fc14f7195b3129aecc9636c964e25b885aa649ba443f620a295aeb7",
+          "ref.d6de29f14c76142328f4c660315a58f391a630d61dd6b3d7454a46acd350f85a",
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
+          "ref.3feb51b2113f7b106db426ac276cf3050162b3c84bb4f17f3b98cd42fa2c5e01",
+          "ref.8380401453c3b2c65c2840c8381586b2140588e307e021c6444ae8fad896eb87",
+          "ref.41677493677b2145fff9f18b0aa14585e728304b833e76f242cc719bbb321a91",
+          "ref.281621a0248346248fcbfaa6bd5bd58ecc1b9dabc0c3cd49a7691e69f502858a",
+          "ref.2892866e4fa2e26dbc20ff7f4e1b23edeae0d26e20f040a04d400a78f08c3762"
         ],
+        "method": "photo-fit-and-derived-glb-bounds-details03",
         "uncertainty": {
-          "absolute": 0.08,
+          "absolute": 0.07,
           "unit": "m"
         },
-        "method": "mixed-nominal-and-photo-estimate",
-        "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+        "notes": "官方同系列宽/深作为参考；高度在1.15062–1.29032m调节范围内暂设约1.20m，具体旧版差异和当前档位未知。最终记录实际GLB外包，不整体拉伸强凑标称尺寸。 V6实际GLB外包；并非现场实测。 details03实际网格外包，非现场实测。"
       },
-      "assetId": "asset.chair.mesh.v1",
+      "assetId": "asset.chair.mesh.v6-details03",
       "materialIds": [
-        "material.black-mesh"
+        "material.dexley-mesh.v6",
+        "material.black-plastic",
+        "material.dark-metal"
       ],
       "modelingStatus": "draft",
-      "notes": "仅确认 Staples 品牌；不冒称 Hyken 或 Dexley。"
+      "notes": "用户订单确认UN56946；按官方同系列和照片修正开孔网布坐垫/靠背/头枕、后背Y支撑/腰托、扶手与五爪脚。配置高度/曲率/调节档位仍估算，非精确扫描。 details03：三条闭合边框改用真实闭环，删除曲线异常下垂长边，背部与头枕左右对称。"
     },
     {
       "id": "object.black-shelf",
@@ -5271,7 +6873,7 @@
     },
     {
       "id": "object.monitor",
-      "label": "27 英寸显示器（外壳估算）",
+      "label": "27英寸显示器 · AOC AM400G机械臂",
       "category": "electronics",
       "pose": {
         "value": {
@@ -5302,31 +6904,40 @@
       },
       "dimensionsM": {
         "value": [
-          0.615,
-          0.455,
-          0.21
+          0.6150000095367432,
+          0.5489999800920486,
+          0.2140999911352992
         ],
         "status": "estimated",
         "sourceIds": [
+          "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+          "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+          "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
+          "ref.91fe9c2354eb6f58a3ad99c37aad79e1fdd9a6f39cbac4d5d8aa5b999c511a52",
+          "ref.595ddfbb01b816324f1807393e3fe9304735eaea153364558fe5ee8d2e790160",
+          "ref.a3465649bb1940e2084c1cc1f5259dc58193c86f5ea3f7ca8f8665626eec25af",
           "ref.1b1b8168240b96b1aafc465ad78f451e47da70e9c111e60c38612292044d5987",
           "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
           "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
           "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
-          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859"
+          "ref.dfab88490cb9026dd3dc21ec255bbbb36aa707dbe15b38abfc7622b5eed2d859",
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.b676196e9c2933ecbced16b0524a45408cad021ffe5c5aa7897df080c173354d"
         ],
         "uncertainty": {
           "absolute": 0.08,
           "unit": "m"
         },
-        "method": "mixed-nominal-and-photo-estimate",
-        "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+        "method": "user-correction-and-derived-glb-bounds-v6",
+        "notes": "几何细节和尺寸均为照片约束的第一版估计。 V6实际GLB外包；并非现场实测。"
       },
-      "assetId": "asset.monitor.mesh.v1",
+      "assetId": "asset.monitor.mesh.v6",
       "materialIds": [
-        "material.black-plastic"
+        "material.black-plastic",
+        "material.am400g-gray.v6"
       ],
       "modelingStatus": "draft",
-      "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      "notes": "几何细节和尺寸均为照片约束的第一版估计。 V6用户确认AM400G；删除桌面底座/立柱，保留屏幕和根位姿，添加桌后夹具、双节灰色臂、转轴/VESA及理线。当前折叠角度按照片与用户虚拟摆位估计。"
     },
     {
       "id": "object.speaker-south",
@@ -5851,7 +7462,7 @@
     },
     {
       "id": "object.mouse",
-      "label": "灰绿色鼠标",
+      "label": "Logitech MX Master 3S · 白色",
       "category": "electronics",
       "pose": {
         "value": {
@@ -5883,28 +7494,32 @@
       },
       "dimensionsM": {
         "value": [
-          0.065,
-          0.038,
-          0.108
+          0.0843,
+          0.051,
+          0.1249
         ],
-        "status": "estimated",
+        "status": "confirmed",
         "sourceIds": [
-          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d",
-          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+          "ref.fce13a065e1a53072f290a1ef4b72954702584fed3282e87a89160f905d2abb7",
+          "ref.09ea2a39f770e15fb898049afdbdde72ef020b2f612a57d586395ea84b31f975",
+          "ref.e8295de38b1207a45fddc9c0e7f927b71e4f4390e7f6804228c99c9806a36a03",
+          "ref.bc7589f63f5757b0c5a4684a15d29b7b5fc3bdec5b9334fc2f89f2779028ae25"
         ],
-        "uncertainty": {
-          "absolute": 0.08,
-          "unit": "m"
-        },
-        "method": "mixed-nominal-and-photo-estimate",
-        "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+        "method": "manufacturer-published-nominal-bounding-box",
+        "uncertainty": null,
+        "notes": "厂标宽84.3/高51/长124.9mm；不是用户实物测量或公差。模型外包按厂标约束，曲面/按键位置仍估计。"
       },
-      "assetId": "asset.mouse.mesh.v1",
+      "assetId": "asset.mouse.mesh.v6-mouse04",
       "materialIds": [
-        "material.mouse-olive"
+        "material.mx3s-shell.v6",
+        "material.mx3s-grip.v6",
+        "material.mx3s-trim.v6",
+        "material.mx3s-metal.v6",
+        "material.mx3s-gap.v6",
+        "material.rubber"
       ],
       "modelingStatus": "draft",
-      "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      "notes": "用户确认白色罗技MX Master 3S。按官方Pale Gray外壳参考建立右手非对称掌托/拇指翼、双金属滚轮及滚花、左右按键分缝、侧键/轮模式键/手势键和USB-C口。参考图含Mac系列，仅借外形，不认定用户SKU。位置与角度保持。未使用官方产品图作为运行纹理，细节为估计，非扫描/CAD。"
     },
     {
       "id": "object.tablet",
@@ -6058,12 +7673,15 @@
       },
       "dimensionsM": {
         "value": [
-          0.889,
-          0.4572,
-          0.018
+          0.8889999985694885,
+          0.45719999074935913,
+          0.017999999225139618
         ],
         "status": "estimated",
         "sourceIds": [
+          "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+          "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+          "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
           "ref.0be4c7e50087a3e713e9048d75455ffbc1e1e8269fcf225f9d8ca74a10f6a636",
           "ref.b06b3689d192af22e42cf1df83923cd863f8bd0e47d197a6f8901ae3ec4a998c",
           "ref.2497249e6ffc38cbb723e5d78c7323bd74272cfab25c6d87f06b5e979968429c",
@@ -6074,15 +7692,15 @@
           "absolute": 0.08,
           "unit": "m"
         },
-        "method": "mixed-nominal-and-photo-estimate",
-        "notes": "部分轴为用户标称值，其余轴为照片估算，详见单项 measurements。"
+        "method": "user-correction-and-derived-glb-bounds-v6",
+        "notes": "部分轴为用户标称值，其余轴为照片估算，详见单项 measurements。 V6实际GLB外包；并非现场实测。"
       },
-      "assetId": "asset.felt-board.mesh.v1",
+      "assetId": "asset.felt-board.mesh.v6",
       "materialIds": [
-        "material.black-mesh"
+        "material.felt-charcoal.v6"
       ],
       "modelingStatus": "draft",
-      "notes": "部分轴为用户标称值，其余轴为照片估算，详见单项 measurements。"
+      "notes": "部分轴为用户标称值，其余轴为照片估算，详见单项 measurements。 V6用户确认深灰色毛毡，使用局部织物材质，避免共用纯黑网格色。"
     },
     {
       "id": "object.piano",
@@ -6289,30 +7907,38 @@
       },
       "dimensionsM": {
         "value": [
-          0.45,
-          0.86,
-          0.48
+          0.5687526762485504,
+          0.8591592013835907,
+          0.5630000531673431
         ],
         "status": "estimated",
         "sourceIds": [
           "ref.76d8887bb6acb14208152a3ea2c2752feafe1788d1adac0da40acf5b5051ca46",
           "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
           "ref.eb68667a4b0deed7a8b7051a6295917747af258570d8542b4bf286c924608087",
-          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+          "ref.3feb51b2113f7b106db426ac276cf3050162b3c84bb4f17f3b98cd42fa2c5e01",
+          "ref.8380401453c3b2c65c2840c8381586b2140588e307e021c6444ae8fad896eb87",
+          "ref.41677493677b2145fff9f18b0aa14585e728304b833e76f242cc719bbb321a91",
+          "ref.281621a0248346248fcbfaa6bd5bd58ecc1b9dabc0c3cd49a7691e69f502858a",
+          "ref.2892866e4fa2e26dbc20ff7f4e1b23edeae0d26e20f040a04d400a78f08c3762"
         ],
         "uncertainty": {
           "absolute": 0.08,
           "unit": "m"
         },
-        "method": "mixed-nominal-and-photo-estimate",
-        "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+        "method": "photo-fit-and-derived-glb-bounds-details03",
+        "notes": "几何细节和尺寸均为照片约束的第一版估计。 details03实际网格外包，非现场实测。"
       },
-      "assetId": "asset.piano-chair.mesh.v1",
+      "assetId": "asset.piano-chair.mesh.v6-details03",
       "materialIds": [
-        "material.fabric-gray"
+        "material.fabric-charcoal.details03",
+        "material.black-plastic",
+        "material.dark-metal",
+        "material.rubber"
       ],
       "modelingStatus": "draft",
-      "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      "notes": "几何细节和尺寸均为照片约束的第一版估计。 details03按用户布椅照片改为有厚度的圆角坐垫/弧形软包靠背、包边缝线、中央升降柱、五爪带轮底座，无扶手。衣物遮挡下细节和具体型号未知，尺寸/曲率/轮座形式为估计。"
     },
     {
       "id": "object.floor-lamp",
@@ -6547,6 +8173,70 @@
       ],
       "modelingStatus": "draft",
       "notes": "外包为用户确认型号/标称尺寸；板厚、内部层高和精确摆位仍为估算。 用户2026-12-03确认背板外侧棕色；柜体直立，开口朝门。"
+    },
+    {
+      "id": "object.footstool",
+      "label": "桌下脚凳 · 米色软垫/黑腿",
+      "category": "furniture",
+      "pose": {
+        "value": {
+          "positionM": [
+            0.26,
+            0,
+            0.85
+          ],
+          "quaternionXyzw": [
+            0,
+            0.7071067811865476,
+            0,
+            0.7071067811865476
+          ]
+        },
+        "status": "estimated",
+        "sourceIds": [
+          "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+          "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+          "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
+          "ref.a3465649bb1940e2084c1cc1f5259dc58193c86f5ea3f7ca8f8665626eec25af"
+        ],
+        "method": "user-confirmed-type-and-photo-fit-v6",
+        "uncertainty": {
+          "absolute": 0.08,
+          "unit": "m"
+        },
+        "notes": "用户确认桌下靠墙；按照片13与当前桌/椅摆位放置，绝对位置仍估算。"
+      },
+      "dimensionsM": {
+        "value": [
+          0.3799999952316284,
+          0.3499999940395355,
+          0.30000001192092896
+        ],
+        "status": "estimated",
+        "sourceIds": [
+          "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+          "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+          "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
+          "ref.a3465649bb1940e2084c1cc1f5259dc58193c86f5ea3f7ca8f8665626eec25af",
+          "ref.064a3c832515f6cfa32887ffdc6f2c700e3fdba1c31a01e036fb8e0366750866",
+          "ref.de235c16e5105e80623a21abc6dbb0a0622ff28b1583734f1a61ee2262368db9",
+          "ref.2caaed52a8bbf885b18d5679110e17ff2ff13a27893bd741b3e5d3355baf0674",
+          "ref.5046dbf398f2bb74d70f9a6305b3ba2eaca58d501548e6f8b0f0e552cdba996d"
+        ],
+        "method": "user-correction-and-derived-glb-bounds-v6",
+        "uncertainty": {
+          "absolute": 0.05,
+          "unit": "m"
+        },
+        "notes": "截图无完整SKU/标称尺寸，按桌腿、椅子相对尺度估计，非实测。 V6实际GLB外包；并非现场实测。"
+      },
+      "assetId": "asset.footstool.mesh.v6",
+      "materialIds": [
+        "material.stool-ivory.v6",
+        "material.black-paint"
+      ],
+      "modelingStatus": "draft",
+      "notes": "依据用户产品图与已有房间照片；四根外撇方腿、横撑和米色圆角软垫。"
     }
   ],
   "lights": [
@@ -8076,6 +9766,27 @@
         "ref.ca5deec17fc14f7195b3129aecc9636c964e25b885aa649ba443f620a295aeb7"
       ],
       "notes": "左右以坐在电脑前为准：桌面右端接近窗墙。"
+    },
+    {
+      "id": "relationship.footstool.under-desk.v6",
+      "subjectId": "object.footstool",
+      "predicate": "distance-to",
+      "objectId": "object.desk",
+      "distanceM": {
+        "value": null,
+        "status": "unknown",
+        "sourceIds": [],
+        "uncertainty": null,
+        "method": "not-measured",
+        "notes": "仅确认桌下靠墙，精确距离未知。"
+      },
+      "sourceIds": [
+        "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+        "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+        "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624",
+        "ref.a3465649bb1940e2084c1cc1f5259dc58193c86f5ea3f7ca8f8665626eec25af"
+      ],
+      "notes": "使用独立稳定ID，原钢琴椅及用户现有位姿覆盖保持。"
     }
   ],
   "cameras": [],

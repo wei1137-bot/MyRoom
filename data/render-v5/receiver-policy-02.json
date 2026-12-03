@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "id": "v5-hybrid-02",
+  "baseJobId": "v5-trial-01",
+  "baseManifestSha256": "669b39c116fd6015c3e3a4d72d760baaa51f4aa064df84dcb2749f08ff7b19cb",
+  "dynamicObjectIds": [
+    "object.pegboard",
+    "object.duvet",
+    "object.window-blinds",
+    "object.chair",
+    "object.piano",
+    "object.piano-stand",
+    "object.computer-keyboard",
+    "object.white-cabinet",
+    "object.white-cabinet-near",
+    "object.black-shelf",
+    "object.clear-shelf",
+    "object.trolley",
+    "object.ceiling-vent",
+    "object.mattress"
+  ],
+  "strategy": "These receivers use original dynamic PBR + cached shadow + per-source bounce, with no full-diffuse lightmap. Other receivers use full-diffuse lightmap, with analytic direct equations and bounce disabled.",
+  "visualAcceptedAsDefault": false
+}

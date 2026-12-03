@@ -11,7 +11,7 @@ import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUnifo
 import type { Pose, Scene, WorkspaceState } from '../domain/types';
 import {createNightLighting,nightTuning} from './night-lighting';
 import {fixtureLightPose,kelvinColor,spotCandela} from './lighting';
-import {cameraPanDelta} from './navigation';
+import {movementKeys,cameraMovementDelta} from './navigation';
 import {insideFootprint} from '../domain/geometry';
 import {outsideShell,shellAttachments,shellPlanes} from './cutaway';
 import {createProfiler} from './profiling';
@@ -20,8 +20,11 @@ import {bakeInputSignature,editedLayoutIds,lightWeights,type LightingManifest} f
 import {createPrecomputedLighting,verifiedBytes} from './precomputed';
 import {qualityPolicy,type QualityMode} from './quality';
 import {MeshoptDecoder} from 'meshoptimizer';
-import rawLightingManifest from '../../data/render-v3/manifest.json';
+import rawLightingManifest from '../../data/render-v5/trial-01.json';
 import rawRuntimeManifest from '../../data/runtime/manifest.json';
+import receiverPolicy from '../../data/render-v5/receiver-policy-02.json';
+import {installBakedReceiverGuard} from './receiver-policy';
+import {assertCamera,fitCameraViewport,type CameraState} from '../domain/calibration';
 
 export type CameraView='pan'|'entry'|'desk'|'storage'|'overview'|'plan'|'first-person';
 export interface RoomView {
@@ -37,6 +40,10 @@ export interface RoomView {
   samplePerformance(label:string):void;
   validateLighting():unknown;
   captureFrame():Promise<Blob>;
+  cameraState():CameraState;
+  setCameraState(state:CameraState,locked:boolean):void;
+  unlockCamera():void;
+  calibrationRenderState():{lighting:'dynamic'|'baked';quality:string;toneMapping:string;exposure:number;drawingBuffer:[number,number]};
   dispose():void;
 }
 export interface ViewCallbacks {
@@ -63,9 +70,13 @@ export async function createRoomView(host:HTMLElement,data:Scene,callbacks:ViewC
   const transform=new TransformControls(camera,renderer.domElement);transform.setSize(.65);scene.add(transform.getHelper());
   const roots=new Map<string,Group>(),lights=new Map<string,SpotLight|RectAreaLight>();
   const allMaterials=new Set<MeshPhysicalMaterial>();
-  const manifest=rawLightingManifest as LightingManifest;
+  const atlasBaseline=import.meta.env.DEV&&new URLSearchParams(location.search).has('bake-atlas-baseline');
+  const dynamicReceivers=new Set(atlasBaseline?[]:receiverPolicy.dynamicObjectIds);
+  const receiverCheck=import.meta.env.DEV?new URLSearchParams(location.search).get('receiver-check'):null;
+  const hybridMaterials=new Set<MeshPhysicalMaterial>();
+  const manifest=rawLightingManifest as unknown as LightingManifest;
   const compatible=bakeInputSignature(data)===manifest.inputSignature;
-  const meshAsset=bakeInputSignature(data)===rawRuntimeManifest.inputSignature?rawRuntimeManifest.mesh:compatible?manifest.mesh:null;
+  const meshAsset=compatible?manifest.mesh:bakeInputSignature(data)===rawRuntimeManifest.inputSignature?rawRuntimeManifest.mesh:null;
   let precomputed:Awaited<ReturnType<typeof createPrecomputedLighting>>|undefined;
   let requestedLighting:'baked'|'dynamic'='dynamic',bakedActive=false,loadingPrecomputed:Promise<void>|undefined;
   let loop:DemandLoop|undefined,probeTimer:ReturnType<typeof setTimeout>|undefined;
@@ -73,7 +84,8 @@ export async function createRoomView(host:HTMLElement,data:Scene,callbacks:ViewC
   const debug=renderer.getContext().getExtension('WEBGL_debug_renderer_info');
   const gpuName=debug?renderer.getContext().getParameter(debug.UNMASKED_RENDERER_WEBGL) as string:'';
   let quality:QualityMode='auto',policy=qualityPolicy(quality,gpuName,navigator.hardwareConcurrency,(navigator as Navigator&{deviceMemory?:number}).deviceMemory??8),resolutionScale=1;
-  const resizeRenderer=()=>{const rect=host.getBoundingClientRect();renderer.setPixelRatio(Math.min(devicePixelRatio,policy.pixelRatioCap,Math.sqrt(policy.maxPixels/Math.max(1,rect.width*rect.height)))*resolutionScale);renderer.setSize(rect.width,Math.max(rect.height,1));invalidate();};
+  let calibrationAspect:number|null=null,cameraLocked=false;
+  const resizeRenderer=()=>{const rect=host.getBoundingClientRect(),size=fitCameraViewport(rect.width,Math.max(rect.height,1),calibrationAspect);renderer.setPixelRatio(Math.min(devicePixelRatio,policy.pixelRatioCap,Math.sqrt(policy.maxPixels/Math.max(1,size.width*size.height)))*resolutionScale);renderer.setSize(size.width,size.height);camera.aspect=size.width/size.height;camera.updateProjectionMatrix();invalidate();};
   const uncertaintyHelpers=new Group();scene.add(uncertaintyHelpers);uncertaintyHelpers.visible=false;
   const selectionBox=new Box3Helper(new Box3(),0x93d6c3);scene.add(selectionBox);selectionBox.visible=false;
   const groupBoxes=new Map<string,Box3Helper>();let highlightedIds:string[]=[];
@@ -103,6 +115,7 @@ export async function createRoomView(host:HTMLElement,data:Scene,callbacks:ViewC
   const baselineFill=lightingBaseline?new HemisphereLight(0xbac8d5,0x534b3c,0):null;if(baselineFill)scene.add(baselineFill);
   const setPose=(object:Object3D,pose:Pose)=>{object.position.fromArray(pose.positionM);object.quaternion.fromArray(pose.quaternionXyzw);object.updateMatrixWorld(true);};
   const setView=(next:CameraView)=>{
+    if(cameraLocked)return;
     view=next;keys.clear();orbit.enabled=next!=='first-person';renderer.domElement.style.cursor=next==='first-person'?'grab':'auto';
     if(next==='pan'){renderer.domElement.focus({preventScroll:true});invalidate();return;}
     const width=data.room.widthM.value??3.556,depth=data.room.depthM.value??3.7964;
@@ -113,11 +126,13 @@ export async function createRoomView(host:HTMLElement,data:Scene,callbacks:ViewC
     if(next==='first-person')transform.detach();
     invalidate();
   };
-  const resize=new ResizeObserver(()=>{const rect=host.getBoundingClientRect();resizeRenderer();camera.aspect=rect.width/Math.max(rect.height,1);camera.updateProjectionMatrix();});resize.observe(host);
+  const resize=new ResizeObserver(()=>resizeRenderer());resize.observe(host);
   const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);let loaded=0;
   const registerRoot=(record:Scene['objects'][number],root:Group)=>{
     root.name=record.id;root.userData.entityId=record.id;
-    root.traverse(child=>{child.userData.entityId=record.id;if(child instanceof Mesh){child.castShadow=true;child.receiveShadow=true;for(const value of Array.isArray(child.material)?child.material:[child.material]){const material=value as MeshPhysicalMaterial;if(!allMaterials.has(material)){allMaterials.add(material);material.userData.sourceTransmission=material.transmission??0;material.userData.originalOpacity=material.opacity;material.userData.originalTransparent=material.transparent;if(!lightingBaseline)night.install(material,()=>bakedActive);}if(material.transmission>.3)child.castShadow=false;}}});
+    // Split shared materials only at the receiver boundary; preserve geometry and textures.
+    if(dynamicReceivers.has(record.id)){const clones=new Map<MeshPhysicalMaterial,MeshPhysicalMaterial>();root.traverse(child=>{if(child instanceof Mesh){const clone=(m:MeshPhysicalMaterial)=>{if(!clones.has(m)){const copy=m.clone();clones.set(m,copy);hybridMaterials.add(copy);}return clones.get(m)!;};child.material=Array.isArray(child.material)?child.material.map(m=>clone(m as MeshPhysicalMaterial)):clone(child.material as MeshPhysicalMaterial);}});}
+    root.traverse(child=>{child.userData.entityId=record.id;if(child instanceof Mesh){child.castShadow=true;child.receiveShadow=true;for(const value of Array.isArray(child.material)?child.material:[child.material]){const material=value as MeshPhysicalMaterial;if(!allMaterials.has(material)){allMaterials.add(material);material.userData.sourceTransmission=material.transmission??0;material.userData.originalOpacity=material.opacity;material.userData.originalTransparent=material.transparent;const atlasReceiver=()=>bakedActive&&!hybridMaterials.has(material);if(!lightingBaseline){night.install(material,atlasReceiver);installBakedReceiverGuard(material,atlasReceiver);}}if(material.transmission>.3)child.castShadow=false;}}});
     setPose(root,record.pose.value!);roots.set(record.id,root);scene.add(root);
     if(record.pose.status==='estimated'){const helper=new Box3Helper(new Box3().setFromObject(root),0xd4a265);helper.userData.entityId=record.id;uncertaintyHelpers.add(helper);}
     callbacks.progress(++loaded,data.objects.length);
@@ -163,19 +178,19 @@ export async function createRoomView(host:HTMLElement,data:Scene,callbacks:ViewC
   const poseSignatures=new Map<string,string>(),collisionBounds=new Map<string,Box3>();
   const collisionIds=['object.bed-frame','object.desk','object.black-shelf','object.white-cabinet','object.white-cabinet-near'];
   const releaseShadow=(light:SpotLight)=>{light.shadow.map?.dispose();light.shadow.map=null;};
-  profiler.setResourceReader(()=>({...(precomputed?.resourceEstimate()??{}),shadowTargetsMiB:+[...lights.values()].reduce((sum,light)=>sum+(light instanceof SpotLight&&light.shadow.map?light.shadow.map.width*light.shadow.map.height*8/1048576:0),0).toFixed(2),...night.resourceEstimate(),renderPipeline:bakedActive?'per-light precomputed':lightingBaseline?'old dynamic cached shadows':'dynamic soft shadows + source-weighted bounce',quality:policy.tier}));
+  profiler.setResourceReader(()=>({...(precomputed?.resourceEstimate()??{}),shadowTargetsMiB:+[...lights.values()].reduce((sum,light)=>sum+(light instanceof SpotLight&&light.shadow.map?light.shadow.map.width*light.shadow.map.height*8/1048576:0),0).toFixed(2),...night.resourceEstimate(),renderPipeline:bakedActive?(hybridMaterials.size?'precomputed + selected dynamic receivers':'per-light precomputed'):lightingBaseline?'old dynamic cached shadows':'dynamic soft shadows + source-weighted bounce',quality:policy.tier}));
   const applyMaterialMode=()=>{
     for(const material of allMaterials){
-      material.lightMap=bakedActive?precomputed!.texture:null;
+      material.lightMap=bakedActive&&!hybridMaterials.has(material)?precomputed!.texture:null;
       material.lightMapIntensity=material.userData.sourceTransmission>.3||['emit.monitor','emit.laptop'].includes(material.name)?0:1;
       if(material.userData.sourceTransmission>.3){material.opacity=policy.transmission?material.userData.originalOpacity:.23;material.transparent=policy.transmission?material.userData.originalTransparent:true;material.transmission=policy.transmission?material.userData.sourceTransmission:0;}
       material.needsUpdate=true;
     }
     renderer.toneMappingExposure=bakedActive?manifest.exposure:lightingBaseline?.18:nightTuning.exposure;
-    renderer.toneMapping=bakedActive||lightingBaseline?ACESFilmicToneMapping:AgXToneMapping;
-    night.setEnabled(!bakedActive&&!lightingBaseline);
-    renderer.shadowMap.enabled=!bakedActive;
-    if(bakedActive)for(const light of lights.values())if(light instanceof SpotLight)releaseShadow(light);
+    renderer.toneMapping=(bakedActive&&manifest.toneMapping!=='AgX')||lightingBaseline?ACESFilmicToneMapping:AgXToneMapping;
+    night.setEnabled((!bakedActive||hybridMaterials.size>0)&&!lightingBaseline);
+    renderer.shadowMap.enabled=!bakedActive||hybridMaterials.size>0;
+    if(bakedActive&&!hybridMaterials.size)for(const light of lights.values())if(light instanceof SpotLight)releaseShadow(light);
   };
   const update=(configuration:WorkspaceState)=>{
     const taskStart=performance.now();
@@ -184,7 +199,7 @@ export async function createRoomView(host:HTMLElement,data:Scene,callbacks:ViewC
     if(geometryChanged){shellDirty=true;for(const helper of uncertaintyHelpers.children)if(helper instanceof Box3Helper){const root=roots.get(helper.userData.entityId);if(root)helper.box.setFromObject(root);}for(const id of collisionIds){const root=roots.get(id);if(root){const bounds=new Box3().setFromObject(root);bounds.min.y=0;bounds.max.y=2;collisionBounds.set(id,bounds.expandByScalar(.09));}}}
     const edits=editedLayoutIds(data,workspace),useBaked=requestedLighting==='baked'&&!!precomputed&&!edits.length;
     if(useBaked!==bakedActive){bakedActive=useBaked;applyMaterialMode();}
-    if(bakedActive){precomputed!.setWeights(lightWeights(data,workspace,manifest.lights.map(l=>l.id)));}
+    if(bakedActive){precomputed!.setWeights(lightWeights(data,workspace,manifest.lights.map(l=>l.id)).map(v=>receiverCheck==='no-atlas'?[0,0,0]:v));}
     else scene.environment=null;
     for(const record of data.lights){
       const light=lights.get(record.id);if(!light)continue;
@@ -198,18 +213,18 @@ export async function createRoomView(host:HTMLElement,data:Scene,callbacks:ViewC
       const color=kelvinColor(override?.colorTemperatureK??record.colorTemperatureK.value??4000);light.color.copy(color);
       const output=(record.output.value?.value??0)*multiplier*(enabled?1:0)*(lightingBaseline?1:nightTuning.gains[record.id]??1);
       night.setSource(data.lights.indexOf(record),record,light.position,new Vector3(0,0,-1).applyQuaternion(light.quaternion),color,output);
-      light.visible=!bakedActive;
-      light.intensity=light instanceof SpotLight?spotCandela(output,(record.distribution.value?.coneAngleRad??2.4)):output;
-      if(light instanceof SpotLight){const cast=enabled&&!bakedActive;if(cast!==light.castShadow||geometryChanged){light.shadow.needsUpdate=true;renderer.shadowMap.needsUpdate=true;}light.castShadow=cast;if(!cast)releaseShadow(light);}
+      light.visible=!bakedActive||hybridMaterials.size>0;
+      light.intensity=light instanceof SpotLight?spotCandela(output,(record.distribution.value?.coneAngleRad??2.4)):output;if(bakedActive&&receiverCheck==='no-direct')light.intensity=0;
+      if(light instanceof SpotLight){const cast=enabled&&(!bakedActive||hybridMaterials.size>0);if(cast!==light.castShadow||geometryChanged){light.shadow.needsUpdate=true;renderer.shadowMap.needsUpdate=true;}light.castShadow=cast;if(!cast)releaseShadow(light);}
       // Emitter appearance changes with its own switch, rather than increasing global exposure.
       const names:Record<string,string[]>={'light.floor':['emit.floor'],'light.halo-front':['emit.halo-front'],'light.halo-back':['emit.halo-back'],'light.monitor':['emit.monitor'],'light.laptop':['emit.laptop'],'light.fan':['emit.fan']};
       for(const material of allMaterials)if((names[record.id]??[]).includes(material.name)) {material.emissive.copy(color);const display=record.id==='light.monitor'||record.id==='light.laptop';material.emissiveIntensity=enabled?multiplier*(bakedActive?(display?.8:2)/manifest.exposure:(record.id==='light.monitor'?.45:2)):0;}
     }
-    night.setEnabled(!bakedActive);
+    night.setEnabled(!bakedActive||hybridMaterials.size>0);
     if(!bakedActive)scene.environment=lightingBaseline?null:night.environment(policy.reflections);
     if(baselineFill)baselineFill.intensity=!bakedActive&&[...lights.values()].some(l=>l.intensity>0)?.22:0;
     if(selected&&geometryChanged)selectionBox.box.setFromObject(roots.get(selected)!);if(geometryChanged)refreshGroupHighlights(true);updateFromData=false;profiler.task(performance.now()-taskStart);
-    callbacks.status(bakedActive?'逐光源预计算（实验） · 按需绘制':requestedLighting==='baked'&&edits.length?'布局已变更 · 动态预览（需重烘焙）':requestedLighting==='baked'&&!compatible?'基准资产已更新 · 动态预览（需重烘焙）':requestedLighting==='baked'&&loadingPrecomputed?'首次载入逐灯预计算（实验）…':requestedLighting==='baked'&&!precomputed?'预计算不可用 · 动态预览':lightingBaseline?'旧版照明对照 · 按需绘制':'柔和夜景 · 逐灯反弹近似 · 按需绘制');
+    callbacks.status(bakedActive?'V5 逐灯混合试验 · 按需绘制':requestedLighting==='baked'&&edits.length?'布局已变更 · 动态预览（需重烘焙）':requestedLighting==='baked'&&!compatible?'基准资产已更新 · 动态预览（需重烘焙）':requestedLighting==='baked'&&loadingPrecomputed?'首次载入 V5 逐灯试验…':requestedLighting==='baked'&&!precomputed?'预计算不可用 · 动态预览':lightingBaseline?'旧版照明对照 · 按需绘制':'柔和夜景 · 逐灯反弹近似 · 按需绘制');
     invalidate();
   };
   const select=(id:string|null)=>{
@@ -218,7 +233,7 @@ export async function createRoomView(host:HTMLElement,data:Scene,callbacks:ViewC
     callbacks.selected(id);
     invalidate();
   };
-  transform.addEventListener('dragging-changed',event=>{orbit.enabled=!event.value&&view!=='first-person';invalidate();});
+  transform.addEventListener('dragging-changed',event=>{orbit.enabled=!cameraLocked&&!event.value&&view!=='first-person';invalidate();});
   transform.addEventListener('change',invalidate);
   orbit.addEventListener('change',invalidate);
   transform.addEventListener('objectChange',()=>{
@@ -237,7 +252,7 @@ export async function createRoomView(host:HTMLElement,data:Scene,callbacks:ViewC
     const hits=raycaster.intersectObjects([...roots.values()].filter(r=>r.visible),true);
     if(hits[0])select(hits[0].object.userData.entityId as string);
   };
-  const keydown=(event:KeyboardEvent)=>{if(document.activeElement!==renderer.domElement)return;if(event.code==='Escape'){keys.clear();renderer.domElement.blur();return;}if(['KeyW','KeyA','KeyS','KeyD'].includes(event.code)||(view==='first-person'&&['ArrowUp','ArrowDown'].includes(event.code))){if(view!=='first-person'&&!keys.has(event.code)){const delta=cameraPanDelta(camera.quaternion,new Set([event.code]),.035);camera.position.add(delta);orbit.target.add(delta);}keys.add(event.code);event.preventDefault();invalidate();}};
+  const keydown=(event:KeyboardEvent)=>{if(cameraLocked||event.ctrlKey||event.metaKey||event.altKey||document.activeElement!==renderer.domElement)return;if(event.code==='Escape'){keys.clear();renderer.domElement.blur();return;}if(movementKeys.has(event.code)){if(view!=='first-person'&&!keys.has(event.code)){const before=cameraMovementDelta(camera.quaternion,keys,.035);keys.add(event.code);const delta=cameraMovementDelta(camera.quaternion,keys,.035).sub(before);camera.position.add(delta);orbit.target.add(delta);}else keys.add(event.code);event.preventDefault();invalidate();}};
   const keyup=(event:KeyboardEvent)=>{if(keys.delete(event.code))invalidate();};
   const clearKeys=()=>{keys.clear();};
   renderer.domElement.addEventListener('pointerdown',down);renderer.domElement.addEventListener('pointermove',move);renderer.domElement.addEventListener('pointerup',up);renderer.domElement.addEventListener('lostpointercapture',stopLook);renderer.domElement.addEventListener('blur',clearKeys);window.addEventListener('blur',clearKeys);window.addEventListener('keydown',keydown);window.addEventListener('keyup',keyup);
@@ -254,22 +269,21 @@ export async function createRoomView(host:HTMLElement,data:Scene,callbacks:ViewC
     lastFrame=now;
     const profileStart=profiler.begin();
     renderer.info.reset();
-    if(view==='first-person'&&document.activeElement===renderer.domElement){
-      const old=camera.position.clone();const speed=1.1*dt;
-      const right=new Vector3().setFromMatrixColumn(camera.matrix,0),forward=new Vector3().crossVectors(camera.up,right);
-      const forwardStep=(keys.has('KeyW')||keys.has('ArrowUp')?1:0)-(keys.has('KeyS')||keys.has('ArrowDown')?1:0),rightStep=(keys.has('KeyD')?1:0)-(keys.has('KeyA')?1:0);
-      const step=speed/Math.max(1,Math.hypot(forwardStep,rightStep));camera.position.addScaledVector(forward,forwardStep*step).addScaledVector(right,rightStep*step);
-      camera.position.x=Math.max(.12,Math.min((data.room.widthM.value??3.05)-.12,camera.position.x));camera.position.z=Math.max(.12,Math.min((data.room.depthM.value??3.55)-.12,camera.position.z));camera.position.y=1.55;
+    if(view==='first-person'&&!cameraLocked&&document.activeElement===renderer.domElement&&keys.size){
+      const old=camera.position.clone();camera.position.add(cameraMovementDelta(camera.quaternion,keys,1.1*dt));
+      camera.position.x=Math.max(.12,Math.min((data.room.widthM.value??3.05)-.12,camera.position.x));camera.position.z=Math.max(.12,Math.min((data.room.depthM.value??3.55)-.12,camera.position.z));camera.position.y=Math.max(.12,Math.min((data.room.heightM.value??2.44)-.12,camera.position.y));
       if(data.room.outlineXZ?.value&& ![[0,0],[-.12,0],[.12,0],[0,-.12],[0,.12]].every(([x,z])=>insideFootprint(camera.position.x+x,camera.position.z+z,data.room.outlineXZ!.value!)))camera.position.copy(old);
       // Conservative floor-level footprints, explicitly a navigation approximation.
       for(const bounds of collisionBounds.values())if(bounds.containsPoint(camera.position)){camera.position.copy(old);break;}
+      orbit.target.add(camera.position.clone().sub(old));
       if(keys.size&&!document.hidden)invalidate();
-    } else if(view!=='first-person'){
-      if(document.activeElement===renderer.domElement&&keys.size){const delta=cameraPanDelta(camera.quaternion,keys,1.1*dt);camera.position.add(delta);orbit.target.add(delta);if(!document.hidden)invalidate();}
+    } else if(view!=='first-person'&&!cameraLocked){
+      if(document.activeElement===renderer.domElement&&keys.size){const delta=cameraMovementDelta(camera.quaternion,keys,1.1*dt);camera.position.add(delta);orbit.target.add(delta);if(!document.hidden)invalidate();}
       orbit.update();
     }
     if(bakedActive&&precomputed){const pendingProbe=precomputed.render(policy.reflections);scene.environment=policy.reflections?precomputed.environment:null;if(pendingProbe&&!probeTimer)probeTimer=setTimeout(()=>{probeTimer=undefined;invalidate();},200);}
     if(!bakedActive&&!lightingBaseline)scene.environment=night.environment(policy.reflections);
+    if(hybridMaterials.size){const environment=bakedActive?night.environment(policy.reflections):null;for(const material of hybridMaterials)if(material.envMap!==environment){material.envMap=environment;material.needsUpdate=true;}}
     refreshCutaway();renderer.render(scene,camera);profiler.end(profileStart);
     if(document.hidden)loop?.stop();
     callbacks.stats(`${loop?.pending||throttleTimer||keys.size?'交互 · 按需绘制':'静止 · 已停止重绘'} · ${renderer.info.render.calls} 次绘制 · ${policy.tier} / DPR ${renderer.getPixelRatio().toFixed(2)}`);
@@ -299,8 +313,12 @@ export async function createRoomView(host:HTMLElement,data:Scene,callbacks:ViewC
     },
     setUncertainty(visible){uncertaintyHelpers.visible=visible;invalidate();},
     setCutaway(enabled){autoCutaway=enabled;refreshCutaway();invalidate();},
-    validateLighting(){if(!bakedActive||!precomputed)return {passed:false,reason:'当前没有使用有效预计算。'};precomputed.render(policy.reflections,true);return precomputed.validate();},
+    validateLighting(){if(!bakedActive||!precomputed)return {passed:false,reason:'当前没有使用有效预计算。'};precomputed.render(policy.reflections,true);return {...precomputed.validate(),receivers:[...roots].filter(([id])=>dynamicReceivers.has(id)).map(([id,root])=>{const materials:unknown[]=[];root.traverse(o=>{if(o instanceof Mesh)for(const m of Array.isArray(o.material)?o.material:[o.material]){const p=m as MeshPhysicalMaterial;materials.push({name:p.name,hybrid:hybridMaterials.has(p),atlas:!!p.lightMap,key:p.customProgramCacheKey(),env:p.envMap?.uuid});}});return{id,materials};})};},
     captureFrame(){drawFrame(true);return new Promise((resolve,reject)=>renderer.domElement.toBlob(blob=>blob?resolve(blob):reject(new Error('PNG capture failed')),'image/png'));},
+    cameraState(){return {positionM:camera.position.toArray(),targetM:orbit.target.toArray(),up:camera.up.toArray(),fovDegrees:camera.fov,aspect:camera.aspect,nearM:camera.near,farM:camera.far};},
+    setCameraState(state,locked){assertCamera(state);keys.clear();view='pan';cameraLocked=locked;calibrationAspect=state.aspect;orbit.enabled=!locked;transform.detach();camera.position.fromArray(state.positionM);orbit.target.fromArray(state.targetM);camera.up.fromArray(state.up);camera.fov=state.fovDegrees;camera.near=state.nearM;camera.far=state.farM;camera.lookAt(orbit.target);camera.updateMatrixWorld(true);resizeRenderer();},
+    unlockCamera(){cameraLocked=false;calibrationAspect=null;orbit.enabled=view!=='first-person';resizeRenderer();},
+    calibrationRenderState(){return{lighting:bakedActive?'baked':'dynamic',quality:policy.tier,toneMapping:renderer.toneMapping===AgXToneMapping?'AgX':'ACES',exposure:renderer.toneMappingExposure,drawingBuffer:[renderer.domElement.width,renderer.domElement.height]};},
     samplePerformance(label){
       if(benchmarkTimer)return;profiler.start(label);if(label==='静止')return;
       const saved=structuredClone(workspace),position=camera.position.clone(),rotation=camera.quaternion.clone(),target=orbit.target.clone(),started=performance.now();

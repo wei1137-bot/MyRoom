@@ -1,0 +1,38 @@
+[
+  {
+    "region": "Pegboard",
+    "reference": "original dynamic PBR, not a real photo",
+    "rect": {
+      "left": 768,
+      "top": 300,
+      "width": 65,
+      "height": 125
+    },
+    "beforeMeanAbsRgb": 31.01694358974359,
+    "afterMeanAbsRgb": 0.0032
+  },
+  {
+    "region": "Cloth contact",
+    "reference": "original dynamic PBR, not a real photo",
+    "rect": {
+      "left": 520,
+      "top": 380,
+      "width": 310,
+      "height": 150
+    },
+    "beforeMeanAbsRgb": 19.927612903225807,
+    "afterMeanAbsRgb": 1.7517706093189964
+  },
+  {
+    "region": "Blinds",
+    "reference": "original dynamic PBR, not a real photo",
+    "rect": {
+      "left": 260,
+      "top": 150,
+      "width": 235,
+      "height": 140
+    },
+    "beforeMeanAbsRgb": 10.659797365754812,
+    "afterMeanAbsRgb": 0
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "jobId": "v5-trial-01",
+  "stage": "--trial",
+  "atlasSize": 1024,
+  "samples": 64,
+  "bounces": 5,
+  "maxWallSeconds": 360,
+  "cpuThreads": 4,
+  "baseTextureBudgetMiB": 28.875,
+  "compositeTargetBudgetMiB": 8.25,
+  "execution": "explicit sequential process, no watcher, timeout kill; prepare then one-light pilot before remaining emitters"
+}

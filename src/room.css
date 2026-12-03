@@ -19,6 +19,16 @@ html,body{height:100%;overflow:hidden}
 .inspector-tabs{position:sticky;top:-16px;z-index:4;margin:0 0 16px;box-shadow:0 -16px 0 16px var(--surface)}
 #object-inspector h3{margin:20px 0 12px}
 .transform-actions{margin:0 0 18px}
+#viewport.room-viewport{display:grid;place-items:center;background:#292824;overflow:hidden}
+.calibration-overlay{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;z-index:4}
+#calibration-panel label{display:block;margin:10px 0;font-size:.8rem}
+#calibration-panel input:not([type=checkbox]),#calibration-panel select{width:100%}
+#calibration-panel input[type=number],#calibration-panel input[type=text],#cal-label{border:1px solid var(--faint);border-radius:8px;padding:8px;font:inherit;color:var(--ink);background:var(--surface)}
+.calibration-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px}
+.calibration-note,#cal-status{font-size:.76rem;line-height:1.6;color:var(--text-muted,#716c62)}
+.calibration-actions{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+.calibration-actions button{font-size:.75rem}
+.calibration-file{font-size:.75rem}
 .editor-fields{gap:14px 12px}
 .editor-fields input{padding:10px;font-size:.875rem}
 .editor-fields input[aria-invalid=true]{border-color:#ae6b51}
@@ -53,3 +63,6 @@ html,body{height:100%;overflow:hidden}
  .inspector-tabs button{min-height:30px}
 }
 .group-actions{display:flex;gap:7px;margin-top:14px}.group-actions button{min-height:34px;font-size:.75rem;padding:7px 11px}#group-status{font-size:.7rem;color:var(--green);margin-top:8px}#group-status:empty{display:none}.group-members{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.group-members:empty{display:none}.group-member{max-width:100%;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:25px;padding:4px 7px;border-radius:7px;background:var(--green-soft);color:var(--green);font-size:.65rem;text-align:left}.group-member:hover{background:#d7e1d0;color:var(--green)}
+
+.workspace-header #local-sync-status{font-size:.7rem;color:var(--green);max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex-shrink:1}
+.navigation-hint{position:absolute;z-index:1;left:12px;bottom:10px;max-width:calc(100% - 24px);margin:0;padding:5px 9px;border-radius:7px;background:#fffdf9df;color:#4d564b;font-size:11px;line-height:1.7;pointer-events:none}

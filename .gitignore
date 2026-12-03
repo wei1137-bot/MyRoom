@@ -7,6 +7,7 @@ dist/
 !.env.example
 图片/
 data/raw/**
+data/local/
 !data/raw/.gitkeep
 public/generated/
 assets/source/**/*.blend1
@@ -25,3 +26,17 @@ artifacts/**/*.png
 !artifacts/v5/*-web.png
 !artifacts/cozy/lighting-comparison.png
 !artifacts/cozy/warm-night.png
+
+# V6 visual QA includes the private locally synchronized user layout.
+artifacts/v6/*-browser.json
+artifacts/v6-sill02/*-browser.json
+artifacts/v6-details03/*-browser.json
+artifacts/v6-mouse04/*-browser.json
+
+# Local photo/camera calibration captures are not part of the public model backup.
+artifacts/lighting-v5-trial-01/desk-shot.json
+artifacts/lighting-v5-trial-01/entry-shot.json
+artifacts/lighting-v5-trial-01/myroom-v5-calibration.json
+artifacts/lighting-v5-trial-01/browser-qa.json
+artifacts/lighting-v5-trial-01/calibration-final-check.json
+artifacts/bake-fix/isolation-and-photo-qa.json

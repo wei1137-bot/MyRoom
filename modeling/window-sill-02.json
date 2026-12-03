@@ -1,0 +1,11 @@
+{
+  "sourceId": "ref.fb8f761ede322b6c74ecd42efb5e23b123771ff8479239f861fac2a1bb48a138",
+  "deltaYM": -0.06294046163558964,
+  "gapM": 0.01,
+  "uncertaintyM": 0.01,
+  "cartTopM": 0.6095595359802246,
+  "deskTopM": 0.74,
+  "sillBottomM": 0.6195595359802246,
+  "sillTopM": 0.6545595398545265,
+  "notes": "Estimated visual fit using current synchronized placement, not a physical measurement. Only the existing sill translates; no white window geometry or user root poses change."
+}

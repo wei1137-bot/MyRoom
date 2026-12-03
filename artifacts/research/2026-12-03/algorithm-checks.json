@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-03",
+  "scope": "Synthetic algorithm checks and archived V2 asset analysis only; no real room metadata generated.",
+  "lightmatch": {
+    "sameBandMirror": {
+      "loss": 0,
+      "pixelRmse255": 120.31209415515964,
+      "statisticsEqual": true
+    },
+    "nelderMeadQuadratic": {
+      "loss": 7.395570986446986e-32,
+      "x": [
+        1.1999999999999997,
+        -0.6499999999999999
+      ],
+      "evals": 219
+    },
+    "meanLinearizationExample": {
+      "linearizeMean": 0.21404114048223255,
+      "meanOfLinearBlackWhite": 0.5
+    }
+  },
+  "bakerCompositePower": {
+    "perBasis": 0.5671562610977313,
+    "sumThenGrade": 0.5325205447199813,
+    "relativeDifference": 0.06504108943996273
+  },
+  "rgbmInterpolation": [
+    {
+      "id": "light.floor",
+      "samples": 348843,
+      "relativeRmse": 0.04881218367074316,
+      "maxAbsolute": 0.015255670895809308,
+      "note": "Half-texel edge interpolation in raw archived atlas, includes unoccupied borders; not image-space render error."
+    },
+    {
+      "id": "light.halo-front",
+      "samples": 348843,
+      "relativeRmse": 0.3189364902487315,
+      "maxAbsolute": 0.02343713956170704,
+      "note": "Half-texel edge interpolation in raw archived atlas, includes unoccupied borders; not image-space render error."
+    },
+    {
+      "id": "light.halo-back",
+      "samples": 348843,
+      "relativeRmse": 0.005006939906715212,
+      "maxAbsolute": 0.0010611303344867358,
+      "note": "Half-texel edge interpolation in raw archived atlas, includes unoccupied borders; not image-space render error."
+    },
+    {
+      "id": "light.monitor",
+      "samples": 348843,
+      "relativeRmse": 0.15863633562725654,
+      "maxAbsolute": 0.08236543637062667,
+      "note": "Half-texel edge interpolation in raw archived atlas, includes unoccupied borders; not image-space render error."
+    },
+    {
+      "id": "light.laptop",
+      "samples": 348843,
+      "relativeRmse": 0.2675489525664173,
+      "maxAbsolute": 0.06274317570165322,
+      "note": "Half-texel edge interpolation in raw archived atlas, includes unoccupied borders; not image-space render error."
+    },
+    {
+      "id": "light.window",
+      "samples": 348843,
+      "relativeRmse": 0.10040818104333192,
+      "maxAbsolute": 0.11248558246828141,
+      "note": "Half-texel edge interpolation in raw archived atlas, includes unoccupied borders; not image-space render error."
+    },
+    {
+      "id": "light.fan",
+      "samples": 348843,
+      "relativeRmse": 0.09444961374193248,
+      "maxAbsolute": 0.0092079969242599,
+      "note": "Half-texel edge interpolation in raw archived atlas, includes unoccupied borders; not image-space render error."
+    }
+  ]
+}

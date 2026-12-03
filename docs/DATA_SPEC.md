@@ -1,5 +1,24 @@
 # 数据规范 v1.0.0
 
+mouse04增量：前版V6 details03事实归档data/archive/v6-details03，新增鼠标source/mesh与完整源3资产，既有140资产保留。鼠标dimensionsM的confirmed来自厂家标称84.3×51×124.9mm，uncertainty=null表示未给实物公差，不认定为现场实测；局部曲面和材质仍estimated。用户型号/白色确认与官方标准规格、白壳产品图分别登记；Mac系列图不成为用户SKU证据。稳定ID、根pose和同步覆盖不变，旧照明失效规则不变。
+
+details03增量：前一V6 sill02事实/几何清单归档data/archive/v6-sill02；原131资产不覆盖，新局部版本后缀v6-details03，共9新资产。只更改两椅/双门网格，不变根pose、无关对象与灯光；窗棱lowering保留。新实拍fabric-chair-photo.png按photo登记，其余三张模型问题图按document登记，不当作真实外观证据。灰色软包新增局部材质，数值与遮挡结构保持estimated；微法线复用原织物，不从实拍截取阴影作为albedo。
+
+2026-12-04增量：user-window-correction-03来源登记最新“降低窄窗棱”要求，前版V6事实归档data/archive/v6-sill01。只生成窗组件新source/mesh及完整源，旧128资产保留。局部顶点移动，不更改对象根pose或同步覆盖；窗框/百叶不动。下沿距推车最高点1cm为视觉估计±1cm，按当前虚拟摆位与实际网格外包推导，非现场测量。新资产后缀v6-sill02，运行包仍modelVersion=v6，原烘焙失效策略保持。
+
+V6版本增量：V5事实与几何清单归档data/archive/v5；新增object.footstool及5个局部mesh/source版本，旧对象稳定ID与pose保留。材质改用新ID，不能全局修改共用white-metal/black-mesh。最新用户说明追加user-window-correction-02为来源，不改历史原话；推车保持原白色资产，白墙不变，仅原窄窗棱黑色，窗组件几何和高度不变，不增加板带、横饰线或踢脚线。用户型号/颜色类别确认与数值尺寸/RGB估算分开；订单PNG按product来源登记，不放入房间照片图库。Dexley网布RGBA为程序化纤维/孔隙，不含照明；使用alpha MASK。V5光照仍对归档事实有效，对V6无效，不改旧指纹。
+
+
+本机工作区同步：`data/local/workspace.json`是独立的用户虚拟摆位文件，不是scene事实或资产清单。version=1，服务器revision、updatedAt、随机clientId与WorkspaceState；位置仍米、旋转仍xyzw。读入仅叠加当前存在的稳定ID，允许模型新增；已移除ID忽略，原字节保留在历史备份。相机、照片和采集参数不在本次同步范围。整个data/local目录为私有本机状态，Git忽略。
+
+
+渲染接收策略增量：data/render-v5/receiver-policy-02.json以原清单SHA绑定固定基底，声明按稳定对象ID的动态接收边界；不修改旧烘焙指纹或场景事实。CalibrationShot.reference新增可选videoTimeSeconds（秒，非负）用于本地视频帧定位；自动近似相机不升级为测量事实，未知采集参数仍null。普通资料无需填写物理光度或固定相机参数。
+
+
+V5 渲染增量（2026-12-03）：当前低成本逐灯派生单独放在 `data/render-v5/trial-01.json`，新增可选 modelVersion/jobId/quality、reflectionSize 与 toneMapping，不改旧V2清单或workspace事实契约。源/UV/.blend/EXR/编码与滤波参数派生链见 [实施记录](V5_LIGHTING_TRIAL.md)。
+
+照片校准记录另用 `CalibrationShot.version=1` 和 `room-twin.calibration.v1`：以米记录相机/目标、up、垂直FOV、aspect、near/far，附物理基准指纹、workspace、渲染显示、参考文件SHA/代理尺寸、ISO/快门/WB/镜头高度。未知采集值为null；人工对齐仅estimated-visual-match。JSON不嵌照片像素，不自动生成新测量事实；真实采集材料仍按来源登记流程保存。详见 [PHOTO_CALIBRATION.md](PHOTO_CALIBRATION.md)。
+
 workspace新增可选objectGroups数组：{id,label,objectIds}，至少两成员，物体ID必须存在，每个物体只属一个组。它只定义虚拟刚体联动，不改变基准坐标/资产或隐式增加父变换。旧存档缺此字段视为无组合；当前保存/导入导出保留此字段；恢复跨模型时过滤已删除成员并丢弃单成员组。Schema版本保持1.0.0的可选字段扩展；旧版程序不保证识别新字段。
 
 V5事实场景与几何包新增版本，旧V4事实/几何清单保留在data/archive/v4。百叶向外（-Z）覆盖此前V4解释；15.6寸为用户确认。2cm琴面差、外退厘米数、音箱架高度与桌面设备位置仍estimated。Schema及workspace键保持；历史资产继续登记，旧存档仅叠加用户试摆，不回滚模型。

@@ -17,6 +17,7 @@ export function lightWeights(scene:Scene,workspace:WorkspaceState,ids:string[]):
 export interface RenderAsset {path:string;sha256:string;bytes:number;}
 export interface LightingManifest {
   version:1;inputSignature:string;atlasSize:number;exposure:number;mesh:RenderAsset;
+  reflectionSize?:[number,number];toneMapping?:'AgX'|'ACES';modelVersion?:string;quality?:string;jobId?:string;
   lights:{id:string;diffuse:RenderAsset&{range:number};reflection:RenderAsset&{range:number}}[];
   sourceScene:RenderAsset;geometry:{triangles:number;maxBoundsErrorM:number};
 }

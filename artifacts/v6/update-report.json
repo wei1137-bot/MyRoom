@@ -1,0 +1,17 @@
+{
+  "objects": 43,
+  "assets": 128,
+  "preservedAssetCount": 116,
+  "changed": [
+    "object.monitor",
+    "object.chair",
+    "object.felt-board",
+    "object.window-blinds",
+    "object.footstool"
+  ],
+  "newObjects": [
+    "object.footstool"
+  ],
+  "rootPosesChanged": [],
+  "oldLighting": "V5 and V2 remain archived; current V6 uses dynamic fallback."
+}

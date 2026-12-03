@@ -1,0 +1,66 @@
+{
+  "stageRenders": "artifacts/local/bake-fix/{entry,desk}-{cycles,raw,filtered,decoded}.png",
+  "stageCheck": {
+    "rgbmRelativeRmse": 0.0010228109313175082,
+    "notes": "Native Cycles and emitted atlas renders use the same original V5 geometry and camera. Blender AgX is for stage localization, not pixel-exact Three tonemap parity."
+  },
+  "localTests": [
+    {
+      "variant": "original",
+      "seconds": 1.697638988494873
+    },
+    {
+      "variant": "no-normal",
+      "seconds": 1.4644112586975098
+    },
+    {
+      "variant": "no-normal-256",
+      "seconds": 1.7538254261016846
+    }
+  ],
+  "findings": [
+    "Direct Cycles images have no pegboard checker blotches or cloth dark spots. Defects are already in the raw lightmap, retained after chart filter and decoded RGBM.",
+    "Pegboard: 15360/19968 triangles below .25 texel; blinds:6548/7812; chair:24963/26452. Thin-face atlas representation is inadequate at the existing allocation.",
+    "Disabling normal maps and a local-only 256-sample test did not remove the cloth spots.",
+    "Making cloth dynamic alone leaves spots; additionally making its contacting mattress dynamic removes them, isolating the receiving boundary. Geometry/source assets were not changed.",
+    "Receiver policy keeps existing atlas on stable large surfaces and original dynamic PBR/bounce/shadows on selected detailed/contact geometry. Analytic direct equations and bounce are absent on atlas receivers."
+  ],
+  "reuse": "No full-room rebake or new whole-room texture resolution/sample count. Original trial assets and old V2 provenance preserved.",
+  "referenceInventory": {
+    "existingPhotos": 63,
+    "readSuccessfully": 63,
+    "newPhotosRequired": 0
+  },
+  "isolation": {
+    "atlasWallUnaffectedByAnalyticLights": {
+      "meanAbsRgb": 0,
+      "maxAbsRgb": 0,
+      "rect": {
+        "left": 600,
+        "top": 100,
+        "width": 280,
+        "height": 80
+      }
+    },
+    "dynamicClothUnaffectedByAtlas": {
+      "meanAbsRgb": 0,
+      "maxAbsRgb": 0,
+      "rect": {
+        "left": 600,
+        "top": 480,
+        "width": 140,
+        "height": 70
+      }
+    },
+    "clothDifferenceFromOriginalDynamic": {
+      "meanAbsRgb": 0,
+      "maxAbsRgb": 0,
+      "rect": {
+        "left": 600,
+        "top": 480,
+        "width": 140,
+        "height": 70
+      }
+    }
+  }
+}

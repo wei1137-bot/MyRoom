@@ -25,7 +25,7 @@ test('legacy manual snapshot is restored and newest valid save wins',()=>{
 test('older layout is rebased onto current models and removed object overrides are skipped',()=>{
  const scene=structuredClone(old) as unknown as Scene;scene.workspace=edited().workspace;
  scene.workspace!.objectPoses.push({objectId:'object.laptop-riser',pose:{positionM:[1,1,1],quaternionXyzw:[0,0,0,1]}});
- const result=restoreLayout(JSON.stringify(scene),fresh(),catalog);assert.equal(result.skipped,1);assert.equal(result.scene.objects.length,42);assert.deepEqual(result.scene.assets,raw.assets);assert.deepEqual(result.scene.workspace,edited().workspace);
+ const result=restoreLayout(JSON.stringify(scene),fresh(),catalog);assert.equal(result.skipped,1);assert.equal(result.scene.objects.length,raw.objects.length);assert.deepEqual(result.scene.assets,raw.assets);assert.deepEqual(result.scene.workspace,edited().workspace);
 });
 test('corrupt or incompatible saves never overwrite storage and valid manual save remains usable',()=>{
  const store=storage();store.setItem(autosaveKey,'{broken');saveLayout(store,snapshotKey,edited(),catalog);

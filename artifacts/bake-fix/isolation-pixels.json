@@ -1,0 +1,32 @@
+{
+  "atlasWallUnaffectedByAnalyticLights": {
+    "meanAbsRgb": 0,
+    "maxAbsRgb": 0,
+    "rect": {
+      "left": 600,
+      "top": 100,
+      "width": 280,
+      "height": 80
+    }
+  },
+  "dynamicClothUnaffectedByAtlas": {
+    "meanAbsRgb": 0,
+    "maxAbsRgb": 0,
+    "rect": {
+      "left": 600,
+      "top": 480,
+      "width": 140,
+      "height": 70
+    }
+  },
+  "clothDifferenceFromOriginalDynamic": {
+    "meanAbsRgb": 0,
+    "maxAbsRgb": 0,
+    "rect": {
+      "left": 600,
+      "top": 480,
+      "width": 140,
+      "height": 70
+    }
+  }
+}

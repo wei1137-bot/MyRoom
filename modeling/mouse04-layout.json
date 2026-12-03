@@ -1,0 +1,23 @@
+{
+  "sourceIds": [
+    "ref.fce13a065e1a53072f290a1ef4b72954702584fed3282e87a89160f905d2abb7",
+    "ref.09ea2a39f770e15fb898049afdbdde72ef020b2f612a57d586395ea84b31f975",
+    "ref.e8295de38b1207a45fddc9c0e7f927b71e4f4390e7f6804228c99c9806a36a03",
+    "ref.bc7589f63f5757b0c5a4684a15d29b7b5fc3bdec5b9334fc2f89f2779028ae25"
+  ],
+  "materials": {
+    "shell": "material.mx3s-shell.v6",
+    "grip": "material.mx3s-grip.v6",
+    "trim": "material.mx3s-trim.v6",
+    "metal": "material.mx3s-metal.v6",
+    "gap": "material.mx3s-gap.v6"
+  },
+  "sizeM": [
+    0.0843,
+    0.051,
+    0.1249
+  ],
+  "bottomYM": -0.001,
+  "source": "assets/source/v6/details03/room-v6-details03.blend",
+  "notes": "Nominal manufacturer bbox; detailed curvature is estimated. Bottom offset keeps feet on existing 3mm pad with unchanged mouse root."
+}

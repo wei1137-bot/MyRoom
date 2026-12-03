@@ -22,5 +22,6 @@ for(const asset of provenance.sources){if(!/^(modeling|assets\/source\/lighting-
 console.log(`Verified ${manifest.lights.length} independent bases, UV mesh, source SHA, compressed bytes and bake fingerprint.`);
 const runtime=JSON.parse(await readFile('data/runtime/manifest.json','utf8'));
 if(runtime.version!==1||runtime.inputSignature!==bakeInputSignature(scene))throw new Error('Current geometry pack is stale. Run model:build.');
-for(const asset of [runtime.mesh,...runtime.sources]){if(!/^(modeling|assets\/source\/v[45]|assets\/runtime\/v[45])\//.test(asset.path)||asset.path.includes('..'))throw new Error('Invalid runtime source path');const bytes=await readFile(asset.path);if(bytes.length!==asset.bytes||createHash('sha256').update(bytes).digest('hex')!==asset.sha256)throw new Error('Current runtime source changed: '+asset.path);}
+for(const asset of [runtime.mesh,...runtime.sources]){if(!/^(modeling|assets\/source\/v[456]|assets\/runtime\/v[456])\//.test(asset.path)||asset.path.includes('..'))throw new Error('Invalid runtime source path');const bytes=await readFile(asset.path);if(bytes.length!==asset.bytes||createHash('sha256').update(bytes).digest('hex')!==asset.sha256)throw new Error('Current runtime source changed: '+asset.path);}
 console.log('Current geometry pack verified; V2 lightmaps are intentionally unavailable for the changed current layout.');
+await import('./validate-lighting-v5');

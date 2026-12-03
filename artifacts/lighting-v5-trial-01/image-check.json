@@ -1,0 +1,9 @@
+{
+  "allOffImageMeanRgb": [
+    0.11957037843158322,
+    0.11371489569650611,
+    0.10397424211442019,
+    255
+  ],
+  "note": "The atlas is exactly zero. A narrow window gap can show the existing fixed scene background; background color is not room illumination."
+}

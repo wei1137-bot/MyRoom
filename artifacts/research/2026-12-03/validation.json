@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-03",
+  "localLinksChecked": 18,
+  "pinnedSourceLinksChecked": 28,
+  "evidenceFilesChecked": 46,
+  "errors": [],
+  "projectCheck": {
+    "command": "npm.cmd run check",
+    "exitCode": 0,
+    "tests": 60,
+    "passed": 60,
+    "failed": 0,
+    "buildPassed": true,
+    "existingWarning": "Three chunk exceeds 500 kB",
+    "logSha256": "ebe8e18ce2d48438382002f7d63eb2cd106cf2209d77b6c1090342d1e0bc1bb1"
+  },
+  "serverCleanup": {
+    "researchPorts5319through5326": "no listener, verified with Get-NetTCPConnection",
+    "existingUserServer": {
+      "port": 5173,
+      "pid": 41580,
+      "preserved": true
+    }
+  },
+  "scope": "Documentation and research evidence only; no runtime, scene, modeling, package or registered asset changes."
+}

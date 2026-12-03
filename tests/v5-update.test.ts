@@ -5,9 +5,9 @@ import {createHash} from 'node:crypto';
 import {NodeIO} from '@gltf-transform/core';
 import {getBounds} from '@gltf-transform/functions';
 import {Box3,Matrix4,Quaternion,Vector3} from 'three';
-import {cameraPanDelta} from '../src/render/navigation';
+import {cameraMovementDelta} from '../src/render/navigation';
 import type {Scene} from '../src/domain/types';
-const current=JSON.parse(await readFile('data/scene.json','utf8')) as Scene,old=JSON.parse(await readFile('data/archive/v4/scene.json','utf8')) as Scene;
+const current=JSON.parse(await readFile('data/archive/v5/scene.json','utf8')) as Scene,old=JSON.parse(await readFile('data/archive/v4/scene.json','utf8')) as Scene;
 const io=new NodeIO();
 const object=(s:Scene,id:string)=>s.objects.find(o=>o.id===id)!;
 async function box(s:Scene,id:string){const o=object(s,id),p=o.pose.value!,bounds=getBounds((await io.read(s.assets.find(a=>a.id===o.assetId)!.path)).getRoot().listScenes()[0]);return new Box3(new Vector3().fromArray(bounds.min),new Vector3().fromArray(bounds.max)).applyMatrix4(new Matrix4().compose(new Vector3().fromArray(p.positionM),new Quaternion().fromArray(p.quaternionXyzw),new Vector3(1,1,1)));}
@@ -35,11 +35,14 @@ test('laptop active screen has a true 15.6in diagonal and keyboard/tablet do not
  assert.ok(keyboard.max.x<=tablet.min.x+.001);assert.ok(tablet.max.x<=desk.max.x+.015,'chassis rests on desk; stylus may overhang up to 15mm');assert.ok(Math.abs(body.min.y-cabinet.max.y)<.001);
  for(const id of ['object.speaker-south','object.speaker-north'])assert.deepEqual(object(current,id).dimensionsM,object(old,id).dimensionsM);
 });
-test('WASD pans in camera screen axes, normalizes diagonals and cancels opposite keys',()=>{
- const rotation=new Quaternion().setFromAxisAngle(new Vector3(0,1,0),Math.PI/2);
- assert.ok(cameraPanDelta(rotation,new Set(['KeyW']),1).distanceTo(new Vector3(0,1,0))<1e-10);
- assert.ok(cameraPanDelta(rotation,new Set(['KeyD']),1).distanceTo(new Vector3(0,0,-1))<1e-10);
- assert.ok(Math.abs(cameraPanDelta(rotation,new Set(['KeyW','KeyD']),1).length()-1)<1e-10);
- assert.equal(cameraPanDelta(rotation,new Set(['KeyW','KeyS','KeyA','KeyD']),1).length(),0);
- assert.equal(cameraPanDelta(rotation,new Set(),1).length(),0);
+test('WASD follows heading while Space/Shift stay vertical, including pitched and top-down views',()=>{
+ const identity=new Quaternion(),yaw=new Quaternion().setFromAxisAngle(new Vector3(0,1,0),Math.PI/2);
+ for(const [key,expected]of [['KeyA',[-1,0,0]],['KeyD',[1,0,0]],['KeyW',[0,0,-1]],['KeyS',[0,0,1]],['Space',[0,1,0]],['ShiftLeft',[0,-1,0]],['ShiftRight',[0,-1,0]]]as const)assert.ok(cameraMovementDelta(identity,new Set([key]),1).distanceTo(new Vector3(...expected))<1e-10);
+ assert.ok(cameraMovementDelta(yaw,new Set(['KeyW']),1).distanceTo(new Vector3(-1,0,0))<1e-10);
+ assert.ok(cameraMovementDelta(yaw,new Set(['KeyD']),1).distanceTo(new Vector3(0,0,-1))<1e-10);
+ for(const pitch of [-Math.PI/2,-.8,.8,Math.PI/2]){const q=yaw.clone().multiply(new Quaternion().setFromAxisAngle(new Vector3(1,0,0),pitch));assert.equal(cameraMovementDelta(q,new Set(['KeyW']),1).y,0);assert.ok(cameraMovementDelta(q,new Set(['KeyW']),1).length()>.99);assert.equal(cameraMovementDelta(q,new Set(['Space']),1).y,1);assert.equal(cameraMovementDelta(q,new Set(['ShiftLeft']),1).y,-1);}
+ assert.ok(Math.abs(cameraMovementDelta(yaw,new Set(['KeyW','KeyD','Space']),1).length()-1)<1e-10);
+ assert.equal(cameraMovementDelta(yaw,new Set(['KeyW','KeyS','KeyA','KeyD','Space','ShiftLeft']),1).length(),0);
+ assert.equal(cameraMovementDelta(yaw,new Set(['ShiftLeft','ShiftRight']),1).y,-1);
+ assert.equal(cameraMovementDelta(yaw,new Set(),1).length(),0);
 });

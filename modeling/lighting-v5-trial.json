@@ -1,0 +1,45 @@
+{
+  "jobId": "v5-trial-01",
+  "modelVersion": "v5",
+  "sourceScene": "assets/source/v5/room-v5.blend",
+  "outputDirectory": "assets/runtime/lighting-v5-trial-01",
+  "sourceDirectory": "assets/source/lighting-v5-trial-01",
+  "reportDirectory": "artifacts/lighting-v5-trial-01",
+  "atlasSize": 1024,
+  "samples": 64,
+  "bounces": 5,
+  "probeSize": [
+    256,
+    128
+  ],
+  "probeSamples": 12,
+  "gutterPixels": 2,
+  "filterSigmaPixels": 2.0,
+  "filterRadiusPixels": 4,
+  "maxSeconds": 360,
+  "maxCpuThreads": 4,
+  "exposure": 0.65,
+  "toneMapping": "AgX",
+  "transportScale": 300,
+  "photometry": "Unmetered V5 source estimates; same per-source display gains as dynamic preview. Cycles power divided by 300 and linear transport multiplied by 300 are an explicit renderer-unit convention, not measured watts or efficacy.",
+  "sourceGains": {
+    "light.floor": 0.18,
+    "light.halo-front": 0.3,
+    "light.halo-back": 0.1,
+    "light.monitor": 0.7,
+    "light.laptop": 0.7,
+    "light.window": 0.24,
+    "light.fan": 0.24
+  },
+  "densityWeights": {
+    "object.duvet": 1.8,
+    "object.piano": 1.65,
+    "object.computer-keyboard": 1.7,
+    "object.halo2": 1.6,
+    "object.desk": 1.35,
+    "object.window-blinds": 1.2,
+    "object.floor": 0.7,
+    "object.ceiling": 0.7
+  },
+  "notes": "Explicit bounded trial only. Never run from dev/build. Keep primary UV/materials/geometry and archived V2 derivatives unchanged; save the prepared UV source for all emitters."
+}

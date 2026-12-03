@@ -1,0 +1,610 @@
+{
+  "date": "2026-12-03",
+  "method": "Local headless Edge, 1280x800 CSS viewport DPR1; each scene run sequentially. Initial gallery-only screenshots are superseded. Final pathtracer is an explicitly synthetic source harness, not MyRoom.",
+  "finalDemos": [
+    {
+      "name": "dawn",
+      "url": "http://127.0.0.1:5319/?shot=1",
+      "errors": [],
+      "console": [
+        "[vite] connecting...",
+        "[vite] connected.",
+        "[gpu] ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "[boot] exterior 796 ms: 409088 tris, leaf cards 118331 (hero 66980, mid 23083, far 20620), bark tris 153034, card cover 0.19 -> thru 0.62",
+        "[boot] fixtures: 226k tris, 766 ms (lib 129, curtains 347, radiator 39, wardrobe 8, nightstand 41, rug 75, lamp 33, sill 57, prints 37)",
+        "[boot] bed: 420k tris, 1811 ms (textures 1195 = wrinkles/print+weave/knit/pillowcase/oak 425/416/154/103/65, frame+pillows 31, duvet 398, throw+props 186)",
+        "[boot] plants: 831 leaves, 96 stems, 230 ms",
+        "[boot] clutter: 87k tris, 712 ms (textures 52, cardigan 422)",
+        "[boot] decor: 133k tris, 162 ms (hamper 22.1k/9ms, backpack 21.6k/13ms, rail 2.6k/1ms, robe 24.1k/11ms, scarf 8.1k/3ms, sneakers 13.3k/6ms, bin 3.5k/5ms, lights 7.5k/3ms, poster 2.0k/40ms, mat 11.1k/2ms, books 12.7k/12ms, pinboard 3.9k/29ms)",
+        "[boot] scene built in 5.8s",
+        "[gi] applied 302 stale 0 {\"spp\":160,\"secs\":1808.0071999999993,\"samples\":1157291,\"tris\":1742198}",
+        "[boot] ready in 12.4s {\"meshes\":312,\"tris\":1829336,\"verts\":878060}"
+      ],
+      "failedRequests": [],
+      "info": {
+        "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "bake": {
+          "ok": true,
+          "applied": 302,
+          "stale": 0,
+          "meta": {
+            "spp": 160,
+            "secs": 1808.0071999999993,
+            "samples": 1157291,
+            "tris": 1742198
+          }
+        },
+        "stats": {
+          "meshes": 312,
+          "tris": 1829336,
+          "verts": 878060
+        }
+      },
+      "loadWallMs": 16839,
+      "text": "",
+      "capabilities": {
+        "webgpu": true,
+        "adapter": true,
+        "canvases": [
+          {
+            "width": 1280,
+            "height": 720
+          }
+        ]
+      },
+      "ablation": "Box set to +/-10000m approximates infinite-distance probe; same camera/time/grade/8 subframes.",
+      "status": "loaded"
+    },
+    {
+      "name": "questopia",
+      "url": "http://127.0.0.1:5320/",
+      "errors": [],
+      "console": [],
+      "failedRequests": [],
+      "loadWallMs": 13607,
+      "text": "Drag: rotate\n\nShift: move\n\nWheel: zoom\n\nGithub\nRoom\nnightMix\nscreenColor\nscreenStrength\nlampColor\nlampStrength\nshelfColor\nshelfStrength\nCoffee Steam\ncolor\ntimeFrequency\nuvFrequencyX\nuvFrequencyY",
+      "capabilities": {
+        "webgpu": true,
+        "adapter": true,
+        "canvases": [
+          {
+            "width": 1280,
+            "height": 800
+          }
+        ]
+      },
+      "nightInput": "1.00",
+      "status": "loaded"
+    },
+    {
+      "name": "baker",
+      "url": "http://127.0.0.1:5321/three-lightmap-baker/?scene=cornell.classic&test=1",
+      "errors": [],
+      "console": [
+        "Following component has two or more children with the same key attribute: \"42be419f-3c5f-4be0-952c-3bdf4d549924\". This may cause glitches and misbehavior in rendering process. Component: \n\n<ul>..</ul>\n\n  in ul (at C:/Users/86199/Desktop/room/artifacts/local/source-research-2026-12-03/repos/three-lightmap-baker/packages/demo-shell/src/components/Outliner.tsx:61)\n  in TreeGroup (at C:/Users/86199/Desktop/room/artifacts/local/source-research-2026-12-03/repos/three-lightmap-baker/packages/demo-shell/src/components/Outliner.tsx:32)\n  in Outliner (at C:/Users/86199/Desktop/room/artifacts/local/source-research-2026-12-03/repos/three-lightmap-baker/packages/demo-shell/src/App.tsx:57)\n  in App (at C:/Users/86199/Desktop/room/artifacts/local/source-research-2026-12-03/repos/three-lightmap-baker/apps/playground/src/main.tsx:301)\n",
+        "[baker] X: Unsupported bake material. Use MeshStandardMaterial or MeshPhysicalMaterial; ShaderMaterial, RawShaderMaterial and node/TSL materials are not supported.",
+        "[baker] X: Unsupported bake material. Use MeshStandardMaterial or MeshPhysicalMaterial; ShaderMaterial, RawShaderMaterial and node/TSL materials are not supported.",
+        "[baker] X: Unsupported bake material. Use MeshStandardMaterial or MeshPhysicalMaterial; ShaderMaterial, RawShaderMaterial and node/TSL materials are not supported.",
+        "[baker] Y: Unsupported bake material. Use MeshStandardMaterial or MeshPhysicalMaterial; ShaderMaterial, RawShaderMaterial and node/TSL materials are not supported.",
+        "[baker] Y: Unsupported bake material. Use MeshStandardMaterial or MeshPhysicalMaterial; ShaderMaterial, RawShaderMaterial and node/TSL materials are not supported.",
+        "[baker] Y: Unsupported bake material. Use MeshStandardMaterial or MeshPhysicalMaterial; ShaderMaterial, RawShaderMaterial and node/TSL materials are not supported.",
+        "[baker] Z: Unsupported bake material. Use MeshStandardMaterial or MeshPhysicalMaterial; ShaderMaterial, RawShaderMaterial and node/TSL materials are not supported.",
+        "[baker] Z: Unsupported bake material. Use MeshStandardMaterial or MeshPhysicalMaterial; ShaderMaterial, RawShaderMaterial and node/TSL materials are not supported.",
+        "[baker] Z: Unsupported bake material. Use MeshStandardMaterial or MeshPhysicalMaterial; ShaderMaterial, RawShaderMaterial and node/TSL materials are not supported.",
+        "[baker] XYZ: Unsupported bake material. Use MeshStandardMaterial or MeshPhysicalMaterial; ShaderMaterial, RawShaderMaterial and node/TSL materials are not supported.",
+        "[baker] XY: Unsupported bake material. Use MeshStandardMaterial or MeshPhysicalMaterial; ShaderMaterial, RawShaderMaterial and node/TSL materials are not supported.",
+        "[baker] XZ: Unsupported bake material. Use MeshStandardMaterial or MeshPhysicalMaterial; ShaderMaterial, RawShaderMaterial and node/TSL materials are not supported.",
+        "[baker] 19c3d2a0-f013-4d0c-abb1-9ef89f09b0e3: Unsupported bake material. Use MeshStandardMaterial or MeshPhysicalMaterial; ShaderMaterial, RawShaderMaterial and node/TSL materials are not supported.",
+        "[baker] xatlas produced 4 internal atlases for one 128x128 bake group; retrying packing",
+        "[baker] xatlas produced 2 internal atlases for one 128x128 bake group; retrying packing",
+        "[baker] xatlas produced 2 internal atlases for one 128x128 bake group; retrying packing",
+        "[baker] xatlas produced 2 internal atlases for one 128x128 bake group; retrying packing"
+      ],
+      "failedRequests": [],
+      "bake": {
+        "status": "done",
+        "groups": 1,
+        "actualSamples": 32,
+        "elapsedWallMs": 4728.299999952316,
+        "options": {
+          "size": 128,
+          "samples": 32,
+          "casts": 2,
+          "bounces": 2
+        }
+      },
+      "loadWallMs": 11331,
+      "text": "⬢\nLightmap Studio\nFile\nEdit\nView\nRender\nHelp\nOutliner\nLIGHTS\nDefault Area Light\nCAMERAS\nMain View\nMESHES\nFloor\nCeiling\nBack Wall\nLeft Wall (Red)\nRight Wall (Green)\nTall Block\nShort Block\nFloor\nCeiling\nBack Wall\nLeft Wall (Red)\nRight Wall (Green)\nTall Block\nShort Block\nAssets\nPRIMITIVES\nCube\nSphere\nPlane\nCylinder\nCone\nTorus\nLIGHTS\nPoint\nSpot\nSun\nArea\nCAMERAS\nCamera\nCamera Settings\nOverlays\n2/2\nCombined\nObject\nMaterial\nLightmap\nAtlas\nBake\nProbes\nLight\nWorld\nPost FX\nAREA LIGHT\nName\nVisible\nColor\nIntensity\n5.00\nAREA LIGHT\nWidth\n2.50\nHeight\n2.50\nBake\n32/32 frames\nAtlases: 1\n0.0s\n0",
+      "capabilities": {
+        "webgpu": true,
+        "adapter": true,
+        "canvases": [
+          {
+            "width": 1280,
+            "height": 800
+          }
+        ]
+      },
+      "status": "loaded"
+    },
+    {
+      "name": "openplan",
+      "url": "http://127.0.0.1:5322/editor",
+      "errors": [],
+      "console": [
+        "%c[sveltekit] replace_state_deprecated\n%c`replaceState(...)` is deprecated. Use `goto(url, { state, shallow: true, replace: true })` instead.\nhttps://svelte.dev/e/kit/replace_state_deprecated font-weight: bold font-weight: normal"
+      ],
+      "failedRequests": [],
+      "fixture": "Upstream synthetic viewer-editing.openplan.json, not MyRoom",
+      "editCheck": {
+        "before": 200,
+        "after": 240,
+        "undone": 200,
+        "redone": 240
+      },
+      "loadWallMs": 16546,
+      "text": "项目\nQA 3D Editing\nGround Floor\n+\n1F\n2D\n3D\n导出\n已保存 ✓\n保存\n导出Blender场景\n属性\n⟲\n?\n\n用鼠标环绕查看，滚动缩放，双击可绕某点环绕。试试漫游模式！\n\n知道了",
+      "capabilities": {
+        "webgpu": true,
+        "adapter": true,
+        "canvases": [
+          {
+            "width": 1280,
+            "height": 752
+          }
+        ]
+      },
+      "status": "loaded"
+    },
+    {
+      "name": "3d-room",
+      "url": "http://127.0.0.1:5323/",
+      "errors": [],
+      "console": [
+        "Permissions policy violation: unload is not allowed in this document.",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "failedRequests": [],
+      "loadWallMs": 5328,
+      "text": "My Room in 3D by Bruno Simon (Source code)\nbaked\nuNightMix\nuNeutralMix\ntv\nuLightTvStrength\ndesk\nuLightDeskStrength\npc\nuLightPcStrength\ngoogleLeds\nloupedeckButtons\ncoffeeSteam\nbouncingLogo",
+      "capabilities": {
+        "webgpu": true,
+        "adapter": true,
+        "canvases": [
+          {
+            "width": 1280,
+            "height": 800
+          },
+          {
+            "width": 80,
+            "height": 48
+          },
+          {
+            "width": 80,
+            "height": 48
+          },
+          {
+            "width": 80,
+            "height": 48
+          },
+          {
+            "width": 80,
+            "height": 48
+          },
+          {
+            "width": 64,
+            "height": 64
+          },
+          {
+            "width": 64,
+            "height": 64
+          },
+          {
+            "width": 64,
+            "height": 64
+          },
+          {
+            "width": 64,
+            "height": 64
+          },
+          {
+            "width": 64,
+            "height": 64
+          },
+          {
+            "width": 64,
+            "height": 64
+          },
+          {
+            "width": 64,
+            "height": 64
+          },
+          {
+            "width": 64,
+            "height": 64
+          },
+          {
+            "width": 64,
+            "height": 64
+          },
+          {
+            "width": 64,
+            "height": 64
+          },
+          {
+            "width": 64,
+            "height": 64
+          },
+          {
+            "width": 64,
+            "height": 64
+          }
+        ]
+      },
+      "material": {
+        "renderer": {
+          "frame": 733,
+          "calls": 25,
+          "triangles": 118624,
+          "points": 0,
+          "lines": 0
+        },
+        "textureCount": 8,
+        "lightWeights": {
+          "tv": 1.47,
+          "pc": 1.4,
+          "desk": 1.9
+        }
+      },
+      "status": "loaded"
+    },
+    {
+      "name": "myroom",
+      "url": "http://127.0.0.1:5324/",
+      "errors": [],
+      "console": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "failedRequests": [],
+      "loadWallMs": 9900,
+      "text": "R\nROOM\n修订 6\n\n已自动保存 · 06:24:20\n\n保存快照\n恢复快照\n导出 JSON\n导入 JSON\n室内\n桌面\n柜架\n剖切总览\n俯视\nWASD 平移\n第一人称\n画面设置\n灯光氛围\n物体摆放\n灯光组合\n当前设置\n温柔夜晚 · 暖光\n照片近似 · 落地灯与桌灯\n仅桌面灯与屏幕\n自然光试验（未标定）\n全部可控光源关闭\n落地灯\n单独看\n亮度\n85%\n色温 \n3300 K\nHalo 2 · 前方工作光\n单独看\n亮度\n85%\n色温 \n3700 K\nHalo 2 · 后方氛围光\n单独看\n亮度\n75%\n色温 \n3300 K\n屏幕与其他光源",
+      "capabilities": {
+        "webgpu": true,
+        "adapter": true,
+        "canvases": [
+          {
+            "width": 894,
+            "height": 658
+          }
+        ]
+      },
+      "profile": "{\n  \"label\": \"转动视角\",\n  \"durationMs\": 5006.6,\n  \"frames\": 137,\n  \"renderedFramesPerSecond\": 27.36,\n  \"cpuRenderMs\": {\n    \"p50\": 1.1,\n    \"p95\": 1.9,\n    \"total\": 164\n  },\n  \"frameIntervalMs\": {\n    \"p50\": 33.5,\n    \"p95\": 38.7\n  },\n  \"gpuRenderMs\": {\n    \"available\": true,\n    \"samples\": 137,\n    \"p50\": 4.678,\n    \"p95\": 13.52\n  },\n  \"sceneUpdateCpuTotalMs\": 0.1,\n  \"drawCalls\": {\n    \"p50\": 76,\n    \"p95\": 76\n  },\n  \"triangles\": {\n    \"p50\": 253200\n  },\n  \"resources\": {\n    \"renderer\": \"ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)\",\n    \"visibility\": \"visible\",\n    \"drawingBuffer\": [\n      894,\n      658\n    ],\n    \"dpr\": 1,\n    \"geometryCount\": 146,\n    \"geometryBufferMiB\": 6.51,\n    \"materialTextureCount\": 8,\n    \"materialTextureRgba8EstimateMiB\": 12.44,\n    \"allocatedTextureCount\": 19,\n    \"programCount\": 20,\n    \"jsHeapMiB\": 29.38,\n    \"shadowTargetsMiB\": 6,\n    \"nightReflectionTargetMiB\": 0.5,\n    \"renderPipeline\": \"dynamic soft shadows + source-weighted bounce\",\n    \"quality\": \"balanced\",\n    \"estimateNote\": \"RGBA8/mips estimate excludes driver allocations and render targets; JS heap is Chromium-specific; not measured VRAM/RSS\"\n  }\n}",
+      "idleProfile": "{\n  \"label\": \"静止\",\n  \"durationMs\": 5003.3,\n  \"frames\": 0,\n  \"renderedFramesPerSecond\": 0,\n  \"cpuRenderMs\": {\n    \"p50\": null,\n    \"p95\": null,\n    \"total\": 0\n  },\n  \"frameIntervalMs\": {\n    \"p50\": null,\n    \"p95\": null\n  },\n  \"gpuRenderMs\": {\n    \"available\": true,\n    \"samples\": 0,\n    \"p50\": null,\n    \"p95\": null\n  },\n  \"sceneUpdateCpuTotalMs\": 0,\n  \"drawCalls\": {\n    \"p50\": null,\n    \"p95\": null\n  },\n  \"triangles\": {\n    \"p50\": null\n  },\n  \"resources\": {\n    \"renderer\": \"ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)\",\n    \"visibility\": \"visible\",\n    \"drawingBuffer\": [\n      894,\n      658\n    ],\n    \"dpr\": 1,\n    \"geometryCount\": 146,\n    \"geometryBufferMiB\": 6.51,\n    \"materialTextureCount\": 8,\n    \"materialTextureRgba8EstimateMiB\": 12.44,\n    \"allocatedTextureCount\": 19,\n    \"programCount\": 20,\n    \"jsHeapMiB\": 29.82,\n    \"shadowTargetsMiB\": 6,\n    \"nightReflectionTargetMiB\": 0.5,\n    \"renderPipeline\": \"dynamic soft shadows + source-weighted bounce\",\n    \"quality\": \"balanced\",\n    \"estimateNote\": \"RGBA8/mips estimate excludes driver allocations and render targets; JS heap is Chromium-specific; not measured VRAM/RSS\"\n  }\n}",
+      "status": "loaded"
+    },
+    {
+      "name": "lightmatch",
+      "url": "http://127.0.0.1:5325/",
+      "errors": [],
+      "console": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "failedRequests": [],
+      "loadWallMs": 6485,
+      "text": "lightmatch\nFit a three.js scene's lighting to a reference image, one optimizer step per frame.\nSCENE & REFERENCE\nPre-dawn · 06:00\nMorning · 10:05\nNight · 21:00\nDawn · 07:00\nDusk · 20:00\nJoey's Apartment · 14 fixtures, 2 area lights, 3 emissive materials\nReference: flux1-kontext-dev\nOr drop your own .glb + image anywhere on the page\nSHOT CAMERA\n🔒 Locked to shot\nExplore\nPinned to the reference framing. Drag or press WASD to explore — the lock releases and the overlay parks.\nSet shot from view\nCopy compare\nREFERENCE OVERLAY\nLive\nBlend\nWipe\nReference\nMix\n50%\nWORLD\nTime of day\n10:05\nView transform\nLinear\nReinhard\nCineon\nACES Filmic\nAgX\nNeutral\n show exterior shell\nMATCH\nMatch lighting\nReady. Match lighting runs the solver against this reference.\nPARAMETERS\nExposure\n×1.00\nSky leak\n×1.00\nFixtures\n×1.00\nArea lights\n×1.00\nLight tint\nwarm 0.00\nEmissives\n×1.00\nReset\nCopy values\nTIME-OF-DAY CURVE\nSave keyframe\nFollow curve\nNo keyframes yet — match one hour, save it, move the clock, match another.\nExport JSON\nClear\nMEASUREMENTS\nstat\tlive\tref\tΔ\nMean\t0.5136\t0.5629\t-0.0493\nKey (top 5%)\t0.8471\t0.9667\t-0.1196\nFill (low 30%)\t0.2628\t0.1969\t+0.0659\nContrast\t0.6262\t0.8450\t-0.2188\nWarmth (R−B)\t0.0634\t0.0731\t-0.0097\nCCT (K)\t5573\t5536\t+37\nSaturation\t0.3347\t0.2900\t+0.0447\nCrushed\t0.0000\t0.0025\t-0.0025\nClipped\t0.0000\t0.0044\t-0.0044\nExposure gap\t-0.29 stops\nLoss\t0.7594\nResiduals the lighting cannot close — a saturation or band gap that no knob moves — are material notes, not lighting ones.\nJoey's Apartment — Morning · 10:05\nUtariga · bld_910c2a\nlightmatch\n·\nhow it works\n·\nChris Rogers\n·\nNelder & Mead, 1965",
+      "capabilities": {
+        "webgpu": true,
+        "adapter": true,
+        "canvases": [
+          {
+            "width": 924,
+            "height": 499
+          }
+        ]
+      },
+      "solve": {
+        "before": {
+          "loss": 0.7593607377709137,
+          "live": {
+            "w": 160,
+            "h": 86,
+            "mean": 0.5136,
+            "p05": 0.1507,
+            "p50": 0.5398,
+            "p95": 0.7769,
+            "contrast": 0.6262,
+            "clipped": 0,
+            "crushed": 0,
+            "rgb": [
+              0.53,
+              0.5135,
+              0.4666
+            ],
+            "warmth": 0.0634,
+            "cct": 5573,
+            "sat": 0.3347,
+            "bands": [
+              0.4962,
+              0.5229,
+              0.521
+            ],
+            "key": 0.8471,
+            "fill": 0.2628,
+            "ratio": 3.22
+          }
+        },
+        "result": {
+          "x": [
+            0.7713691612028273,
+            -4.5,
+            -0.3524373839078274,
+            1.9796927411573342,
+            -1,
+            1.9999999999999931
+          ],
+          "params": {
+            "exposure": 1.71,
+            "ambient": 0.04,
+            "lights": 0.78,
+            "areas": 3.94,
+            "tint": [
+              0.7,
+              0.88,
+              1
+            ],
+            "emissive": 4
+          },
+          "loss": 0.24410330804731772,
+          "evals": 103,
+          "trim": {
+            "stops": 0.002,
+            "residual": 0.002,
+            "clamped": false
+          }
+        },
+        "after": {
+          "loss": 0.5420998322066107,
+          "live": {
+            "w": 160,
+            "h": 86,
+            "mean": 0.5626,
+            "p05": 0.0909,
+            "p50": 0.6355,
+            "p95": 0.8548,
+            "contrast": 0.7639,
+            "clipped": 0.00501,
+            "crushed": 0,
+            "rgb": [
+              0.574,
+              0.5668,
+              0.4868
+            ],
+            "warmth": 0.0872,
+            "cct": 5400,
+            "sat": 0.3707,
+            "bands": [
+              0.4552,
+              0.5642,
+              0.6647
+            ],
+            "key": 0.9003,
+            "fill": 0.2603,
+            "ratio": 3.46
+          }
+        },
+        "wallMs": 1214.1999998092651
+      },
+      "status": "loaded"
+    },
+    {
+      "name": "pathtracer",
+      "url": "http://127.0.0.1:5326/",
+      "errors": [],
+      "console": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "WebGPUPathTracer: \"adaptiveFrameBudget\" needs timestamp queries. Create the renderer with \"trackTimestamp: true\" on a device that supports them."
+      ],
+      "failedRequests": [],
+      "pt": {
+        "ready": true,
+        "frames": 263,
+        "counts": {
+          "min": 8,
+          "max": 8,
+          "avg": 8,
+          "finished": 1,
+          "samplesPerSecond": 6.169031462287293,
+          "renderTime": 1296.7999999523163,
+          "elapsedTime": 1296.7999999523163
+        },
+        "stage": "rendering"
+      },
+      "loadWallMs": 4731,
+      "text": "Synthetic upstream WebGPU probe · 263 calls · rendering · 8 spp",
+      "capabilities": {
+        "webgpu": true,
+        "adapter": true,
+        "canvases": [
+          {
+            "width": 480,
+            "height": 300
+          }
+        ]
+      },
+      "status": "loaded"
+    }
+  ],
+  "attempts": [
+    {
+      "file": "demo-initial-results.json",
+      "statuses": [
+        {
+          "name": "dawn",
+          "status": "loaded",
+          "failure": null,
+          "bake": null,
+          "pt": null
+        },
+        {
+          "name": "questopia",
+          "status": "loaded",
+          "failure": null,
+          "bake": null,
+          "pt": null
+        },
+        {
+          "name": "baker",
+          "status": "loaded",
+          "failure": null,
+          "bake": null,
+          "pt": null
+        },
+        {
+          "name": "openplan",
+          "status": "loaded",
+          "failure": null,
+          "bake": null,
+          "pt": null
+        },
+        {
+          "name": "3d-room",
+          "status": "failed",
+          "failure": "Error: Server not ready: http://127.0.0.1:5323/",
+          "bake": null,
+          "pt": null
+        },
+        {
+          "name": "myroom",
+          "status": "failed",
+          "failure": "Error: Server not ready: http://127.0.0.1:5324/",
+          "bake": null,
+          "pt": null
+        },
+        {
+          "name": "lightmatch",
+          "status": "loaded",
+          "failure": null,
+          "bake": null,
+          "pt": null
+        }
+      ]
+    },
+    {
+      "file": "demo-second-results.json",
+      "statuses": [
+        {
+          "name": "questopia",
+          "status": "loaded",
+          "failure": null,
+          "bake": null,
+          "pt": null
+        },
+        {
+          "name": "baker",
+          "status": "loaded",
+          "failure": null,
+          "bake": {
+            "status": "idle",
+            "elapsedWallMs": 4.300000190734863,
+            "options": {
+              "size": 128,
+              "samples": 32,
+              "casts": 2,
+              "bounces": 2
+            }
+          },
+          "pt": null
+        },
+        {
+          "name": "openplan",
+          "status": "loaded",
+          "failure": null,
+          "bake": null,
+          "pt": null
+        },
+        {
+          "name": "3d-room",
+          "status": "loaded",
+          "failure": null,
+          "bake": null,
+          "pt": null
+        },
+        {
+          "name": "myroom",
+          "status": "loaded",
+          "failure": null,
+          "bake": null,
+          "pt": null
+        },
+        {
+          "name": "lightmatch",
+          "status": "loaded",
+          "failure": null,
+          "bake": null,
+          "pt": null
+        },
+        {
+          "name": "pathtracer",
+          "status": "loaded",
+          "failure": null,
+          "bake": null,
+          "pt": {
+            "ready": true,
+            "frames": 80
+          }
+        }
+      ]
+    },
+    {
+      "file": "demo-results.json",
+      "statuses": [
+        {
+          "name": "questopia",
+          "status": "loaded",
+          "failure": null,
+          "bake": null,
+          "pt": null
+        },
+        {
+          "name": "baker",
+          "status": "loaded",
+          "failure": null,
+          "bake": {
+            "status": "done",
+            "groups": 1,
+            "actualSamples": 32,
+            "elapsedWallMs": 4728.299999952316,
+            "options": {
+              "size": 128,
+              "samples": 32,
+              "casts": 2,
+              "bounces": 2
+            }
+          },
+          "pt": null
+        },
+        {
+          "name": "pathtracer",
+          "status": "loaded",
+          "failure": null,
+          "bake": null,
+          "pt": {
+            "ready": true,
+            "frames": 263,
+            "counts": {
+              "min": 8,
+              "max": 8,
+              "avg": 8,
+              "finished": 1,
+              "samplesPerSecond": 6.169031462287293,
+              "renderTime": 1296.7999999523163,
+              "elapsedTime": 1296.7999999523163
+            },
+            "stage": "rendering"
+          }
+        }
+      ]
+    }
+  ]
+}

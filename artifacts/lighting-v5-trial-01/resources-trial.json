@@ -1,0 +1,360 @@
+{
+  "stage": "--trial",
+  "elapsedWallMs": 132180,
+  "exitCode": 0,
+  "samples": [
+    {
+      "elapsedMs": 0,
+      "process": {
+        "WorkingSet64": 143577088,
+        "PeakWorkingSet64": 143577088
+      },
+      "nvidiaDeviceTotals": "579, 23, 4.79"
+    },
+    {
+      "elapsedMs": 3022,
+      "process": {
+        "WorkingSet64": 705298432,
+        "PeakWorkingSet64": 870658048
+      },
+      "nvidiaDeviceTotals": "1576, 4, 23.48"
+    },
+    {
+      "elapsedMs": 6027,
+      "process": {
+        "WorkingSet64": 813854720,
+        "PeakWorkingSet64": 870658048
+      },
+      "nvidiaDeviceTotals": "987, 20, 17.65"
+    },
+    {
+      "elapsedMs": 9035,
+      "process": {
+        "WorkingSet64": 675909632,
+        "PeakWorkingSet64": 870658048
+      },
+      "nvidiaDeviceTotals": "727, 33, 24.36"
+    },
+    {
+      "elapsedMs": 12048,
+      "process": {
+        "WorkingSet64": 840249344,
+        "PeakWorkingSet64": 870658048
+      },
+      "nvidiaDeviceTotals": "1038, 13, 21.38"
+    },
+    {
+      "elapsedMs": 15056,
+      "process": {
+        "WorkingSet64": 693334016,
+        "PeakWorkingSet64": 870658048
+      },
+      "nvidiaDeviceTotals": "1075, 30, 25.30"
+    },
+    {
+      "elapsedMs": 18060,
+      "process": {
+        "WorkingSet64": 817917952,
+        "PeakWorkingSet64": 870658048
+      },
+      "nvidiaDeviceTotals": "1031, 9, 23.46"
+    },
+    {
+      "elapsedMs": 21074,
+      "process": {
+        "WorkingSet64": 676716544,
+        "PeakWorkingSet64": 870658048
+      },
+      "nvidiaDeviceTotals": "1059, 37, 29.11"
+    },
+    {
+      "elapsedMs": 24088,
+      "process": {
+        "WorkingSet64": 780357632,
+        "PeakWorkingSet64": 926007296
+      },
+      "nvidiaDeviceTotals": "1568, 17, 22.43"
+    },
+    {
+      "elapsedMs": 27092,
+      "process": {
+        "WorkingSet64": 749211648,
+        "PeakWorkingSet64": 926007296
+      },
+      "nvidiaDeviceTotals": "706, 13, 21.41"
+    },
+    {
+      "elapsedMs": 30099,
+      "process": {
+        "WorkingSet64": 768835584,
+        "PeakWorkingSet64": 926007296
+      },
+      "nvidiaDeviceTotals": "1573, 37, 27.31"
+    },
+    {
+      "elapsedMs": 33104,
+      "process": {
+        "WorkingSet64": 776339456,
+        "PeakWorkingSet64": 926572544
+      },
+      "nvidiaDeviceTotals": "1578, 12, 18.43"
+    },
+    {
+      "elapsedMs": 36117,
+      "process": {
+        "WorkingSet64": 704045056,
+        "PeakWorkingSet64": 929529856
+      },
+      "nvidiaDeviceTotals": "713, 19, 20.85"
+    },
+    {
+      "elapsedMs": 39119,
+      "process": {
+        "WorkingSet64": 910958592,
+        "PeakWorkingSet64": 929529856
+      },
+      "nvidiaDeviceTotals": "1554, 4, 22.03"
+    },
+    {
+      "elapsedMs": 42121,
+      "process": {
+        "WorkingSet64": 651010048,
+        "PeakWorkingSet64": 929529856
+      },
+      "nvidiaDeviceTotals": "728, 16, 26.28"
+    },
+    {
+      "elapsedMs": 45129,
+      "process": {
+        "WorkingSet64": 877801472,
+        "PeakWorkingSet64": 931909632
+      },
+      "nvidiaDeviceTotals": "1573, 19, 20.87"
+    },
+    {
+      "elapsedMs": 48137,
+      "process": {
+        "WorkingSet64": 641507328,
+        "PeakWorkingSet64": 931909632
+      },
+      "nvidiaDeviceTotals": "723, 15, 18.22"
+    },
+    {
+      "elapsedMs": 51144,
+      "process": {
+        "WorkingSet64": 778166272,
+        "PeakWorkingSet64": 931909632
+      },
+      "nvidiaDeviceTotals": "1569, 31, 21.06"
+    },
+    {
+      "elapsedMs": 54159,
+      "process": {
+        "WorkingSet64": 760991744,
+        "PeakWorkingSet64": 932257792
+      },
+      "nvidiaDeviceTotals": "1070, 45, 21.24"
+    },
+    {
+      "elapsedMs": 57165,
+      "process": {
+        "WorkingSet64": 914124800,
+        "PeakWorkingSet64": 935530496
+      },
+      "nvidiaDeviceTotals": "1045, 9, 19.04"
+    },
+    {
+      "elapsedMs": 60176,
+      "process": {
+        "WorkingSet64": 739045376,
+        "PeakWorkingSet64": 935530496
+      },
+      "nvidiaDeviceTotals": "1057, 43, 20.92"
+    },
+    {
+      "elapsedMs": 63176,
+      "process": {
+        "WorkingSet64": 882597888,
+        "PeakWorkingSet64": 935530496
+      },
+      "nvidiaDeviceTotals": "1026, 8, 24.59"
+    },
+    {
+      "elapsedMs": 66186,
+      "process": {
+        "WorkingSet64": 673710080,
+        "PeakWorkingSet64": 935530496
+      },
+      "nvidiaDeviceTotals": "985, 27, 23.24"
+    },
+    {
+      "elapsedMs": 69188,
+      "process": {
+        "WorkingSet64": 802988032,
+        "PeakWorkingSet64": 935530496
+      },
+      "nvidiaDeviceTotals": "1573, 39, 28.79"
+    },
+    {
+      "elapsedMs": 72192,
+      "process": {
+        "WorkingSet64": 681775104,
+        "PeakWorkingSet64": 935530496
+      },
+      "nvidiaDeviceTotals": "727, 22, 22.57"
+    },
+    {
+      "elapsedMs": 75194,
+      "process": {
+        "WorkingSet64": 914661376,
+        "PeakWorkingSet64": 935530496
+      },
+      "nvidiaDeviceTotals": "1426, 9, 22.01"
+    },
+    {
+      "elapsedMs": 78198,
+      "process": {
+        "WorkingSet64": 751878144,
+        "PeakWorkingSet64": 937091072
+      },
+      "nvidiaDeviceTotals": "921, 26, 22.45"
+    },
+    {
+      "elapsedMs": 81200,
+      "process": {
+        "WorkingSet64": 899424256,
+        "PeakWorkingSet64": 937091072
+      },
+      "nvidiaDeviceTotals": "1568, 12, 23.84"
+    },
+    {
+      "elapsedMs": 84202,
+      "process": {
+        "WorkingSet64": 703586304,
+        "PeakWorkingSet64": 937091072
+      },
+      "nvidiaDeviceTotals": "727, 2, 24.09"
+    },
+    {
+      "elapsedMs": 87211,
+      "process": {
+        "WorkingSet64": 802291712,
+        "PeakWorkingSet64": 937091072
+      },
+      "nvidiaDeviceTotals": "1573, 41, 21.75"
+    },
+    {
+      "elapsedMs": 90223,
+      "process": {
+        "WorkingSet64": 698904576,
+        "PeakWorkingSet64": 937758720
+      },
+      "nvidiaDeviceTotals": "752, 34, 27.02"
+    },
+    {
+      "elapsedMs": 93230,
+      "process": {
+        "WorkingSet64": 920088576,
+        "PeakWorkingSet64": 938016768
+      },
+      "nvidiaDeviceTotals": "1352, 13, 21.45"
+    },
+    {
+      "elapsedMs": 96242,
+      "process": {
+        "WorkingSet64": 666537984,
+        "PeakWorkingSet64": 938016768
+      },
+      "nvidiaDeviceTotals": "712, 8, 20.90"
+    },
+    {
+      "elapsedMs": 99247,
+      "process": {
+        "WorkingSet64": 759001088,
+        "PeakWorkingSet64": 938831872
+      },
+      "nvidiaDeviceTotals": "1052, 29, 18.70"
+    },
+    {
+      "elapsedMs": 102254,
+      "process": {
+        "WorkingSet64": 920866816,
+        "PeakWorkingSet64": 938831872
+      },
+      "nvidiaDeviceTotals": "1453, 37, 28.90"
+    },
+    {
+      "elapsedMs": 105257,
+      "process": {
+        "WorkingSet64": 628518912,
+        "PeakWorkingSet64": 938831872
+      },
+      "nvidiaDeviceTotals": "622, 18, 25.75"
+    },
+    {
+      "elapsedMs": 108263,
+      "process": {
+        "WorkingSet64": 936525824,
+        "PeakWorkingSet64": 938831872
+      },
+      "nvidiaDeviceTotals": "652, 9, 25.07"
+    },
+    {
+      "elapsedMs": 111271,
+      "process": {
+        "WorkingSet64": 786649088,
+        "PeakWorkingSet64": 938831872
+      },
+      "nvidiaDeviceTotals": "650, 6, 22.38"
+    },
+    {
+      "elapsedMs": 114278,
+      "process": {
+        "WorkingSet64": 692400128,
+        "PeakWorkingSet64": 938831872
+      },
+      "nvidiaDeviceTotals": "755, 20, 26.30"
+    },
+    {
+      "elapsedMs": 117288,
+      "process": {
+        "WorkingSet64": 913457152,
+        "PeakWorkingSet64": 938831872
+      },
+      "nvidiaDeviceTotals": "803, 16, 21.33"
+    },
+    {
+      "elapsedMs": 120289,
+      "process": {
+        "WorkingSet64": 663232512,
+        "PeakWorkingSet64": 938831872
+      },
+      "nvidiaDeviceTotals": "738, 17, 19.67"
+    },
+    {
+      "elapsedMs": 123304,
+      "process": {
+        "WorkingSet64": 919945216,
+        "PeakWorkingSet64": 938831872
+      },
+      "nvidiaDeviceTotals": "1578, 28, 21.79"
+    },
+    {
+      "elapsedMs": 126308,
+      "process": {
+        "WorkingSet64": 889774080,
+        "PeakWorkingSet64": 938831872
+      },
+      "nvidiaDeviceTotals": "999, 40, 30.89"
+    },
+    {
+      "elapsedMs": 129308,
+      "process": {
+        "WorkingSet64": 713891840,
+        "PeakWorkingSet64": 938831872
+      },
+      "nvidiaDeviceTotals": "1060, 13, 20.60"
+    }
+  ],
+  "note": "WorkingSet/PeakWorkingSet are this Blender process RSS. NVIDIA numbers are whole-device totals, not per-process VRAM or isolated bake power; sampled peaks can be missed."
+}

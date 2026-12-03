@@ -1,0 +1,167 @@
+{
+  "jobId": "v5-trial-01",
+  "samples": 64,
+  "atlasSize": 1024,
+  "bounces": 5,
+  "probeSize": [
+    256,
+    128
+  ],
+  "sourceScene": "assets/source/v5/room-v5.blend",
+  "sourceSceneSha256": "b96b1f39526c3936c22b106b778296599077eb2f2e036b0205d9fa59eeeeca82",
+  "device": "GPU",
+  "lights": [
+    {
+      "id": "light.floor",
+      "diffuse": {
+        "path": "assets/runtime/lighting-v5-trial-01/floor.png",
+        "range": 84,
+        "maxLinear": 83.76078796386719,
+        "rgbmRmse": 0.0013945046812295914
+      },
+      "reflection": {
+        "path": "assets/runtime/lighting-v5-trial-01/floor-probe.png",
+        "range": 1392,
+        "maxLinear": 1391.2919921875,
+        "rgbmRmse": 0.02603977918624878
+      },
+      "seconds": 21.4,
+      "filterRelativeRmse": 0.5119525194168091,
+      "filterRelativeRmseInterior": 0.22505177557468414
+    },
+    {
+      "id": "light.halo-front",
+      "diffuse": {
+        "path": "assets/runtime/lighting-v5-trial-01/halo-front.png",
+        "range": 35,
+        "maxLinear": 34.19987106323242,
+        "rgbmRmse": 0.0014457410434260964
+      },
+      "reflection": {
+        "path": "assets/runtime/lighting-v5-trial-01/halo-front-probe.png",
+        "range": 748,
+        "maxLinear": 747.6630249023438,
+        "rgbmRmse": 0.01092290598899126
+      },
+      "seconds": 21.85,
+      "filterRelativeRmseInterior": 0.2861260175704956
+    },
+    {
+      "id": "light.halo-back",
+      "diffuse": {
+        "path": "assets/runtime/lighting-v5-trial-01/halo-back.png",
+        "range": 30,
+        "maxLinear": 29.12859535217285,
+        "rgbmRmse": 0.00028382104937918484
+      },
+      "reflection": {
+        "path": "assets/runtime/lighting-v5-trial-01/halo-back-probe.png",
+        "range": 6,
+        "maxLinear": 5.944826602935791,
+        "rgbmRmse": 0.00012818282993976027
+      },
+      "seconds": 21.514,
+      "filterRelativeRmseInterior": 0.12545520067214966
+    },
+    {
+      "id": "light.monitor",
+      "diffuse": {
+        "path": "assets/runtime/lighting-v5-trial-01/monitor.png",
+        "range": 43,
+        "maxLinear": 42.627159118652344,
+        "rgbmRmse": 0.001027052872814238
+      },
+      "reflection": {
+        "path": "assets/runtime/lighting-v5-trial-01/monitor-probe.png",
+        "range": 47,
+        "maxLinear": 46.45771408081055,
+        "rgbmRmse": 0.0023249625228345394
+      },
+      "seconds": 20.294,
+      "filterRelativeRmseInterior": 0.2468077689409256
+    },
+    {
+      "id": "light.laptop",
+      "diffuse": {
+        "path": "assets/runtime/lighting-v5-trial-01/laptop.png",
+        "range": 30,
+        "maxLinear": 29.823970794677734,
+        "rgbmRmse": 0.00046266481513157487
+      },
+      "reflection": {
+        "path": "assets/runtime/lighting-v5-trial-01/laptop-probe.png",
+        "range": 41,
+        "maxLinear": 40.268150329589844,
+        "rgbmRmse": 0.0014349926495924592
+      },
+      "seconds": 20.343,
+      "filterRelativeRmseInterior": 0.2637060582637787
+    },
+    {
+      "id": "light.window",
+      "diffuse": {
+        "path": "assets/runtime/lighting-v5-trial-01/window.png",
+        "range": 38,
+        "maxLinear": 37.59063720703125,
+        "rgbmRmse": 0.0021213835570961237
+      },
+      "reflection": {
+        "path": "assets/runtime/lighting-v5-trial-01/window-probe.png",
+        "range": 41,
+        "maxLinear": 40.01935958862305,
+        "rgbmRmse": 0.00718292873352766
+      },
+      "seconds": 21.323,
+      "filterRelativeRmseInterior": 0.22699837386608124
+    },
+    {
+      "id": "light.fan",
+      "diffuse": {
+        "path": "assets/runtime/lighting-v5-trial-01/fan.png",
+        "range": 7,
+        "maxLinear": 6.848066806793213,
+        "rgbmRmse": 0.0009596741874702275
+      },
+      "reflection": {
+        "path": "assets/runtime/lighting-v5-trial-01/fan-probe.png",
+        "range": 3725,
+        "maxLinear": 3724.06494140625,
+        "rgbmRmse": 0.18441008031368256
+      },
+      "seconds": 25.758,
+      "filterRelativeRmseInterior": 0.17098496854305267
+    }
+  ],
+  "photometry": "Unmetered V5 source estimates; same per-source display gains as dynamic preview. Cycles power divided by 300 and linear transport multiplied by 300 are an explicit renderer-unit convention, not measured watts or efficacy.",
+  "transportScale": 300,
+  "status": "complete",
+  "refinement": {
+    "seconds": 18.829,
+    "sigma": 2,
+    "radius": 4,
+    "raysTraced": 0
+  },
+  "bakeParameters": {
+    "jobId": "v5-trial-01",
+    "samples": 64,
+    "atlasSize": 1024,
+    "bounces": 5,
+    "probeSize": [
+      256,
+      128
+    ],
+    "probeSamples": 12,
+    "sourceGains": {
+      "light.floor": 0.18,
+      "light.halo-front": 0.3,
+      "light.halo-back": 0.1,
+      "light.monitor": 0.7,
+      "light.laptop": 0.7,
+      "light.window": 0.24,
+      "light.fan": 0.24
+    },
+    "transportScale": 300,
+    "uvSourceSha256": "476ba6a6e04d059262050442f39386dd777e3dfb6ca26a5b5f0a91d657d2aef6"
+  },
+  "parameterRecordNote": "Parameter record added after the completed initial run; settings checked against its config and source report. Refinement changes only the fixed filter and traces no rays."
+}

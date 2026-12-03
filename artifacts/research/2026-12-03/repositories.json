@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-03",
+  "cloneMode": "git clone --depth 1",
+  "localRoot": "C:\\Users\\86199\\Desktop\\room\\artifacts\\local\\source-research-2026-12-03",
+  "myroomHead": "d3203b231dbccb07a243c307fd9b8f1856ff5860",
+  "repos": [
+    {
+      "repository": "Leonxlnx/room-at-dawn",
+      "commit": "aab8be218aa051bbb2e22b82916962619c951747",
+      "url": "https://github.com/Leonxlnx/room-at-dawn/tree/aab8be218aa051bbb2e22b82916962619c951747",
+      "localPath": "C:\\Users\\86199\\Desktop\\room\\artifacts\\local\\source-research-2026-12-03\\repos\\room-at-dawn",
+      "packageVersion": "1.0.0",
+      "declaredLicense": "MIT",
+      "licenseFileFirstLines": [
+        "MIT License",
+        "",
+        "Copyright (c) 2026 Leon Lin",
+        ""
+      ],
+      "researchOnlyWorkingTreeChanges": "M package-lock.json"
+    },
+    {
+      "repository": "GlintonLiao/questopia",
+      "commit": "407d52ff317dc7dfbccfd18a2736c4d86ac65059",
+      "url": "https://github.com/GlintonLiao/questopia/tree/407d52ff317dc7dfbccfd18a2736c4d86ac65059",
+      "localPath": "C:\\Users\\86199\\Desktop\\room\\artifacts\\local\\source-research-2026-12-03\\repos\\questopia",
+      "packageVersion": "0.0.0",
+      "declaredLicense": null,
+      "licenseFileFirstLines": [
+        "MIT License",
+        "",
+        "Copyright (c) 2022 Guotong Liao",
+        ""
+      ],
+      "researchOnlyWorkingTreeChanges": ""
+    },
+    {
+      "repository": "itsLucas02/3d-room",
+      "commit": "aca0dc0348716cc6755a3f9e98d8954fc07b65d9",
+      "url": "https://github.com/itsLucas02/3d-room/tree/aca0dc0348716cc6755a3f9e98d8954fc07b65d9",
+      "localPath": "C:\\Users\\86199\\Desktop\\room\\artifacts\\local\\source-research-2026-12-03\\repos\\3d-room",
+      "packageVersion": null,
+      "declaredLicense": "UNLICENSED",
+      "licenseFileFirstLines": [
+        "MIT License",
+        "",
+        "Copyright (c) 2026 Aizzul Luqman",
+        ""
+      ],
+      "researchOnlyWorkingTreeChanges": "M package-lock.json\n?? webpack.research.cjs"
+    },
+    {
+      "repository": "Ibrahim-3d/three-lightmap-baker",
+      "commit": "a25b71b6eb2c6cfe15f08588961257aa8b68ee46",
+      "url": "https://github.com/Ibrahim-3d/three-lightmap-baker/tree/a25b71b6eb2c6cfe15f08588961257aa8b68ee46",
+      "localPath": "C:\\Users\\86199\\Desktop\\room\\artifacts\\local\\source-research-2026-12-03\\repos\\three-lightmap-baker",
+      "packageVersion": "1.1.0",
+      "declaredLicense": "MIT",
+      "licenseFileFirstLines": [
+        "MIT License",
+        "",
+        "Copyright (c) 2026 Ibrahim-3d",
+        ""
+      ],
+      "researchOnlyWorkingTreeChanges": "?? package-lock.json"
+    },
+    {
+      "repository": "chrisrogers3d/lightmatch",
+      "commit": "ebedbc826f62ff213b8dbeef5b8407f382ecc031",
+      "url": "https://github.com/chrisrogers3d/lightmatch/tree/ebedbc826f62ff213b8dbeef5b8407f382ecc031",
+      "localPath": "C:\\Users\\86199\\Desktop\\room\\artifacts\\local\\source-research-2026-12-03\\repos\\lightmatch",
+      "packageVersion": null,
+      "declaredLicense": null,
+      "licenseFileFirstLines": [
+        "MIT License",
+        "",
+        "Copyright (c) 2026 Chris Rogers",
+        ""
+      ],
+      "researchOnlyWorkingTreeChanges": ""
+    },
+    {
+      "repository": "laanlabs/openPlan3D",
+      "commit": "6ead7b5a88eb589009909d0327b3b3f891b23b96",
+      "url": "https://github.com/laanlabs/openPlan3D/tree/6ead7b5a88eb589009909d0327b3b3f891b23b96",
+      "localPath": "C:\\Users\\86199\\Desktop\\room\\artifacts\\local\\source-research-2026-12-03\\repos\\openPlan3D",
+      "packageVersion": "0.9.0",
+      "declaredLicense": "MIT",
+      "licenseFileFirstLines": [
+        "MIT License",
+        "",
+        "Copyright (c) 2026 theLodgeStudio",
+        ""
+      ],
+      "researchOnlyWorkingTreeChanges": "M package-lock.json"
+    },
+    {
+      "repository": "gkjohnson/three-gpu-pathtracer",
+      "commit": "403849853d69a847ec5a568b4a10c138e5434ce2",
+      "url": "https://github.com/gkjohnson/three-gpu-pathtracer/tree/403849853d69a847ec5a568b4a10c138e5434ce2",
+      "localPath": "C:\\Users\\86199\\Desktop\\room\\artifacts\\local\\source-research-2026-12-03\\repos\\three-gpu-pathtracer",
+      "packageVersion": "0.0.28",
+      "declaredLicense": "MIT",
+      "licenseFileFirstLines": [
+        "MIT License",
+        "",
+        "Copyright (c) 2021 Garrett Johnson",
+        ""
+      ],
+      "researchOnlyWorkingTreeChanges": ""
+    }
+  ]
+}

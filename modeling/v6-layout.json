@@ -1,0 +1,29 @@
+{
+  "version": "v6",
+  "sourceIds": [
+    "ref.bd350157c33d5ca4cfa2003946fe9b4230b0f85a678b166da9aa07136d061ba6",
+    "ref.440f3d620f99fe5efccc7e2aa6c15f18f96240ec1184fe99ab5f1033ce56747e",
+    "ref.6f466e43314e33a42862da2b2680e9426fa0570760e99c7e5d2db854008b2624"
+  ],
+  "changedMeshes": [
+    "object.monitor",
+    "object.chair",
+    "object.felt-board",
+    "object.window-blinds",
+    "object.footstool"
+  ],
+  "materials": {
+    "felt": "material.felt-charcoal.v6",
+    "trim": "material.window-charcoal.v6",
+    "arm": "material.am400g-gray.v6",
+    "mesh": "material.dexley-mesh.v6",
+    "pad": "material.stool-ivory.v6"
+  },
+  "armClampSurfaceY": -0.01,
+  "footstoolSizeM": [
+    0.38,
+    0.35,
+    0.3
+  ],
+  "notes": "White trolley/walls and existing bottom skirting preserved. Narrow sill recolor only, no extra apron/mouldings or upward displacement. Existing root poses and synchronized overrides are not rebased or overwritten."
+}

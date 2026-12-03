@@ -1,0 +1,555 @@
+{
+  "object.chair": [
+    {
+      "name": "Dexley adjustable arm pad",
+      "minY": 0.6740000247955322,
+      "maxY": 0.7059999704360962
+    },
+    {
+      "name": "Dexley adjustable arm pad.001",
+      "minY": 0.6740000247955322,
+      "maxY": 0.7059999704360962
+    },
+    {
+      "name": "Dexley arm upright",
+      "minY": 0.4580060541629791,
+      "maxY": 0.6719939708709717
+    },
+    {
+      "name": "Dexley arm upright.001",
+      "minY": 0.4580060541629791,
+      "maxY": 0.6719939708709717
+    },
+    {
+      "name": "Dexley caster fork",
+      "minY": 0.030000001192092896,
+      "maxY": 0.06499999761581421
+    },
+    {
+      "name": "Dexley caster fork.001",
+      "minY": 0.030000001192092896,
+      "maxY": 0.06499999761581421
+    },
+    {
+      "name": "Dexley caster fork.002",
+      "minY": 0.030000001192092896,
+      "maxY": 0.06499999761581421
+    },
+    {
+      "name": "Dexley caster fork.003",
+      "minY": 0.030000001192092896,
+      "maxY": 0.06499999761581421
+    },
+    {
+      "name": "Dexley caster fork.004",
+      "minY": 0.030000001192092896,
+      "maxY": 0.06499999761581421
+    },
+    {
+      "name": "Dexley curved woven back",
+      "minY": 0.5649999976158142,
+      "maxY": 1.065000057220459
+    },
+    {
+      "name": "Dexley gas lift",
+      "minY": 0.09499998390674591,
+      "maxY": 0.4449999928474426
+    },
+    {
+      "name": "Dexley headrest slider",
+      "minY": 0.9593883752822876,
+      "maxY": 1.1156116724014282
+    },
+    {
+      "name": "Dexley lift shroud",
+      "minY": 0.12000000476837158,
+      "maxY": 0.2800000011920929
+    },
+    {
+      "name": "Dexley lumbar support",
+      "minY": 0.618247389793396,
+      "maxY": 0.6863589286804199
+    },
+    {
+      "name": "Dexley moulded back rim",
+      "minY": 0.5524671077728271,
+      "maxY": 1.0778223276138306
+    },
+    {
+      "name": "Dexley open woven headrest",
+      "minY": 1.0750000476837158,
+      "maxY": 1.1829999685287476
+    },
+    {
+      "name": "Dexley open woven seat",
+      "minY": 0.4735017418861389,
+      "maxY": 0.49300000071525574
+    },
+    {
+      "name": "Dexley rear Y brace",
+      "minY": 0.4478874206542969,
+      "maxY": 0.9641302824020386
+    },
+    {
+      "name": "Dexley rear Y brace.001",
+      "minY": 0.4478874206542969,
+      "maxY": 0.9641302824020386
+    },
+    {
+      "name": "Dexley rounded headrest frame",
+      "minY": 1.0640201568603516,
+      "maxY": 1.1935464143753052
+    },
+    {
+      "name": "Dexley rounded seat rim",
+      "minY": 0.4650936722755432,
+      "maxY": 0.5070000290870667
+    },
+    {
+      "name": "Dexley tapered spoke",
+      "minY": 0.053361743688583374,
+      "maxY": 0.14663825929164886
+    },
+    {
+      "name": "Dexley tapered spoke.001",
+      "minY": 0.05336173251271248,
+      "maxY": 0.14663827419281006
+    },
+    {
+      "name": "Dexley tapered spoke.002",
+      "minY": 0.05336171016097069,
+      "maxY": 0.14663828909397125
+    },
+    {
+      "name": "Dexley tapered spoke.003",
+      "minY": 0.05336171016097069,
+      "maxY": 0.14663828909397125
+    },
+    {
+      "name": "Dexley tapered spoke.004",
+      "minY": 0.05336173251271248,
+      "maxY": 0.14663827419281006
+    },
+    {
+      "name": "Dexley tension dial",
+      "minY": 0.382999986410141,
+      "maxY": 0.43700000643730164
+    },
+    {
+      "name": "Dexley tilt mechanism",
+      "minY": 0.39750000834465027,
+      "maxY": 0.45250001549720764
+    },
+    {
+      "name": "Dexley twin caster",
+      "minY": 0.00299999862909317,
+      "maxY": 0.05900000035762787
+    },
+    {
+      "name": "Dexley twin caster.001",
+      "minY": 0.00299999862909317,
+      "maxY": 0.05900000035762787
+    },
+    {
+      "name": "Dexley twin caster.002",
+      "minY": 0.00299999862909317,
+      "maxY": 0.05900000035762787
+    },
+    {
+      "name": "Dexley twin caster.003",
+      "minY": 0.00299999862909317,
+      "maxY": 0.05900000035762787
+    },
+    {
+      "name": "Dexley twin caster.004",
+      "minY": 0.00299999862909317,
+      "maxY": 0.05900000035762787
+    },
+    {
+      "name": "Dexley twin caster.005",
+      "minY": 0.00299999862909317,
+      "maxY": 0.05900000035762787
+    },
+    {
+      "name": "Dexley twin caster.006",
+      "minY": 0.00299999862909317,
+      "maxY": 0.05900000035762787
+    },
+    {
+      "name": "Dexley twin caster.007",
+      "minY": 0.00299999862909317,
+      "maxY": 0.05900000035762787
+    },
+    {
+      "name": "Dexley twin caster.008",
+      "minY": 0.00299999862909317,
+      "maxY": 0.05900000035762787
+    },
+    {
+      "name": "Dexley twin caster.009",
+      "minY": 0.00299999862909317,
+      "maxY": 0.05900000035762787
+    }
+  ],
+  "object.piano-chair": [
+    {
+      "name": "Fabric chair back mounting bracket",
+      "minY": 0.41085514426231384,
+      "maxY": 0.5611448884010315
+    },
+    {
+      "name": "Fabric chair back mounting bracket.001",
+      "minY": 0.41085514426231384,
+      "maxY": 0.5611448884010315
+    },
+    {
+      "name": "Fabric chair back subtle stitched edge",
+      "minY": 0.5318048596382141,
+      "maxY": 0.8601590991020203
+    },
+    {
+      "name": "Fabric chair cylinder cover",
+      "minY": 0.10500000417232513,
+      "maxY": 0.23999999463558197
+    },
+    {
+      "name": "Fabric chair five star spoke",
+      "minY": 0.04285566508769989,
+      "maxY": 0.14014433324337006
+    },
+    {
+      "name": "Fabric chair five star spoke.001",
+      "minY": 0.042855653911828995,
+      "maxY": 0.14014434814453125
+    },
+    {
+      "name": "Fabric chair five star spoke.002",
+      "minY": 0.04285566136240959,
+      "maxY": 0.14014433324337006
+    },
+    {
+      "name": "Fabric chair five star spoke.003",
+      "minY": 0.04285566136240959,
+      "maxY": 0.14014433324337006
+    },
+    {
+      "name": "Fabric chair five star spoke.004",
+      "minY": 0.042855653911828995,
+      "maxY": 0.14014434814453125
+    },
+    {
+      "name": "Fabric chair lift cylinder",
+      "minY": 0.10000000894069672,
+      "maxY": 0.421999990940094
+    },
+    {
+      "name": "Fabric chair seat perimeter seam",
+      "minY": 0.44780081510543823,
+      "maxY": 0.46619924902915955
+    },
+    {
+      "name": "Fabric chair shaped padded seat",
+      "minY": 0.42096856236457825,
+      "maxY": 0.49462950229644775
+    },
+    {
+      "name": "Fabric chair swivel caster stem",
+      "minY": 0.02499999850988388,
+      "maxY": 0.0560000017285347
+    },
+    {
+      "name": "Fabric chair swivel caster stem.001",
+      "minY": 0.02499999850988388,
+      "maxY": 0.0560000017285347
+    },
+    {
+      "name": "Fabric chair swivel caster stem.002",
+      "minY": 0.02499999850988388,
+      "maxY": 0.0560000017285347
+    },
+    {
+      "name": "Fabric chair swivel caster stem.003",
+      "minY": 0.02499999850988388,
+      "maxY": 0.0560000017285347
+    },
+    {
+      "name": "Fabric chair swivel caster stem.004",
+      "minY": 0.02499999850988388,
+      "maxY": 0.0560000017285347
+    },
+    {
+      "name": "Fabric chair thick curved upholstered back",
+      "minY": 0.5329999923706055,
+      "maxY": 0.859000027179718
+    },
+    {
+      "name": "Fabric chair twin caster",
+      "minY": 0.0010000001639127731,
+      "maxY": 0.05300000309944153
+    },
+    {
+      "name": "Fabric chair twin caster.001",
+      "minY": 0.0010000001639127731,
+      "maxY": 0.05300000309944153
+    },
+    {
+      "name": "Fabric chair twin caster.002",
+      "minY": 0.0010000000474974513,
+      "maxY": 0.05300000309944153
+    },
+    {
+      "name": "Fabric chair twin caster.003",
+      "minY": 0.0010000020265579224,
+      "maxY": 0.05299999937415123
+    },
+    {
+      "name": "Fabric chair twin caster.004",
+      "minY": 0.0010000000474974513,
+      "maxY": 0.05300000309944153
+    },
+    {
+      "name": "Fabric chair twin caster.005",
+      "minY": 0.0010000000474974513,
+      "maxY": 0.05300000309944153
+    },
+    {
+      "name": "Fabric chair twin caster.006",
+      "minY": 0.0009999953908845782,
+      "maxY": 0.05300000682473183
+    },
+    {
+      "name": "Fabric chair twin caster.007",
+      "minY": 0.0009999953908845782,
+      "maxY": 0.05300000682473183
+    },
+    {
+      "name": "Fabric chair twin caster.008",
+      "minY": 0.0009999964386224747,
+      "maxY": 0.05300000682473183
+    },
+    {
+      "name": "Fabric chair twin caster.009",
+      "minY": 0.0010000014444813132,
+      "maxY": 0.05299999937415123
+    },
+    {
+      "name": "Fabric chair underseat support",
+      "minY": 0.3894999921321869,
+      "maxY": 0.4345000088214874
+    }
+  ],
+  "object.door-entry": [
+    {
+      "name": "Door casing.bottom",
+      "minY": -0.032499998807907104,
+      "maxY": 0.032499998807907104
+    },
+    {
+      "name": "Door casing.side",
+      "minY": 0.0,
+      "maxY": 2.0950000286102295
+    },
+    {
+      "name": "Door casing.side.001",
+      "minY": 0.0,
+      "maxY": 2.0950000286102295
+    },
+    {
+      "name": "Door casing.top",
+      "minY": 2.0625,
+      "maxY": 2.127500057220459
+    },
+    {
+      "name": "Door handle rose",
+      "minY": 0.9120000004768372,
+      "maxY": 0.9679999947547913
+    },
+    {
+      "name": "Door leaf",
+      "minY": 0.0,
+      "maxY": 2.0399999618530273
+    },
+    {
+      "name": "Door lever",
+      "minY": 0.9309999942779541,
+      "maxY": 0.9490000009536743
+    },
+    {
+      "name": "Hinge",
+      "minY": 0.2874999940395355,
+      "maxY": 0.35249999165534973
+    },
+    {
+      "name": "Hinge.001",
+      "minY": 0.997499942779541,
+      "maxY": 1.0625
+    },
+    {
+      "name": "Hinge.002",
+      "minY": 1.747499942779541,
+      "maxY": 1.8125
+    },
+    {
+      "name": "Raised panel moulding.bottom",
+      "minY": 0.9140000343322754,
+      "maxY": 0.9359999895095825
+    },
+    {
+      "name": "Raised panel moulding.bottom.001",
+      "minY": 0.10400000214576721,
+      "maxY": 0.12600000202655792
+    },
+    {
+      "name": "Raised panel moulding.side",
+      "minY": 0.9249999523162842,
+      "maxY": 1.8550000190734863
+    },
+    {
+      "name": "Raised panel moulding.side.001",
+      "minY": 0.9249999523162842,
+      "maxY": 1.8550000190734863
+    },
+    {
+      "name": "Raised panel moulding.side.002",
+      "minY": 0.11500000953674316,
+      "maxY": 0.7649999856948853
+    },
+    {
+      "name": "Raised panel moulding.side.003",
+      "minY": 0.11500000953674316,
+      "maxY": 0.7649999856948853
+    },
+    {
+      "name": "Raised panel moulding.top",
+      "minY": 1.843999981880188,
+      "maxY": 1.8660000562667847
+    },
+    {
+      "name": "Raised panel moulding.top.001",
+      "minY": 0.7540000081062317,
+      "maxY": 0.7759999632835388
+    },
+    {
+      "name": "Recessed panel",
+      "minY": 0.949999988079071,
+      "maxY": 1.8299999237060547
+    },
+    {
+      "name": "Recessed panel.001",
+      "minY": 0.13999998569488525,
+      "maxY": 0.7400000095367432
+    },
+    {
+      "name": "Solid black upper door jamb",
+      "minY": 2.0389997959136963,
+      "maxY": 2.134999990463257
+    }
+  ],
+  "object.door-closet": [
+    {
+      "name": "Door casing.bottom.001",
+      "minY": -0.032499998807907104,
+      "maxY": 0.032499998807907104
+    },
+    {
+      "name": "Door casing.side.002",
+      "minY": 0.0,
+      "maxY": 2.0950000286102295
+    },
+    {
+      "name": "Door casing.side.003",
+      "minY": 0.0,
+      "maxY": 2.0950000286102295
+    },
+    {
+      "name": "Door casing.top.001",
+      "minY": 2.0625,
+      "maxY": 2.127500057220459
+    },
+    {
+      "name": "Door handle rose.001",
+      "minY": 0.9120000004768372,
+      "maxY": 0.9679999947547913
+    },
+    {
+      "name": "Door leaf.001",
+      "minY": 0.0,
+      "maxY": 2.0399999618530273
+    },
+    {
+      "name": "Door lever.001",
+      "minY": 0.9309999942779541,
+      "maxY": 0.9490000009536743
+    },
+    {
+      "name": "Hinge.003",
+      "minY": 0.2874999940395355,
+      "maxY": 0.35249999165534973
+    },
+    {
+      "name": "Hinge.004",
+      "minY": 0.997499942779541,
+      "maxY": 1.0625
+    },
+    {
+      "name": "Hinge.005",
+      "minY": 1.747499942779541,
+      "maxY": 1.8125
+    },
+    {
+      "name": "Raised panel moulding.bottom.002",
+      "minY": 0.9140000343322754,
+      "maxY": 0.9359999895095825
+    },
+    {
+      "name": "Raised panel moulding.bottom.003",
+      "minY": 0.10400000214576721,
+      "maxY": 0.12600000202655792
+    },
+    {
+      "name": "Raised panel moulding.side.004",
+      "minY": 0.9249999523162842,
+      "maxY": 1.8550000190734863
+    },
+    {
+      "name": "Raised panel moulding.side.005",
+      "minY": 0.9249999523162842,
+      "maxY": 1.8550000190734863
+    },
+    {
+      "name": "Raised panel moulding.side.006",
+      "minY": 0.11500000953674316,
+      "maxY": 0.7649999856948853
+    },
+    {
+      "name": "Raised panel moulding.side.007",
+      "minY": 0.11500000953674316,
+      "maxY": 0.7649999856948853
+    },
+    {
+      "name": "Raised panel moulding.top.002",
+      "minY": 1.843999981880188,
+      "maxY": 1.8660000562667847
+    },
+    {
+      "name": "Raised panel moulding.top.003",
+      "minY": 0.7540000081062317,
+      "maxY": 0.7759999632835388
+    },
+    {
+      "name": "Recessed panel.002",
+      "minY": 0.949999988079071,
+      "maxY": 1.8299999237060547
+    },
+    {
+      "name": "Recessed panel.003",
+      "minY": 0.13999998569488525,
+      "maxY": 0.7400000095367432
+    },
+    {
+      "name": "Solid black upper door jamb.001",
+      "minY": 2.0389997959136963,
+      "maxY": 2.134999990463257
+    }
+  ]
+}

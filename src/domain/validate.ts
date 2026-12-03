@@ -1,6 +1,6 @@
 import Ajv from 'ajv';
-import sceneSchema from '../../schemas/scene.schema.json';
-import referencesSchema from '../../schemas/references.schema.json';
+import sceneSchema from '../../schemas/scene.schema.json' with {type:'json'};
+import referencesSchema from '../../schemas/references.schema.json' with {type:'json'};
 import type { Fact, Pose, ReferenceCatalog, Scene } from './types';
 
 const ajv = new Ajv({ allErrors: true, strict: true });
