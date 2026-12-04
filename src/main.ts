@@ -11,12 +11,14 @@ import {autosaveKey,snapshotKey,loadSavedLayout,restoreLayout,saveLayout} from '
 import type { Pose, ReferenceCatalog, RoomLight, Scene, WorkspaceState } from './domain/types';
 import type { CameraView, RoomView } from './render/room';
 import {Euler,Quaternion} from 'three';
+import {collectionPrefix,mergeCollections,collectionPose,type CollectionManifest} from './domain/collections';
 
 const catalog=rawCatalog as ReferenceCatalog;
 const app=document.querySelector<HTMLDivElement>('#app')!;
 const escape=(value:unknown)=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
 const $=<T extends Element=HTMLElement>(selector:string)=>document.querySelector<T>(selector)!;
 let scene:Scene,view:RoomView|undefined,selectedId:string|null=null,generation=0,soloLight:string|null=null;
+let collections:CollectionManifest|undefined,projectBase:Scene;
 let calibrationCleanup:(()=>void)|undefined;
 let localSync:ReturnType<typeof startLocalSync>|undefined,syncMessage='正在连接本机同步…',syncError=false;
 let grouping=false;const draftGroupIds=new Set<string>();
@@ -29,9 +31,10 @@ function flushAutosave(force=false){
   catch(error){saveStatus('自动保存失败，请导出 JSON 备份：'+String(error),true);return false;}
 }
 const workspace=():WorkspaceState=>scene.workspace??(scene.workspace={objectPoses:[],lightOverrides:[]});
+function refreshCollectionDefaults(){if(!collections)return;const hostEdits={...workspace(),objectPoses:workspace().objectPoses.filter(p=>!collections!.objects.some(o=>o.id===p.objectId))};for(const record of collections.objects){const target=scene.objects.find(o=>o.id===record.id);if(target)target.pose.value=collectionPose(record.id,scene,hostEdits,collections);}}
 function notice(text:string,error=false){$('#notice').textContent=error?text:'';$('#notice').classList.toggle('error',error);}
 function revised(){scene.revision++;scene.updatedAt=new Date().toISOString();$('#revision').textContent=`修订 ${scene.revision}`;}
-function changed(){soloLight=null;const soloStatus=document.querySelector('#solo-status');if(soloStatus)soloStatus.textContent='';document.querySelectorAll('[data-solo]').forEach(b=>b.setAttribute('aria-pressed','false'));revised();view?.update(workspace());dirty=true;localSync?.edited();saveStatus('正在等待自动保存…');if(saveTimer)clearTimeout(saveTimer);saveTimer=setTimeout(()=>flushAutosave(),400);}
+function changed(){refreshCollectionDefaults();soloLight=null;const soloStatus=document.querySelector('#solo-status');if(soloStatus)soloStatus.textContent='';document.querySelectorAll('[data-solo]').forEach(b=>b.setAttribute('aria-pressed','false'));revised();view?.update(workspace());dirty=true;localSync?.edited();saveStatus('正在等待自动保存…');if(saveTimer)clearTimeout(saveTimer);saveTimer=setTimeout(()=>flushAutosave(),400);}
 function download(name:string,text:string){const url=URL.createObjectURL(new Blob([text],{type:'application/json'})),anchor=document.createElement('a');anchor.href=url;anchor.download=name;anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function lightState(light:RoomLight){return workspace().lightOverrides.find(o=>o.lightId===light.id)??{lightId:light.id,enabled:light.enabled.value??false,multiplier:1,colorTemperatureK:light.colorTemperatureK.value??4000};}
 function updateLight(id:string,patch:Partial<WorkspaceState['lightOverrides'][number]>){const light=scene.lights.find(l=>l.id===id)!;const next={...lightState(light),...patch};workspace().lightOverrides=workspace().lightOverrides.filter(o=>o.lightId!==id);workspace().lightOverrides.push(next);changed();}
@@ -64,7 +67,7 @@ function syncInspectorPose(id:string,pose:Pose){
 function fillInspector(id:string|null){
   const object=scene.objects.find(o=>o.id===id),box=$('#object-inspector');
   if(!object||grouping){box.innerHTML='';return;}
-  const pose=workspace().objectPoses.find(o=>o.objectId===id)?.pose??object.pose.value!;
+  const pose=collectionPose(id!,scene,workspace(),collections)!;
   const angles=new Euler().setFromQuaternion(new Quaternion().fromArray(pose.quaternionXyzw),'YXZ');
   box.innerHTML=`<h3>${escape(object.label)}</h3><div class="transform-actions"><button data-transform="translate" class="secondary">移动</button><button data-transform="rotate" class="secondary">旋转</button><button data-transform="none" class="secondary">隐藏操作轴</button></div><div class="editor-fields">${['X','Y','Z'].map((axis,i)=>`<label>${axis} · m<input class="position-field" data-axis="${i}" type="number" step="0.01" value="${pose.positionM[i].toFixed(4)}" aria-label="物体 ${axis} 位置" /></label>`).join('')}<label>旋转 Y · °<input id="yaw" type="number" step="1" value="${(angles.y*180/Math.PI).toFixed(1)}" aria-label="物体绕 Y 轴旋转"/></label><label>旋转 X · °<input id="pitch" type="number" step="1" value="${(angles.x*180/Math.PI).toFixed(1)}" aria-label="物体绕 X 轴旋转"/></label><label>旋转 Z · °<input id="roll" type="number" step="1" value="${(angles.z*180/Math.PI).toFixed(1)}" aria-label="物体绕 Z 轴旋转"/></label></div><button id="reset-object" class="text-button">恢复基准位置</button>`;
   const applyFields=()=>{
@@ -97,8 +100,8 @@ async function startRenderer(ticket:number){
     const baseline=import.meta.env.DEV&&new URLSearchParams(location.search).has('render-baseline');
     const rendererModule=baseline?await import('../benchmarks/v2/room'):await import('./render/room');
     const createRoomView=rendererModule.createRoomView as unknown as typeof import('./render/room').createRoomView;if(ticket!==generation)return;
-    const instance=await createRoomView($('#viewport'),scene,{selected:selectObject,transformed:setObjectPose,progress:(n,total)=>{if(ticket===generation)$('#loading').textContent=`载入独立模型 ${n} / ${total}`;},performance:value=>{if(ticket===generation)$('#performance-report').textContent=JSON.stringify(value,null,2);},status:text=>{if(ticket===generation)$('#viewer-status').textContent=text;},stats:text=>{if(ticket===generation)$('#render-stats').textContent=text;}});
-    if(ticket!==generation){instance.dispose();return;}view=instance;calibrationCleanup=mountCalibrationPanel(instance,()=>scene,catalog,w=>{scene.workspace=w;changed();renderLightControls();});renderGroupControls();$('#loading').remove();if(baseline){$('#viewer-status').textContent='性能基线 V2 · 连续重绘';$<HTMLSelectElement>('#lighting-mode').disabled=true;$<HTMLSelectElement>('#quality').value='high';}$('#viewer-status').classList.add('ready');
+    const instance=await createRoomView($('#viewport'),scene,{selected:selectObject,transformed:setObjectPose,progress:(n,total)=>{if(ticket===generation)$('#loading').textContent=`载入独立模型 ${n} / ${total}`;},performance:value=>{if(ticket===generation)$('#performance-report').textContent=JSON.stringify(value,null,2);},status:text=>{if(ticket===generation)$('#viewer-status').textContent=text;},stats:text=>{if(ticket===generation)$('#render-stats').textContent=text;}},collections);
+    if(ticket!==generation){instance.dispose();return;}view=instance;instance.update(workspace());calibrationCleanup=mountCalibrationPanel(instance,()=>scene,catalog,w=>{scene.workspace=w;changed();renderLightControls();});renderGroupControls();$('#loading').remove();if(baseline){$('#viewer-status').textContent='性能基线 V2 · 连续重绘';$<HTMLSelectElement>('#lighting-mode').disabled=true;$<HTMLSelectElement>('#quality').value='high';}$('#viewer-status').classList.add('ready');
   } catch(error){if(ticket===generation){$('#loading').textContent=`场景载入失败：${String(error)}`;notice('模型载入失败，资料和快照仍可使用。',true);}}
 }
 function render(){
@@ -122,10 +125,10 @@ function render(){
   $('#uncertainty').addEventListener('change',()=>view?.setUncertainty($<HTMLInputElement>('#uncertainty').checked));
   $('#lighting-preset').addEventListener('change',()=>{const choice=$<HTMLSelectElement>('#lighting-preset').value;if(choice==='cozy-night'){const settings:Record<string,[number,number]>={'light.floor':[.85,3300],'light.halo-front':[.85,3700],'light.halo-back':[.75,3300],'light.monitor':[.55,6500],'light.laptop':[.35,6500]};workspace().lightOverrides=scene.lights.map(l=>({lightId:l.id,enabled:!!settings[l.id],multiplier:settings[l.id]?.[0]??1,colorTemperatureK:settings[l.id]?.[1]??l.colorTemperatureK.value}));changed();renderLightControls();notice('已应用温柔夜晚；这是可编辑的灯光方案，不是实测光度。');return;}const preset=scene.presets.find(p=>p.id===choice);if(preset){workspace().lightOverrides=structuredClone(preset.lightOverrides);changed();renderLightControls();notice('已应用灯光组合；不会改动物体布局。');}});
   $('#save').addEventListener('click',()=>{try{saveLayout(localStorage,snapshotKey,scene,catalog);const saved=flushAutosave(true);notice(saved?'已保存手动快照；之后的调整继续自动保存。':'手动快照已保存，但自动保存失败，请导出 JSON 备份。',!saved);}catch(error){saveStatus('保存失败，请导出 JSON 备份。',true);notice(`保存失败：${String(error)}`,true);}});
-  $('#restore').addEventListener('click',()=>{try{const saved=localStorage.getItem(snapshotKey);if(!saved)throw new Error('没有已保存的手动快照');scene=restoreLayout(saved,rawScene as unknown as Scene,catalog).scene;render();changed();notice('已恢复手动快照中的布局和灯光，工程基准保持最新。');}catch(error){notice(`恢复失败，当前数据保持不变：${String(error)}`,true);}});
+  $('#restore').addEventListener('click',()=>{try{const saved=localStorage.getItem(snapshotKey);if(!saved)throw new Error('没有已保存的手动快照');scene=restoreLayout(saved,projectBase,catalog).scene;render();changed();notice('已恢复手动快照中的布局和灯光，工程基准保持最新。');}catch(error){notice(`恢复失败，当前数据保持不变：${String(error)}`,true);}});
   $('#export').addEventListener('click',()=>download(`room-layout-r${scene.revision}.json`,exportScene(scene)));
   $('#import-button').addEventListener('click',()=>$<HTMLInputElement>('#import').click());
-  $('#import').addEventListener('change',async event=>{const input=event.target as HTMLInputElement,file=input.files?.[0];if(!file)return;try{if(file.size>10*1024*1024)throw new Error('JSON 超过 10 MB');scene=restoreLayout(await file.text(),rawScene as unknown as Scene,catalog).scene;render();changed();notice('已导入布局与灯光，并将自动保存；工程基准保持最新。');}catch(error){notice(`导入失败，当前数据保持不变：${String(error)}`,true);input.value='';}});
+  $('#import').addEventListener('change',async event=>{const input=event.target as HTMLInputElement,file=input.files?.[0];if(!file)return;try{if(file.size>10*1024*1024)throw new Error('JSON 超过 10 MB');scene=restoreLayout(await file.text(),projectBase,catalog).scene;render();changed();notice('已导入布局与灯光，并将自动保存；工程基准保持最新。');}catch(error){notice(`导入失败，当前数据保持不变：${String(error)}`,true);input.value='';}});
   for(const button of document.querySelectorAll<HTMLButtonElement>('.photo-card'))button.addEventListener('click',()=>{const source=catalog.sources.find(s=>s.id===button.dataset.source)!;$<HTMLImageElement>('#reference-preview').src='/'+source.thumbnailPath;$('#reference-title').textContent=source.id;$('#reference-path').textContent=source.path;$<HTMLDialogElement>('#reference-dialog').showModal();});
   $('#show-all-photos').addEventListener('click',()=>{document.querySelectorAll<HTMLElement>('.extra-photo').forEach(p=>p.hidden=false);$('#show-all-photos').remove();});
   $('#diagnostics').addEventListener('click',()=>$<HTMLDialogElement>('#diagnostics-dialog').showModal());
@@ -141,13 +144,15 @@ function render(){
   void startRenderer(ticket);
 }
 try{
-  const errors=validateCatalog(catalog);if(errors.length)throw new Error(errors.join('\n'));assertScene(rawScene,catalog);scene=structuredClone(rawScene);
-  let hasBrowserSave=false;let startup='位置、旋转和灯光调整会自动保存，下次打开自动恢复。';
-  try{const saved=loadSavedLayout(localStorage,rawScene as unknown as Scene,catalog);scene=saved.scene;hasBrowserSave=saved.restored;if(saved.restored)startup='已自动恢复上次保存的位置、旋转和灯光。'+(saved.skipped?'已忽略'+saved.skipped+'个已移除目标的旧调整。':'');if(saved.errors.length){startup+=' 部分存档无法读取，原记录保留；请检查浏览器存储或导入 JSON。';saveStatus('存档读取异常，请检查或导入 JSON。',true);}}
+  const errors=validateCatalog(catalog);if(errors.length)throw new Error(errors.join('\n'));assertScene(rawScene,catalog);let base=structuredClone(rawScene) as Scene;
+  if(!new URLSearchParams(location.search).has('collections-off')){try{const response=await fetch(collectionPrefix+'manifest');if(response.ok){const pack=await response.json() as CollectionManifest;base=mergeCollections(base,pack,catalog);collections=pack;}else if(response.status!==404)console.warn('本机周边包暂不可用',response.status);}catch(error){console.warn('保留主体模型，周边包未加载',error);}}
+  projectBase=structuredClone(base);scene=structuredClone(base);
+  let hasBrowserSave=false,browserSavedAt:number|null=null;let startup='位置、旋转和灯光调整会自动保存，下次打开自动恢复。';
+  try{const saved=loadSavedLayout(localStorage,base,catalog);scene=saved.scene;hasBrowserSave=saved.restored;browserSavedAt=saved.savedAt;if(saved.restored)startup='已自动恢复上次保存的位置、旋转和灯光。'+(saved.skipped?'已忽略'+saved.skipped+'个已移除目标的旧调整。':'');if(saved.errors.length){startup+=' 部分存档无法读取，原记录保留；请检查浏览器存储或导入 JSON。';saveStatus('存档读取异常，请检查或导入 JSON。',true);}}
   catch(error){startup='浏览器存储不可用，调整后请导出 JSON 备份。';saveStatus(startup,true);}
-  render();notice(startup,saveError);
-  localSync=startLocalSync({getScene:()=>scene,catalog,hasBrowserSave,status:syncStatus,apply:w=>{
-    scene.workspace=w;revised();view?.update(w);renderLightControls();renderGroupControls();
+  refreshCollectionDefaults();render();notice(startup,saveError);
+  localSync=startLocalSync({getScene:()=>scene,catalog,hasBrowserSave,browserSavedAt,status:syncStatus,apply:w=>{
+    scene.workspace=w;refreshCollectionDefaults();revised();view?.update(w);renderLightControls();renderGroupControls();
     if(selectedId){const pose=w.objectPoses.find(o=>o.objectId===selectedId)?.pose??scene.objects.find(o=>o.id===selectedId)?.pose.value;if(pose)syncInspectorPose(selectedId,pose);}
     dirty=true;flushAutosave();
   }});

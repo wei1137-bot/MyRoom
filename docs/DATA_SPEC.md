@@ -113,3 +113,11 @@ JSON 导入在完整结构与语义校验后替换内存；未注册来源会被
 本项目尚未发布稳定数据 API；在 1.0.0 预发布契约中增加了两个可选字段，M0 文件仍可通过通用校验。`room.outlineXZ` 是地面 X/Z 多边形的 Fact，不能用其代表实测完成；V1 用六点轮廓表达用户报告的门墙进深差。`workspace` 是虚拟方案覆盖，含 objectPoses 与 lightOverrides，不含来源状态。它们改变虚拟物体与灯光，不会改写 objects.pose、lights.output 或其他实物事实。
 
 当前编辑器保存物体和灯光方案；当前 Orbit 相机姿态不随快照保存。灯光组合预设已可应用，家具预设管理器和撤销历史仍待实现。可选字段并非允许任意附加属性；schema 继续使用 additionalProperties:false。
+
+### 本机周边附加数据（collections05）
+
+私有inventory与manifest位于data/local/collections05，纹理、独立GLB、.blend、压缩包在assets/local/collections05。使用同一RoomObject/Material/Asset与Fact规范，来源引用既有目录ID；未知角色/SKU/遮挡后图为null。estimated尺寸和位姿附米制绝对误差，预览误差不冒充测量。attachments用hostId与米制Y-up localPose记录宿主内摆位，叠加当前宿主workspace后得到默认世界位姿；单件workspace世界覆盖优先，未修改既有宿主覆盖或用户组合。宿主和周边共同移动时可使用已有组合。运行清单的baseSignature绑定原主体，不修改历史烘焙签名。端点只服务清单及登记/哈希验证的GLB，不服务原图、工作区存档或可编辑源。
+
+周边增量版本：data/local/collections-active.json的{version:1,batch:"collections06"}选择活动批次，仅允许collections后接数字；缺失则兼容collections05。inventory/manifest在data/local/<batch>，源/纹理/逐件模型与压缩包在assets/local/<batch>。新增版本保留旧目录，mesh路径/校验和随版本变化，避免覆盖历史交付。标称12×6.9×4.25in只确认整体宽/深/高，半高台、柱径、盒厚/倾角继续estimated。门距新增confirmed用户给定记录，注明照片左右对应、门框外缘与参考墙面解释；整个door pose仍estimated，不能把局部距离确认升级为全房间绝对坐标实测。
+
+恢复与同步修正（recovery07）：restoreLayout恢复的是workspace，旧快照的asset SHA/path不约束当前模型；它只接受同工程、同米制/右手Y-up/四元数约定，并在当前Scene严格验证位姿/灯光/组合。旧模型事实全部忽略，不能经布局导入换回旧几何。初次同步缺失项不代表删除；较旧快照不覆盖较新服务器记录。当前会话删除必须通过removals声明{objectIds,lightIds,groupIds}，CAS仍有效；无声明删除返回422且不改文件。Scene修订、同步record修订与模型版本各自独立。

@@ -30,8 +30,13 @@ test('older layout is rebased onto current models and removed object overrides a
 test('corrupt or incompatible saves never overwrite storage and valid manual save remains usable',()=>{
  const store=storage();store.setItem(autosaveKey,'{broken');saveLayout(store,snapshotKey,edited(),catalog);
  let result=loadSavedLayout(store,fresh(),catalog);assert.equal(result.restored,true);assert.equal(result.errors.length,1);assert.equal(store.getItem(autosaveKey),'{broken');
- const incompatible=edited();incompatible.assets.find(a=>a.kind==='mesh')!.sha256='f'.repeat(64);store.setItem(snapshotKey,JSON.stringify(incompatible));
+ const incompatible=edited();incompatible.id='room.different-project';store.setItem(snapshotKey,JSON.stringify(incompatible));
  result=loadSavedLayout(store,fresh(),catalog);assert.equal(result.restored,false);assert.equal(result.errors.length,2);assert.deepEqual(result.scene,fresh());
+});
+test('versioned collectible mesh replacement never rejects saved poses, lights or groups',()=>{
+ const saved=edited(),base=fresh();saved.workspace!.objectGroups=[{id:'group.saved',label:'saved',objectIds:['object.desk','object.mouse']}];
+ const asset=saved.assets.find(a=>a.kind==='mesh')!;asset.sha256='f'.repeat(64);asset.path='assets/local/collections05/old.glb';saved.assets.push({...structuredClone(asset),id:'asset.historical-only.mesh'});
+ const result=restoreLayout(JSON.stringify(saved),base,catalog);assert.deepEqual(result.scene.workspace,saved.workspace);assert.deepEqual(result.scene.assets,base.assets);assert.deepEqual(result.scene.objects,base.objects);
 });
 test('invalid edits are rejected before writing and storage failures remain visible to caller',()=>{
  const store=storage(),scene=edited();scene.workspace!.objectPoses[0].pose.quaternionXyzw=[0,0,0,2];assert.throws(()=>saveLayout(store,autosaveKey,scene,catalog));assert.equal(store.values.size,0);

@@ -40,3 +40,6 @@ artifacts/lighting-v5-trial-01/myroom-v5-calibration.json
 artifacts/lighting-v5-trial-01/browser-qa.json
 artifacts/lighting-v5-trial-01/calibration-final-check.json
 artifacts/bake-fix/isolation-and-photo-qa.json
+
+# Private photo-derived collectibles; no public redistribution clearance.
+assets/local/

@@ -1,8 +1,8 @@
 import type {Scene,ReferenceCatalog,WorkspaceState} from './domain/types';
-import {emptyWorkspace,mergeWorkspaces,normalizeWorkspace,workspaceKey} from './domain/local-workspace';
+import {emptyWorkspace,mergeWorkspaces,normalizeWorkspace,workspaceKey,initialWorkspace,workspaceRemovals} from './domain/local-workspace';
 
 interface State{projectId:string;token:string|null;record:{workspace:WorkspaceState;revision:number;updatedAt:string}|null}
-interface Options{getScene:()=>Scene;catalog:ReferenceCatalog;hasBrowserSave:boolean;apply:(w:WorkspaceState)=>void;status:(text:string,error?:boolean)=>void}
+interface Options{getScene:()=>Scene;catalog:ReferenceCatalog;hasBrowserSave:boolean;browserSavedAt?:number|null;apply:(w:WorkspaceState)=>void;status:(text:string,error?:boolean)=>void}
 const endpoint='/__myroom_local_sync';
 
 /** Event-driven local file bridge. No frame loop, filesystem access or cloud upload
@@ -22,10 +22,8 @@ export function startLocalSync(options:Options){
   const remote=valid(state.record?.workspace??emptyWorkspace());
   if(!initial&&!state.record){base=emptyWorkspace();token=null;pending=workspaceKey(current())!==workspaceKey(base);persist();return;}
   if(initial){projectId=state.projectId;let saved:WorkspaceState|undefined;try{const entry=JSON.parse(localStorage.getItem(storeKey())??'null');if(entry?.workspace)saved=valid(entry.workspace);}catch{}
-   base=saved??emptyWorkspace();
-   const useLocal=pending||options.hasBrowserSave;
-   if(useLocal){const merged=mergeWorkspaces(base,current(),remote);conflicts+=merged.conflicts.length;apply(valid(merged.workspace));}
-   else if(state.record)apply(remote);
+   base=state.record?(saved??emptyWorkspace()):emptyWorkspace();
+   const merged=initialWorkspace(base,current(),remote,{hasBrowserSave:options.hasBrowserSave,browserSavedAt:options.browserSavedAt,remoteSavedAt:state.record?Date.parse(state.record.updatedAt):undefined,pending});conflicts+=merged.conflicts.length;apply(valid(merged.workspace));
   }else if(pending){const merged=mergeWorkspaces(base,current(),remote);conflicts+=merged.conflicts.length;apply(valid(merged.workspace));}
   else apply(remote);
   base=remote;token=state.token;ready=true;pending=workspaceKey(current())!==workspaceKey(base);persist();
@@ -48,7 +46,7 @@ export function startLocalSync(options:Options){
    for(let attempt=0;attempt<5&&!disposed;attempt++){
     if(pullAgain){pullAgain=false;reconcile(await fetchState());}
     if(!pending)break;
-    const sent=current();const response=await fetch(endpoint+'/workspace',{method:'POST',headers:{'Content-Type':'application/json','X-MyRoom-Local-Sync':'1'},body:JSON.stringify({clientId,baseToken:token,workspace:sent})});
+    const sent=current();const response=await fetch(endpoint+'/workspace',{method:'POST',headers:{'Content-Type':'application/json','X-MyRoom-Local-Sync':'1'},body:JSON.stringify({clientId,baseToken:token,workspace:sent,removals:workspaceRemovals(base,sent)})});
     const state=await response.json();if(response.status===409){reconcile(state);continue;}if(!response.ok)throw Error(state.error??'本机写入失败');
     // Edits made during this request stay pending; acknowledging a previous write
     // must never replace a newer in-memory drag/slider position.
@@ -62,7 +60,7 @@ export function startLocalSync(options:Options){
  const edited=()=>{pending=true;if(timer)clearTimeout(timer);timer=setTimeout(()=>void pump(),400);};
  const flush=()=>{if(timer)clearTimeout(timer);timer=undefined;void pump();};
  const focus=()=>{if(disposed)return;unsupported=false;pullAgain=true;flush();};
- const pagehide=()=>{if(!pending||!ready)return;void fetch(endpoint+'/workspace',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','X-MyRoom-Local-Sync':'1'},body:JSON.stringify({clientId,baseToken:token,workspace:current()})}).catch(()=>{});};
+ const pagehide=()=>{if(!pending||!ready)return;const sent=current();void fetch(endpoint+'/workspace',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','X-MyRoom-Local-Sync':'1'},body:JSON.stringify({clientId,baseToken:token,workspace:sent,removals:workspaceRemovals(base,sent)})}).catch(()=>{});};
  if(['127.0.0.1','localhost','[::1]'].includes(location.hostname)&&location.protocol==='http:'){
   options.status('正在连接本机同步…');window.addEventListener('focus',focus);window.addEventListener('pagehide',pagehide);void pump();
  }else{unsupported=true;options.status('仅浏览器保存');}

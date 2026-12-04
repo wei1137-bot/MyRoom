@@ -1,0 +1,34 @@
+{
+  "sourceIds": [
+    "ref.9e24618516fb025b65c275c646ebe1128771034d036383d564d654c5d806926b",
+    "ref.fc9f4f3706f2d70c68c86ab48ff7b40dc142cdb090474920e11c6fd70d33e36f",
+    "ref.f811a624295d1e22c99abdd852f55cc9c6e6b815c76b6d4787bbf06ff0775495",
+    "ref.0a5a4d668351817fe758d46f07ac9e2a43fb7dccf4c6449926856b3490944148",
+    "ref.09f61552ae1b16b5fdb07c87c06aab2702562b2d3ef6d6a6dfb2404f80b18f26"
+  ],
+  "refs": {
+    "4d9648394bda236336451fde9431208c.jpg": "ref.9e24618516fb025b65c275c646ebe1128771034d036383d564d654c5d806926b",
+    "93414b995b237f8fda856748db31a230.jpg": "ref.fc9f4f3706f2d70c68c86ab48ff7b40dc142cdb090474920e11c6fd70d33e36f",
+    "b6cb1d687619344b156039d6e5b620d7.jpg": "ref.f811a624295d1e22c99abdd852f55cc9c6e6b815c76b6d4787bbf06ff0775495",
+    "riser-dimensions.png": "ref.0a5a4d668351817fe758d46f07ac9e2a43fb7dccf4c6449926856b3490944148",
+    "user-request.txt": "ref.09f61552ae1b16b5fdb07c87c06aab2702562b2d3ef6d6a6dfb2404f80b18f26"
+  },
+  "source": "assets/source/v6/mouse04/room-v6-mouse04.blend",
+  "cornerX": 1.28,
+  "frameHalfWidthM": 0.5206999778747559,
+  "leftPhoto": {
+    "id": "object.door-closet",
+    "gapM": 0.1143,
+    "centerX": 1.914999977874756
+  },
+  "rightPhoto": {
+    "id": "object.door-entry",
+    "gapM": 0.2032,
+    "centerX": 0.5561000221252441
+  },
+  "changedMeshes": [
+    "object.wall-entry",
+    "object.wall-closet"
+  ],
+  "runtimePath": "assets/runtime/v6/doors06/room.glb"
+}

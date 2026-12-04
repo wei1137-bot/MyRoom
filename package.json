@@ -10,7 +10,8 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "predev": "npm run assets:sync",
-    "model:build": "node scripts/build-mouse04.mjs",
+    "model:build": "node scripts/build-doors06.mjs",
+    "collections:build": "node scripts/build-collections.mjs",
     "build": "npm run validate && npm run validate:render && npm run assets:sync && tsc --noEmit && vite build",
     "assets:sync": "node scripts/sync-assets.mjs",
     "preview": "vite preview --host 127.0.0.1",

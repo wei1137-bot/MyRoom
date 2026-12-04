@@ -2,8 +2,8 @@
   "schemaVersion": "1.0.0",
   "id": "room.personal",
   "label": "个人房间 · V5 外退百叶帘、桌面比例与低位琴架",
-  "revision": 9,
-  "updatedAt": "2026-12-03T20:08:21.746Z",
+  "revision": 10,
+  "updatedAt": "2026-12-04T04:04:41.390Z",
   "units": "m",
   "referenceCatalog": "data/references/index.json",
   "coordinateSystem": {
@@ -2854,6 +2854,105 @@
       ],
       "license": "Project-authored geometry",
       "notes": "仅替换MX Master 3S鼠标，旧140资产和全部根位姿保留。"
+    },
+    {
+      "id": "asset.wall-entry.source.v6-doors06",
+      "label": "入口凹进墙与门洞 doors06",
+      "kind": "editable-model",
+      "path": "assets/source/v6/doors06/wall-entry.blend",
+      "sha256": "d0910d8fc5ee961de55fa623b14c0bcf43dff4441ddd8ac22b0fd1f973370905",
+      "sourceIds": [
+        "ref.9e24618516fb025b65c275c646ebe1128771034d036383d564d654c5d806926b",
+        "ref.fc9f4f3706f2d70c68c86ab48ff7b40dc142cdb090474920e11c6fd70d33e36f",
+        "ref.f811a624295d1e22c99abdd852f55cc9c6e6b815c76b6d4787bbf06ff0775495",
+        "ref.0a5a4d668351817fe758d46f07ac9e2a43fb7dccf4c6449926856b3490944148",
+        "ref.09f61552ae1b16b5fdb07c87c06aab2702562b2d3ef6d6a6dfb2404f80b18f26"
+      ],
+      "derivedFrom": [
+        "asset.room-full.source.v6-mouse04",
+        "asset.wall-entry.mesh.v1"
+      ],
+      "license": "Project-authored geometry",
+      "notes": "新版本门洞，历史资产原字节保留。"
+    },
+    {
+      "id": "asset.wall-entry.mesh.v6-doors06",
+      "label": "入口凹进墙与门洞 doors06",
+      "kind": "mesh",
+      "path": "assets/runtime/v6/doors06/wall-entry.glb",
+      "sha256": "e1090f9246cbd93738d819f9b73cfa00a3843ed8a65f7524b611b459bcc7d835",
+      "sourceIds": [
+        "ref.9e24618516fb025b65c275c646ebe1128771034d036383d564d654c5d806926b",
+        "ref.fc9f4f3706f2d70c68c86ab48ff7b40dc142cdb090474920e11c6fd70d33e36f",
+        "ref.f811a624295d1e22c99abdd852f55cc9c6e6b815c76b6d4787bbf06ff0775495",
+        "ref.0a5a4d668351817fe758d46f07ac9e2a43fb7dccf4c6449926856b3490944148",
+        "ref.09f61552ae1b16b5fdb07c87c06aab2702562b2d3ef6d6a6dfb2404f80b18f26"
+      ],
+      "derivedFrom": [
+        "asset.wall-entry.source.v6-doors06"
+      ],
+      "license": "Project-authored geometry",
+      "notes": "新版本门洞，历史资产原字节保留。"
+    },
+    {
+      "id": "asset.wall-closet.source.v6-doors06",
+      "label": "衣橱突出墙与门洞 doors06",
+      "kind": "editable-model",
+      "path": "assets/source/v6/doors06/wall-closet.blend",
+      "sha256": "d9c59c1ba19a9d696827fbb3ddd7f3d72b2948b737a6a2973f855d2fa999d42f",
+      "sourceIds": [
+        "ref.9e24618516fb025b65c275c646ebe1128771034d036383d564d654c5d806926b",
+        "ref.fc9f4f3706f2d70c68c86ab48ff7b40dc142cdb090474920e11c6fd70d33e36f",
+        "ref.f811a624295d1e22c99abdd852f55cc9c6e6b815c76b6d4787bbf06ff0775495",
+        "ref.0a5a4d668351817fe758d46f07ac9e2a43fb7dccf4c6449926856b3490944148",
+        "ref.09f61552ae1b16b5fdb07c87c06aab2702562b2d3ef6d6a6dfb2404f80b18f26"
+      ],
+      "derivedFrom": [
+        "asset.room-full.source.v6-mouse04",
+        "asset.wall-closet.mesh.v1"
+      ],
+      "license": "Project-authored geometry",
+      "notes": "新版本门洞，历史资产原字节保留。"
+    },
+    {
+      "id": "asset.wall-closet.mesh.v6-doors06",
+      "label": "衣橱突出墙与门洞 doors06",
+      "kind": "mesh",
+      "path": "assets/runtime/v6/doors06/wall-closet.glb",
+      "sha256": "a4b52763a749b31b9109322a53918e619eb6888f6ee7f4c6dcae6e5662b603b4",
+      "sourceIds": [
+        "ref.9e24618516fb025b65c275c646ebe1128771034d036383d564d654c5d806926b",
+        "ref.fc9f4f3706f2d70c68c86ab48ff7b40dc142cdb090474920e11c6fd70d33e36f",
+        "ref.f811a624295d1e22c99abdd852f55cc9c6e6b815c76b6d4787bbf06ff0775495",
+        "ref.0a5a4d668351817fe758d46f07ac9e2a43fb7dccf4c6449926856b3490944148",
+        "ref.09f61552ae1b16b5fdb07c87c06aab2702562b2d3ef6d6a6dfb2404f80b18f26"
+      ],
+      "derivedFrom": [
+        "asset.wall-closet.source.v6-doors06"
+      ],
+      "license": "Project-authored geometry",
+      "notes": "新版本门洞，历史资产原字节保留。"
+    },
+    {
+      "id": "asset.room-full.source.v6-doors06",
+      "label": "V6 双门位置修正完整源",
+      "kind": "editable-model",
+      "path": "assets/source/v6/doors06/room-v6-doors06.blend",
+      "sha256": "8347c0552f294826369d5b493f01b9ef4070ea8e628ee65181a3545c80b65379",
+      "sourceIds": [
+        "ref.9e24618516fb025b65c275c646ebe1128771034d036383d564d654c5d806926b",
+        "ref.fc9f4f3706f2d70c68c86ab48ff7b40dc142cdb090474920e11c6fd70d33e36f",
+        "ref.f811a624295d1e22c99abdd852f55cc9c6e6b815c76b6d4787bbf06ff0775495",
+        "ref.0a5a4d668351817fe758d46f07ac9e2a43fb7dccf4c6449926856b3490944148",
+        "ref.09f61552ae1b16b5fdb07c87c06aab2702562b2d3ef6d6a6dfb2404f80b18f26"
+      ],
+      "derivedFrom": [
+        "asset.room-full.source.v6-mouse04",
+        "asset.wall-entry.source.v6-doors06",
+        "asset.wall-closet.source.v6-doors06"
+      ],
+      "license": "Project-authored geometry",
+      "notes": "只动双门根X及对应门洞，所有其他根/几何/灯光保持。"
     }
   ],
   "materials": [
@@ -5929,9 +6028,9 @@
       },
       "dimensionsM": {
         "value": [
-          1.28,
-          2.44,
-          0.1
+          1.2799999713897705,
+          2.4400000795722008,
+          0.11699999868869781
         ],
         "status": "estimated",
         "sourceIds": [
@@ -5946,12 +6045,12 @@
         "method": "mixed-nominal-and-photo-estimate",
         "notes": "几何细节和尺寸均为照片约束的第一版估计。"
       },
-      "assetId": "asset.wall-entry.mesh.v1",
+      "assetId": "asset.wall-entry.mesh.v6-doors06",
       "materialIds": [
         "material.wall-white"
       ],
       "modelingStatus": "draft",
-      "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      "notes": "几何细节和尺寸均为照片约束的第一版估计。 doors06: 仅随对应门位重建开口和原有分段/踢脚线，墙端点/高度不变。"
     },
     {
       "id": "object.wall-closet",
@@ -5986,9 +6085,9 @@
       },
       "dimensionsM": {
         "value": [
-          2.276,
-          2.44,
-          0.1
+          2.275999903678894,
+          2.4400000795722008,
+          0.11699999868869781
         ],
         "status": "estimated",
         "sourceIds": [
@@ -6003,12 +6102,12 @@
         "method": "mixed-nominal-and-photo-estimate",
         "notes": "几何细节和尺寸均为照片约束的第一版估计。"
       },
-      "assetId": "asset.wall-closet.mesh.v1",
+      "assetId": "asset.wall-closet.mesh.v6-doors06",
       "materialIds": [
         "material.wall-white"
       ],
       "modelingStatus": "draft",
-      "notes": "几何细节和尺寸均为照片约束的第一版估计。"
+      "notes": "几何细节和尺寸均为照片约束的第一版估计。 doors06: 仅随对应门位重建开口和原有分段/踢脚线，墙端点/高度不变。"
     },
     {
       "id": "object.wall-recess-return",
@@ -6131,7 +6230,7 @@
       "pose": {
         "value": {
           "positionM": [
-            0.65,
+            0.5561000221252441,
             0,
             3.8064
           ],
@@ -6146,14 +6245,16 @@
         "sourceIds": [
           "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
           "ref.d36f4b40bebf4030e3c2681a3e96b22be9589ab9315d626988912c81c3b1bbbb",
-          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+          "ref.09f61552ae1b16b5fdb07c87c06aab2702562b2d3ef6d6a6dfb2404f80b18f26",
+          "ref.fc9f4f3706f2d70c68c86ab48ff7b40dc142cdb090474920e11c6fd70d33e36f"
         ],
         "uncertainty": {
           "absolute": 0.2,
           "unit": "m"
         },
-        "method": "photo-layout-estimate",
-        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+        "method": "user-reported-frame-edge-clearance-to-visible-perpendicular-return-face",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。 doors06: 左/右按照片视角，距最靠拐角的外门框边；绝对原点及Z仍估计。"
       },
       "dimensionsM": {
         "value": [
@@ -6193,7 +6294,7 @@
       "pose": {
         "value": {
           "positionM": [
-            2.6260000000000003,
+            1.914999977874756,
             0,
             3.2984
           ],
@@ -6208,14 +6309,16 @@
         "sourceIds": [
           "ref.f96ca7c45b95341c512d31118dffad7cfb133236b6db6b689e90be4178c8a980",
           "ref.d36f4b40bebf4030e3c2681a3e96b22be9589ab9315d626988912c81c3b1bbbb",
-          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821"
+          "ref.5158f2a179fc34054d04b2f6711be5ececd23baec29837dea2e3aba3539cf821",
+          "ref.09f61552ae1b16b5fdb07c87c06aab2702562b2d3ef6d6a6dfb2404f80b18f26",
+          "ref.fc9f4f3706f2d70c68c86ab48ff7b40dc142cdb090474920e11c6fd70d33e36f"
         ],
         "uncertainty": {
           "absolute": 0.2,
           "unit": "m"
         },
-        "method": "photo-layout-estimate",
-        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。"
+        "method": "user-reported-frame-edge-clearance-to-visible-perpendicular-return-face",
+        "notes": "位置误差为保守估计；旋转另估 ±10°。场景变换不用于声称实物定位已确认。 doors06: 左/右按照片视角，距最靠拐角的外门框边；绝对原点及Z仍估计。"
       },
       "dimensionsM": {
         "value": [
@@ -9625,6 +9728,38 @@
         "uncertainty": null,
         "method": "user-confirmed-product-nominal",
         "notes": "用户确认产品标称尺寸；并非带工具误差的现场测量。"
+      },
+      "unit": "m"
+    },
+    {
+      "id": "measurement.doors06.door-closet",
+      "targetId": "object.door-closet",
+      "property": "outer-frame-edge-clearance-to-return-wall-visible-face",
+      "reading": {
+        "value": 0.1143,
+        "status": "confirmed",
+        "sourceIds": [
+          "ref.09f61552ae1b16b5fdb07c87c06aab2702562b2d3ef6d6a6dfb2404f80b18f26"
+        ],
+        "uncertainty": null,
+        "method": "user-reported-inch-distance-times-0.0254",
+        "notes": "用户给定；门框外缘解释按附图，非新增现场仪器测量。"
+      },
+      "unit": "m"
+    },
+    {
+      "id": "measurement.doors06.door-entry",
+      "targetId": "object.door-entry",
+      "property": "outer-frame-edge-clearance-to-return-wall-visible-face",
+      "reading": {
+        "value": 0.2032,
+        "status": "confirmed",
+        "sourceIds": [
+          "ref.09f61552ae1b16b5fdb07c87c06aab2702562b2d3ef6d6a6dfb2404f80b18f26"
+        ],
+        "uncertainty": null,
+        "method": "user-reported-inch-distance-times-0.0254",
+        "notes": "用户给定；门框外缘解释按附图，非新增现场仪器测量。"
       },
       "unit": "m"
     }

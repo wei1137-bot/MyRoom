@@ -93,3 +93,9 @@ npm.cmd run preview            # 预览 dist，默认 4173
 - [采集清单](docs/CAPTURE_GUIDE.md)、[项目目标](docs/PROJECT_BRIEF.md)、[技术调研](docs/RESEARCH.md)
 
 原图在 `图片/`；本轮原话在 `data/raw/2026-12-03-v4/`；完整可编辑房间为 `assets/source/v4/room-v4.blend`，旧v1/v2源与GLB保留。网页分发 `assets/runtime/v4/room.glb`，对象事实仍指向独立GLB。旧实验光照源及EXR在 `assets/source/lighting-v3/`。未部署托管站点。Git忽略不等同于备份。
+
+本机周边首批（2026-12-04）：在现有V6上附加48个独立周边，含6个亚克力立牌、14枚徽章、8件毛毡板拼豆和20件色纸/画牌/桌面立框。`data/local/collections05/inventory.json`保存照片取样四角、轮廓、估计尺寸/误差、家具内相对位置及待办；`assets/local/collections05/`保存可编辑.blend、逐件GLB、纹理和压缩包。二者均不公开跟踪。已有本机资料时运行`npm.cmd run collections:build`生成，刷新本机网页自动加载；公开克隆无私有包时仍为原43对象主体。继续动态照明，不触发Cycles。
+
+2026-12-04最新局部修正：V6 doors06按照片左侧衣橱门4.5in、右侧入口门8in调整门框外缘到中间垂直墙可见面的距离，并同步移动门洞；不改其他布局。黑架两陈列层新增独立透明高低承台（标称12×6.9×4.25in）及实拍中可见的两只纸盒，原48周边ID保留，附加包collections06共52对象。当前model:build使用build-doors06.mjs，正常启动仍不重建/烘焙。
+
+2026-12-04存档修复：模型/周边换版后只恢复用户位姿、灯光与组合，沿用当前几何；初次同步不将缺少项当删除，较旧浏览器快照不覆盖较新本机记录，显式重置另行声明。异步模型加载结束会重新应用最新摆位。公开版本包含该修复和doors06主体；52件含照片图案的周边、个人workspace和恢复备份仅本机，公开克隆不会自动包含这些资料。

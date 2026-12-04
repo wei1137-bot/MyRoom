@@ -25,6 +25,7 @@ import rawRuntimeManifest from '../../data/runtime/manifest.json';
 import receiverPolicy from '../../data/render-v5/receiver-policy-02.json';
 import {installBakedReceiverGuard} from './receiver-policy';
 import {assertCamera,fitCameraViewport,type CameraState} from '../domain/calibration';
+import {collectionPrefix,collectionPose,type CollectionManifest} from '../domain/collections';
 
 export type CameraView='pan'|'entry'|'desk'|'storage'|'overview'|'plan'|'first-person';
 export interface RoomView {
@@ -54,7 +55,7 @@ export interface ViewCallbacks {
   performance(value:unknown):void;
   status(text:string):void;
 }
-export async function createRoomView(host:HTMLElement,data:Scene,callbacks:ViewCallbacks):Promise<RoomView> {
+export async function createRoomView(host:HTMLElement,data:Scene,callbacks:ViewCallbacks,collections?:CollectionManifest):Promise<RoomView> {
   const lightingBaseline=import.meta.env.DEV&&new URLSearchParams(location.search).has('lighting-baseline');
   RectAreaLightUniformsLib.init();
   const renderer=new WebGLRenderer({antialias:true,preserveDrawingBuffer:false});
@@ -76,7 +77,9 @@ export async function createRoomView(host:HTMLElement,data:Scene,callbacks:ViewC
   const hybridMaterials=new Set<MeshPhysicalMaterial>();
   const manifest=rawLightingManifest as unknown as LightingManifest;
   const compatible=bakeInputSignature(data)===manifest.inputSignature;
-  const meshAsset=compatible?manifest.mesh:bakeInputSignature(data)===rawRuntimeManifest.inputSignature?rawRuntimeManifest.mesh:null;
+  const meshAsset=compatible?manifest.mesh:collections?.baseSignature===rawRuntimeManifest.inputSignature||bakeInputSignature(data)===rawRuntimeManifest.inputSignature?rawRuntimeManifest.mesh:null;
+  const collectionIds=new Set(collections?.objects.map(o=>o.id)??[]);
+  for(const id of collectionIds)dynamicReceivers.add(id);
   let precomputed:Awaited<ReturnType<typeof createPrecomputedLighting>>|undefined;
   let requestedLighting:'baked'|'dynamic'='dynamic',bakedActive=false,loadingPrecomputed:Promise<void>|undefined;
   let loop:DemandLoop|undefined,probeTimer:ReturnType<typeof setTimeout>|undefined;
@@ -130,9 +133,12 @@ export async function createRoomView(host:HTMLElement,data:Scene,callbacks:ViewC
   const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);let loaded=0;
   const registerRoot=(record:Scene['objects'][number],root:Group)=>{
     root.name=record.id;root.userData.entityId=record.id;
+    // Photo-backed thin display glass: alpha approximation avoids a blurred refraction pass.
+    // Clone only this host's glass; source assets and the other glass objects stay intact.
+    if(collections&&record.id==='object.white-cabinet'){const clones=new Map<MeshPhysicalMaterial,MeshPhysicalMaterial>();root.traverse(child=>{if(child instanceof Mesh){const clear=(m:MeshPhysicalMaterial)=>{if(!(m.transmission>.5))return m;if(!clones.has(m)){const copy=m.clone();copy.roughness=.035;copy.transmission=0;copy.opacity=.08;copy.transparent=true;copy.depthWrite=false;copy.userData.thinClearDisplay=true;clones.set(m,copy);}return clones.get(m)!;};child.material=Array.isArray(child.material)?child.material.map(m=>clear(m as MeshPhysicalMaterial)):clear(child.material as MeshPhysicalMaterial);}});}
     // Split shared materials only at the receiver boundary; preserve geometry and textures.
     if(dynamicReceivers.has(record.id)){const clones=new Map<MeshPhysicalMaterial,MeshPhysicalMaterial>();root.traverse(child=>{if(child instanceof Mesh){const clone=(m:MeshPhysicalMaterial)=>{if(!clones.has(m)){const copy=m.clone();clones.set(m,copy);hybridMaterials.add(copy);}return clones.get(m)!;};child.material=Array.isArray(child.material)?child.material.map(m=>clone(m as MeshPhysicalMaterial)):clone(child.material as MeshPhysicalMaterial);}});}
-    root.traverse(child=>{child.userData.entityId=record.id;if(child instanceof Mesh){child.castShadow=true;child.receiveShadow=true;for(const value of Array.isArray(child.material)?child.material:[child.material]){const material=value as MeshPhysicalMaterial;if(!allMaterials.has(material)){allMaterials.add(material);material.userData.sourceTransmission=material.transmission??0;material.userData.originalOpacity=material.opacity;material.userData.originalTransparent=material.transparent;const atlasReceiver=()=>bakedActive&&!hybridMaterials.has(material);if(!lightingBaseline){night.install(material,atlasReceiver);installBakedReceiverGuard(material,atlasReceiver);}}if(material.transmission>.3)child.castShadow=false;}}});
+    root.traverse(child=>{child.userData.entityId=record.id;if(child instanceof Mesh){child.castShadow=true;child.receiveShadow=true;for(const value of Array.isArray(child.material)?child.material:[child.material]){const material=value as MeshPhysicalMaterial;if(!allMaterials.has(material)){allMaterials.add(material);material.userData.sourceTransmission=material.transmission??0;material.userData.originalOpacity=material.opacity;material.userData.originalTransparent=material.transparent;const atlasReceiver=()=>bakedActive&&!hybridMaterials.has(material);if(!lightingBaseline){night.install(material,atlasReceiver);installBakedReceiverGuard(material,atlasReceiver);}}if(material.transmission>.3||material.userData.thinClearDisplay)child.castShadow=false;}}});
     setPose(root,record.pose.value!);roots.set(record.id,root);scene.add(root);
     if(record.pose.status==='estimated'){const helper=new Box3Helper(new Box3().setFromObject(root),0xd4a265);helper.userData.entityId=record.id;uncertaintyHelpers.add(helper);}
     callbacks.progress(++loaded,data.objects.length);
@@ -140,10 +146,10 @@ export async function createRoomView(host:HTMLElement,data:Scene,callbacks:ViewC
   try {
     if(meshAsset){
       const gltf=await loader.parseAsync(await verifiedBytes(meshAsset),'');
-      for(const record of data.objects){const root=gltf.scene.children.find(node=>node.userData.entityId===record.id);if(!root)throw new Error('缺少物体 '+record.id);registerRoot(record,root as Group);}
+      for(const record of data.objects.filter(o=>!collectionIds.has(o.id))){const root=gltf.scene.children.find(node=>node.userData.entityId===record.id);if(!root)throw new Error('缺少物体 '+record.id);registerRoot(record,root as Group);}
     }else{
     // Limit simultaneous image decoding and GLB loading; preserve stable IDs regardless of completion order.
-    const queue=[...data.objects];
+    const queue=data.objects.filter(o=>!collectionIds.has(o.id));
     await Promise.all(Array.from({length:Math.min(5,queue.length)},async()=>{
       while(queue.length){
         const record=queue.shift()!;if(!record.assetId||!record.pose.value)continue;
@@ -157,6 +163,11 @@ export async function createRoomView(host:HTMLElement,data:Scene,callbacks:ViewC
         registerRoot(record,root);
       }
     }));
+    }
+    if(collections){
+      const response=await fetch(collectionPrefix+collections.mesh.path);if(!response.ok)throw Error('周边模型读取失败');const bytes=await response.arrayBuffer();
+      const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(b=>b.toString(16).padStart(2,'0')).join('');if(hash!==collections.mesh.sha256||bytes.byteLength!==collections.mesh.bytes)throw Error('周边模型哈希不匹配');
+      const gltf=await loader.parseAsync(bytes,'');for(const record of collections.objects){const root=gltf.scene.children.find(n=>n.userData.entityId===record.id);if(!root)throw Error('周边缺少独立根 '+record.id);registerRoot(record,root as Group);}
     }
   } catch(error) {
     resize.disconnect();orbit.dispose();transform.dispose();night.dispose();renderer.dispose();renderer.domElement.remove();throw error;
@@ -195,7 +206,7 @@ export async function createRoomView(host:HTMLElement,data:Scene,callbacks:ViewC
   const update=(configuration:WorkspaceState)=>{
     const taskStart=performance.now();
     workspace=configuration;updateFromData=true;let geometryChanged=false;
-    for(const record of data.objects){const root=roots.get(record.id),pose=workspace.objectPoses.find(p=>p.objectId===record.id)?.pose??record.pose.value;if(!root||!pose)continue;const signature=JSON.stringify(pose);if(poseSignatures.get(record.id)===signature)continue;poseSignatures.set(record.id,signature);setPose(root,pose);geometryChanged=true;}
+    for(const record of data.objects){const root=roots.get(record.id),pose=collectionPose(record.id,data,workspace,collections);if(!root||!pose)continue;const signature=JSON.stringify(pose);if(poseSignatures.get(record.id)===signature)continue;poseSignatures.set(record.id,signature);setPose(root,pose);geometryChanged=true;}
     if(geometryChanged){shellDirty=true;for(const helper of uncertaintyHelpers.children)if(helper instanceof Box3Helper){const root=roots.get(helper.userData.entityId);if(root)helper.box.setFromObject(root);}for(const id of collisionIds){const root=roots.get(id);if(root){const bounds=new Box3().setFromObject(root);bounds.min.y=0;bounds.max.y=2;collisionBounds.set(id,bounds.expandByScalar(.09));}}}
     const edits=editedLayoutIds(data,workspace),useBaked=requestedLighting==='baked'&&!!precomputed&&!edits.length;
     if(useBaked!==bakedActive){bakedActive=useBaked;applyMaterialMode();}

@@ -18,11 +18,12 @@ export function normalizeWorkspace(input:unknown,scene:Scene,catalog:ReferenceCa
 /** Three-way merge. Foreground edits win same-entry conflicts; server keeps the
  * prior complete file in history. Unchanged local entries never erase remote edits.
  */
-export function mergeWorkspaces(base:WorkspaceState,local:WorkspaceState,remote:WorkspaceState){
+export function mergeWorkspaces(base:WorkspaceState,local:WorkspaceState,remote:WorkspaceState,options:{allowRemovals?:boolean}={}){
  const conflicts:string[]=[];
  const merge=<T>(b:T[],l:T[],r:T[],id:(v:T)=>string)=>{
   const before=new Map(b.map(v=>[id(v),v])),ours=new Map(l.map(v=>[id(v),v])),result=new Map(r.map(v=>[id(v),v]));
   for(const key of new Set([...before.keys(),...ours.keys()])){
+   if(options.allowRemovals===false&&!ours.has(key))continue;
    const old=JSON.stringify(before.get(key)),next=JSON.stringify(ours.get(key)),other=JSON.stringify(result.get(key));if(old===next)continue;
    if(other!==old&&other!==next)conflicts.push(key);
    if(ours.has(key))result.set(key,ours.get(key)!);else result.delete(key);
@@ -41,3 +42,10 @@ export function mergeWorkspaces(base:WorkspaceState,local:WorkspaceState,remote:
  const workspace:WorkspaceState={objectPoses,lightOverrides};if(groups.length||base.objectGroups||local.objectGroups||remote.objectGroups)workspace.objectGroups=groups;
  return{workspace,conflicts};
 }
+
+/** Missing entries in a startup snapshot are never interpreted as delete commands. */
+export function initialWorkspace(base:WorkspaceState,local:WorkspaceState,remote:WorkspaceState,options:{hasBrowserSave:boolean;browserSavedAt?:number|null;remoteSavedAt?:number;pending:boolean}){
+ if(!options.pending&&(!options.hasBrowserSave||(options.browserSavedAt!==undefined&&options.browserSavedAt!==null&&options.remoteSavedAt!==undefined&&options.browserSavedAt<options.remoteSavedAt)))return{workspace:structuredClone(remote),conflicts:[] as string[]};
+ return mergeWorkspaces(base,local,remote,{allowRemovals:false});
+}
+export function workspaceRemovals(base:WorkspaceState,next:WorkspaceState){return{objectIds:base.objectPoses.filter(p=>!next.objectPoses.some(n=>n.objectId===p.objectId)).map(p=>p.objectId),lightIds:base.lightOverrides.filter(p=>!next.lightOverrides.some(n=>n.lightId===p.lightId)).map(p=>p.lightId),groupIds:(base.objectGroups??[]).filter(g=>!next.objectGroups?.some(n=>n.id===g.id)).map(g=>g.id)};}

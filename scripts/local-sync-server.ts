@@ -5,7 +5,9 @@ import {createHash,randomUUID} from 'node:crypto';
 import type {IncomingMessage,ServerResponse} from 'node:http';
 import type {Plugin} from 'vite';
 import type {Scene,ReferenceCatalog,WorkspaceState} from '../src/domain/types';
-import {normalizeWorkspace,workspaceKey} from '../src/domain/local-workspace';
+import {normalizeWorkspace,workspaceKey,workspaceRemovals} from '../src/domain/local-workspace';
+import {readCollections} from './collections-server';
+import {mergeCollections} from '../src/domain/collections';
 
 const prefix='/__myroom_local_sync';
 interface RecordFile{version:1;revision:number;updatedAt:string;clientId:string;workspace:WorkspaceState}
@@ -13,7 +15,7 @@ export async function createLocalSync(root:string,directory=path.join(root,'data
  const dir=path.resolve(directory),file=path.join(dir,'workspace.json'),history=path.join(dir,'workspace-history');
  await mkdir(dir,{recursive:true});const projectId=createHash('sha256').update(path.resolve(root)+'\0'+dir).digest('hex').slice(0,20);
  const clients=new Set<ServerResponse>();let watcher:FSWatcher|undefined,timer:ReturnType<typeof setTimeout>|undefined,closed=false,queue=Promise.resolve();
- const schema=async()=>({scene:JSON.parse(await readFile(path.join(root,'data/scene.json'),'utf8')) as Scene,catalog:JSON.parse(await readFile(path.join(root,'data/references/index.json'),'utf8')) as ReferenceCatalog});
+ const schema=async()=>{let scene=JSON.parse(await readFile(path.join(root,'data/scene.json'),'utf8')) as Scene;const catalog=JSON.parse(await readFile(path.join(root,'data/references/index.json'),'utf8')) as ReferenceCatalog,pack=await readCollections(root);if(pack)scene=mergeCollections(scene,pack,catalog);return{scene,catalog};};
  const read=async()=>{
   try{const bytes=await readFile(file),record=JSON.parse(bytes.toString('utf8')) as RecordFile;if(record.version!==1||!Number.isSafeInteger(record.revision)||record.revision<1||!Number.isFinite(Date.parse(record.updatedAt))||typeof record.clientId!=='string')throw Error('本机存档头无效');const {scene,catalog}=await schema();return{record:{...record,workspace:normalizeWorkspace(record.workspace,scene,catalog)},token:createHash('sha256').update(bytes).digest('hex'),raw:bytes};}
   catch(e){if((e as NodeJS.ErrnoException).code==='ENOENT')return null;throw e;}
@@ -41,6 +43,7 @@ export async function createLocalSync(root:string,directory=path.join(root,'data
     const body=JSON.parse(text);if(typeof body.clientId!=='string'||body.clientId.length>100||!(body.baseToken===null||typeof body.baseToken==='string'))throw Error('同步请求格式无效');
     const current=await read();if(body.baseToken!==(current?.token??null)){json(res,409,await state());return;}
     const {scene,catalog}=await schema(),workspace=normalizeWorkspace(body.workspace,scene,catalog);
+    if(current){const removed=workspaceRemovals(current.record.workspace,workspace);if((Object.keys(removed) as (keyof typeof removed)[]).some(key=>removed[key].some(id=>!Array.isArray(body.removals?.[key])||!body.removals[key].includes(id)))){json(res,422,{error:'旧页面或不完整存档不能删除已有调整，请刷新页面后重试。'});return;}}
     if(current&&workspaceKey(workspace)===workspaceKey(current.record.workspace)){json(res,200,await state());return;}
     if(current){await mkdir(history,{recursive:true});await writeFile(path.join(history,`${Date.now()}-${current.token.slice(0,12)}.json`),current.raw);}
     const record:RecordFile={version:1,revision:(current?.record.revision??0)+1,updatedAt:new Date().toISOString(),clientId:body.clientId,workspace};

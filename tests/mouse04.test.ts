@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import{readFile}from'node:fs/promises';import{createHash}from'node:crypto';import{NodeIO}from'@gltf-transform/core';import{ALL_EXTENSIONS}from'@gltf-transform/extensions';import{getBounds}from'@gltf-transform/functions';import type{Scene}from'../src/domain/types';
-const scene=JSON.parse(await readFile('data/scene.json','utf8'))as Scene,old=JSON.parse(await readFile('data/archive/v6-details03/scene.json','utf8'))as Scene,object=(s:Scene,id:string)=>s.objects.find(o=>o.id===id)!;
+const scene=JSON.parse(await readFile('data/archive/v6-mouse04/scene.json','utf8'))as Scene,old=JSON.parse(await readFile('data/archive/v6-details03/scene.json','utf8'))as Scene,object=(s:Scene,id:string)=>s.objects.find(o=>o.id===id)!;
 test('MX3S update preserves delivered bytes, all root poses, unrelated objects and lighting',async()=>{
  for(const a of old.assets)assert.equal(createHash('sha256').update(await readFile(a.path)).digest('hex'),a.sha256,a.path);
  for(const o of old.objects){assert.deepEqual(object(scene,o.id).pose,o.pose,o.id);if(o.id!=='object.mouse')assert.deepEqual(object(scene,o.id),o);}

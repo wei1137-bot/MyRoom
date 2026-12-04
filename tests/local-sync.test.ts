@@ -7,10 +7,18 @@ import path from 'node:path';
 import raw from '../data/scene.json';
 import catalogRaw from '../data/references/index.json';
 import type {Scene,ReferenceCatalog,WorkspaceState} from '../src/domain/types';
-import {emptyWorkspace,mergeWorkspaces,normalizeWorkspace,workspaceKey} from '../src/domain/local-workspace';
+import {emptyWorkspace,mergeWorkspaces,normalizeWorkspace,workspaceKey,initialWorkspace,workspaceRemovals} from '../src/domain/local-workspace';
 import {createLocalSync} from '../scripts/local-sync-server';
 const scene=raw as unknown as Scene,catalog=catalogRaw as ReferenceCatalog;
 const pose=(id='object.chair',x=1):WorkspaceState['objectPoses'][number]=>({objectId:id,pose:{positionM:[x,0,1],quaternionXyzw:[0,0,0,1]}});
+test('startup fallback cannot interpret missing furniture, lights and groups as deletions',()=>{
+ const remote:WorkspaceState={objectPoses:[pose('object.chair'),pose('object.desk',2)],lightOverrides:[{lightId:'light.floor',enabled:true,multiplier:.85,colorTemperatureK:4800}],objectGroups:[{id:'group.user',label:'user',objectIds:['object.chair','object.desk']}]};
+ const sparse:WorkspaceState={objectPoses:[pose('object.desk',3)],lightOverrides:[]};
+ const result=initialWorkspace(remote,sparse,remote,{hasBrowserSave:true,pending:false});assert.equal(result.workspace.objectPoses.length,2);assert.equal(result.workspace.objectPoses.find(p=>p.objectId==='object.desk')!.pose.positionM[0],3);assert.deepEqual(result.workspace.lightOverrides,remote.lightOverrides);assert.deepEqual(result.workspace.objectGroups,remote.objectGroups);
+ assert.deepEqual(initialWorkspace(remote,sparse,remote,{hasBrowserSave:true,browserSavedAt:100,remoteSavedAt:200,pending:false}).workspace,remote);
+ assert.equal(mergeWorkspaces(remote,emptyWorkspace(),remote).workspace.objectPoses.length,0,'explicit current-session resets still work');
+ assert.deepEqual(workspaceRemovals(remote,sparse),{objectIds:['object.chair'],lightIds:['light.floor'],groupIds:['group.user']});
+});
 
 test('first empty browser cannot erase file; independent edits merge and reset remains an edit',()=>{
  const remote={...emptyWorkspace(),objectPoses:[pose()]};assert.deepEqual(mergeWorkspaces(emptyWorkspace(),emptyWorkspace(),remote).workspace.objectPoses,remote.objectPoses);
@@ -35,6 +43,7 @@ test('local API validates origin, serializes CAS, backs up and refuses corrupted
  try{
   const initial=await get();assert.equal(initial.record,null);assert.equal(initial.token,null);
   const first=await post(null,{...emptyWorkspace(),objectPoses:[pose()]});assert.equal(first.status,200);const state=await first.json();assert.equal(state.record.revision,1);
+  assert.equal((await post(state.token,emptyWorkspace())).status,422,'legacy/fallback client cannot silently erase adjustments');assert.equal((await get()).record.revision,1);
   assert.equal((await post(state.token,emptyWorkspace(),'https://unrelated.invalid')).status,403);
   const a={...emptyWorkspace(),objectPoses:[pose('object.chair',2)]},b={...emptyWorkspace(),objectPoses:[pose('object.chair',3)]};const responses=await Promise.all([post(state.token,a),post(state.token,b)]);assert.deepEqual(responses.map(r=>r.status).sort(),[200,409]);
   const latest=await get();assert.equal(latest.record.revision,2);const noop=await post(latest.token,latest.record.workspace);assert.equal((await noop.json()).record.revision,2);
