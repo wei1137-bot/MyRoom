@@ -1,5 +1,9 @@
 # 数据规范 v1.0.0
 
+cutaway18的有限墙面缓存、室内视线采样与迟滞阈值仅是运行时显示策略，不新增场景物体/尺寸事实或写入workspace。范围由已登记实际GLB求出，凹形范围复用room.outlineXZ；墙段位姿更新同步变换缓存，门/附属物继续按稳定宿主ID同步显隐。短墙不再绑定任何门墙。旧15/16方案记录作为历史保留。
+
+collections17延续私有包，新增整幅黑框画/毛绒挂件2个独立ID，61旧周边/宿主替换直接复用；用户整幅画纠正另登记来源，不改历史照片。plush类型为照片拟合缝制曲面，normalTexturePath登记织物法线；blackFrameM/baseYOffsetM描述实体框。尺寸外包含珠链/脚架，与画面/娃娃体高分开记；布料/挂法/尺寸均estimated，角色/SKU为null。用户新增单件摆位仍优先于默认宿主相对位姿。
+
 mouse04增量：前版V6 details03事实归档data/archive/v6-details03，新增鼠标source/mesh与完整源3资产，既有140资产保留。鼠标dimensionsM的confirmed来自厂家标称84.3×51×124.9mm，uncertainty=null表示未给实物公差，不认定为现场实测；局部曲面和材质仍estimated。用户型号/白色确认与官方标准规格、白壳产品图分别登记；Mac系列图不成为用户SKU证据。稳定ID、根pose和同步覆盖不变，旧照明失效规则不变。
 
 details03增量：前一V6 sill02事实/几何清单归档data/archive/v6-sill02；原131资产不覆盖，新局部版本后缀v6-details03，共9新资产。只更改两椅/双门网格，不变根pose、无关对象与灯光；窗棱lowering保留。新实拍fabric-chair-photo.png按photo登记，其余三张模型问题图按document登记，不当作真实外观证据。灰色软包新增局部材质，数值与遮挡结构保持estimated；微法线复用原织物，不从实拍截取阴影作为albedo。
@@ -121,3 +125,23 @@ JSON 导入在完整结构与语义校验后替换内存；未注册来源会被
 周边增量版本：data/local/collections-active.json的{version:1,batch:"collections06"}选择活动批次，仅允许collections后接数字；缺失则兼容collections05。inventory/manifest在data/local/<batch>，源/纹理/逐件模型与压缩包在assets/local/<batch>。新增版本保留旧目录，mesh路径/校验和随版本变化，避免覆盖历史交付。标称12×6.9×4.25in只确认整体宽/深/高，半高台、柱径、盒厚/倾角继续estimated。门距新增confirmed用户给定记录，注明照片左右对应、门框外缘与参考墙面解释；整个door pose仍estimated，不能把局部距离确认升级为全房间绝对坐标实测。
 
 恢复与同步修正（recovery07）：restoreLayout恢复的是workspace，旧快照的asset SHA/path不约束当前模型；它只接受同工程、同米制/右手Y-up/四元数约定，并在当前Scene严格验证位姿/灯光/组合。旧模型事实全部忽略，不能经布局导入换回旧几何。初次同步缺失项不代表删除；较旧快照不覆盖较新服务器记录。当前会话删除必须通过removals声明{objectIds,lightIds,groupIds}，CAS仍有效；无声明删除返回422且不改文件。Scene修订、同步record修订与模型版本各自独立。
+
+### collections08：局部重建与尺寸事实
+
+活动批次现为collections08。inventory可用buildTargets和reuseBatch指定局部重建；prepared的reuseModelPath/reusedSourceAssets保留其他物件原网格与原Blender源，不能把仅含12件的08源冒称52件完整源。manifest可选measurements复用Scene测量规范，合并后仍由assertScene验证。12枚圆面直径各记录confirmed用户给定0.10m，18°后倾记录estimated及±3°；物体含支撑的整体尺寸仍estimated。错位20mm、中心距86mm和投影重叠14mm为实现估计，不冒称用户实测。新增原话独立登记于data/raw/2026-12-04-badges08，不覆盖旧来源；稳定ID与原宿主关系不变，单件workspace覆盖继续优先。
+
+
+### navigation09：浏览器观察偏好与照片机位分离
+
+room-twin.navigation.v1:<Scene.id>保存{version:1,projectId,mode:'fly'|'orbit',speedMps,camera:CameraState}，使用原CameraState字段，targetM在飞行时表示当前视线上的点，不驱动公转。读取验证同工程、相机合法值和0.1–8m/s范围；缺失/损坏仅回退默认室内飞行，不影响workspace。该偏好不入Scene事实、布局JSON或本机跨窗口同步，不恢复Pointer Lock/按键/照片机位锁定等暂态。飞行位姿在300ms安静后保存，pagehide/正常销毁补存；照片校准画幅启用期间不写普通偏好，现有CalibrationShot和校准恢复结构不变。家具、灯光、组合的原同步与跨版本保护不变。
+
+
+collections11沿用私有附加包/稳定ID/原workspace契约。20件本版局部源，36件保留08/06原GLB及原可编辑源，不能把局部源冒称整屋源。inventory新增felt-frame/pegboard程序化类型，riserLevelsM独立前后层高、textureMax/perlerContour近照轮廓预算、独立登记的程序化albedoTexturePath/normalTexturePath。约20度以estimated rad记录、暂估±3度；新增尺寸/位姿分别附估计误差，产品/角色未知仍null。剖切归属沿hostId解析至shellAttachments，单件编辑覆盖和宿主随动优先级保持。新截图为document，不当作实物来源；私有图案和用户存档不入公开Git。
+
+
+collections13的inventory.poseTargets明确指定只更新默认位姿/相应来源与说明的物件，复用旧GLB和原编辑源；buildTargets仍负责真正的局部网格重建。不在poseTargets的复用项继续原样，不隐式搬动黑柜或其他物件。mountingRailAboveM仅调整安装片露出板面的高度；旧批次缺失时保留原95mm。用户workspace独立覆盖优先。
+
+
+collections14私有manifest可选hostMeshes:[{hostId,assetId}]：hostId须是基准对象、不得重复，assetId须是本包登记mesh。GLB同名entityId替代该宿主的运行网格，原Scene对象/根位姿/覆盖和原资产不覆盖，附加对象计数不包含替换宿主。pack.objects/attachments仍一一对应真实新增周边。inventory.replaceHostId声明此类局部源，后续复用可解析hostMeshes资产及原Blender源。加载只注册一个宿主根；替换存在时旧光照预计算失效，避免旧板UV/几何被误用。
+
+textureExposureEV是单件照片印刷的派生曝光校正，在线性光域乘2^EV后回到sRGB，alpha不变；不是相机曝光、光源输出或自发光。roundCaps/pillClips/chainPaths/printPieces分别描述本地夹扣/链路/实际窗口分块，照片占位背景不作为窗口。板面沿用既有55.88cm参考，孔距/附件尺寸与位姿均估计；未知角色/型号仍null，图案及源资产继续私有。

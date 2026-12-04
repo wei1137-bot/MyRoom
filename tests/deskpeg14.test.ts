@@ -1,0 +1,26 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';import {NodeIO} from '@gltf-transform/core';import {ALL_EXTENSIONS} from '@gltf-transform/extensions';import {MeshoptDecoder} from 'meshoptimizer';import {Ray,Matrix4,Vector3} from 'three';import sharp from 'sharp';
+import {exposePrint} from '../modeling/collections-textures.mjs';import {mergeCollections,type CollectionManifest} from '../src/domain/collections';import base from '../data/scene.json';import catalog from '../data/references/index.json';import type {Scene,ReferenceCatalog} from '../src/domain/types';
+const pack=await readFile('data/local/collections14/manifest.json','utf8').then(s=>JSON.parse(s) as CollectionManifest).catch(e=>{if(e.code==='ENOENT')return null;throw e;});
+const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.decoder':MeshoptDecoder});
+const model=async(key:string)=>{const a=pack!.assets.find(a=>a.id==='asset.collection.'+key+'.mesh')!;return io.read(a.path);};
+function hit(d:Awaited<ReturnType<typeof model>>,x:number,y:number){const ray=new Ray(new Vector3(x,y,.12),new Vector3(0,0,-1)),target=new Vector3();for(const n of d.getRoot().listNodes()){const matrix=new Matrix4().fromArray(n.getWorldMatrix());for(const p of n.getMesh()?.listPrimitives()??[]){const a=p.getAttribute('POSITION')!,idx=p.getIndices(),count=idx?.getCount()??a.getCount();for(let i=0;i<count;i+=3){const v=[0,1,2].map(j=>new Vector3().fromArray(a.getElement(idx?idx.getScalar(i+j):i+j,[])).applyMatrix4(matrix));if(ray.intersectTriangle(v[0],v[1],v[2],true,target))return true;}}}return false;}
+test('print exposure correction operates in linear light and keeps alpha unchanged',async()=>{
+ const bytes=await sharp(Buffer.from([128,128,128,87,20,50,90,0]),{raw:{width:2,height:1,channels:4}}).png().toBuffer(),result=await sharp(await exposePrint(bytes,.5)).raw().toBuffer();assert.ok(Math.abs(result[0]-150)<=1);assert.equal(result[0],result[1]);assert.equal(result[1],result[2]);assert.equal(result[3],87);assert.equal(result[7],0);assert.ok(result[4]>20&&result[5]>50&&result[6]>90);
+});
+test('optional host mesh descriptors validate identity/assets and leave the original room facts intact',{skip:!pack},()=>{
+ const next=mergeCollections(base as unknown as Scene,pack!,catalog as ReferenceCatalog);assert.deepEqual(next.objects.slice(0,base.objects.length),base.objects);assert.deepEqual(next.lights,base.lights);assert.deepEqual(pack!.hostMeshes?.map(r=>r.hostId),['object.pegboard']);
+ for(const change of [(p:CollectionManifest)=>p.hostMeshes!.push(p.hostMeshes![0]),(p:CollectionManifest)=>p.hostMeshes![0].hostId='object.missing',(p:CollectionManifest)=>p.hostMeshes![0].assetId='asset.missing']){const invalid=structuredClone(pack!);change(invalid);assert.throws(()=>mergeCollections(base as unknown as Scene,invalid,catalog as ReferenceCatalog));}
+});
+test('desk board has open staggered capsule holes, a solid ligament and feet at desktop height',{skip:!pack},async()=>{
+ const d=await model('pegboard-body'),top=(.5588+26*.020)/2;assert.equal(hit(d,0,top),false);assert.equal(hit(d,.0025,top+.006),false,'rounded end must not collapse to a pointed diamond');assert.equal(hit(d,.020,top-.020),false,'alternate row offset');assert.equal(hit(d,.020,top),true,'material between neighbouring slots');assert.ok(d.getRoot().listNodes().some(n=>n.getName().includes('resting foot')));
+});
+test('transparent SNS frame is actually open; chains are joined and the large print has no emission',{skip:!pack},async()=>{
+ const d=await model('peg-social-frame'),inv=JSON.parse(await readFile('data/local/collections14/prepared.json','utf8')),e=inv.items.find((e:{id:string})=>e.id==='object.collection.peg-social-frame');assert.equal(hit(d,e.sizeM[0]*.35,e.sizeM[1]*.5),false);assert.equal(hit(d,-e.sizeM[0]*.485,e.sizeM[1]*.5),true);
+ for(const key of ['peg-purple','peg-gold-charm','peg-chibi-charm']){const c=await model(key);assert.equal(c.getRoot().listNodes().filter(n=>n.getName().includes('Joined metal ball-chain beads')).length,1);}
+ const m=await model('peg-main-print');for(const mat of m.getRoot().listMaterials())assert.deepEqual(mat.getEmissiveFactor(),[0,0,0]);assert.equal(inv.items.find((e:{id:string})=>e.id==='object.collection.peg-main-print').textureExposureEV,.5);
+});
+test('forty-eight unrelated collectibles and all old IDs survive; runtime has one replacement host root',{skip:!pack},async()=>{
+ const old=JSON.parse(await readFile('data/local/collections13/manifest.json','utf8')) as CollectionManifest;assert.equal(pack!.objects.length,61);
+ for(const o of old.objects){assert.ok(pack!.objects.some(n=>n.id===o.id));if(o.id.startsWith('object.collection.peg-'))continue;assert.deepEqual(pack!.objects.find(n=>n.id===o.id),o);const a=old.assets.find(a=>a.id===o.assetId)!,b=pack!.assets.find(a=>a.id===o.assetId)!;assert.equal(a.path,b.path);assert.equal(a.sha256,b.sha256);}
+ await MeshoptDecoder.ready;const d=await io.read('assets/local/collections14/'+pack!.mesh.path),roots=d.getRoot().getDefaultScene()!.listChildren();assert.equal(roots.length,62);assert.equal(roots.filter(n=>n.getExtras().entityId==='object.pegboard').length,1);
+});

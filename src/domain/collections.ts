@@ -7,6 +7,8 @@ export const collectionPrefix='/__myroom_collections/';
 export interface CollectionManifest {
  version:1;baseSignature:string;
  objects:Scene['objects'];materials:Scene['materials'];assets:Scene['assets'];
+ measurements?:Scene['measurements'];
+ hostMeshes?:{hostId:string;assetId:string}[];
  attachments:{objectId:string;hostId:string;localPose:Pose}[];
  mesh:{path:string;bytes:number;sha256:string};
 }
@@ -16,7 +18,10 @@ export function mergeCollections(base:Scene,pack:CollectionManifest,catalog:Refe
  const ids=new Set(pack.objects.map(o=>o.id)),hosts=new Set(base.objects.map(o=>o.id));
  if(ids.size!==pack.objects.length||pack.attachments.length!==ids.size||new Set(pack.attachments.map(a=>a.objectId)).size!==ids.size)throw Error('周边挂接关系不完整');
  for(const a of pack.attachments)if(!ids.has(a.objectId)||!hosts.has(a.hostId)||!a.localPose.positionM.every(Number.isFinite)||!a.localPose.quaternionXyzw.every(Number.isFinite)||a.localPose.positionM.length!==3||a.localPose.quaternionXyzw.length!==4||Math.abs(Math.hypot(...a.localPose.quaternionXyzw)-1)>1e-5)throw Error('周边挂接位姿无效');
+ const replacements=pack.hostMeshes??[];
+ if(new Set(replacements.map(r=>r.hostId)).size!==replacements.length||replacements.some(r=>!hosts.has(r.hostId)||!pack.assets.some(a=>a.id===r.assetId&&a.kind==='mesh')))throw Error('局部宿主网格替换无效');
  const next=structuredClone(base);next.objects.push(...structuredClone(pack.objects));next.materials.push(...structuredClone(pack.materials));next.assets.push(...structuredClone(pack.assets));
+ next.measurements.push(...structuredClone(pack.measurements??[]));
  assertScene(next,catalog);return next;
 }
 /** Default attachment follows the host's virtual edit; an explicit item edit wins. */

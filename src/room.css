@@ -65,4 +65,9 @@ html,body{height:100%;overflow:hidden}
 .group-actions{display:flex;gap:7px;margin-top:14px}.group-actions button{min-height:34px;font-size:.75rem;padding:7px 11px}#group-status{font-size:.7rem;color:var(--green);margin-top:8px}#group-status:empty{display:none}.group-members{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.group-members:empty{display:none}.group-member{max-width:100%;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:25px;padding:4px 7px;border-radius:7px;background:var(--green-soft);color:var(--green);font-size:.65rem;text-align:left}.group-member:hover{background:#d7e1d0;color:var(--green)}
 
 .workspace-header #local-sync-status{font-size:.7rem;color:var(--green);max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex-shrink:1}
-.navigation-hint{position:absolute;z-index:1;left:12px;bottom:10px;max-width:calc(100% - 24px);margin:0;padding:5px 9px;border-radius:7px;background:#fffdf9df;color:#4d564b;font-size:11px;line-height:1.7;pointer-events:none}
+
+.navigation-bar{display:flex;align-items:center;flex-wrap:wrap;gap:7px;padding:0 12px 8px;flex-shrink:0}
+.navigation-bar select,.navigation-bar button{font-size:.7rem;min-height:30px;padding:4px 9px}
+.navigation-bar .fly-speed{display:flex;align-items:center;gap:7px;font-size:.7rem;color:var(--muted);margin-left:auto}
+.fly-speed input{width:95px}.fly-speed output{min-width:66px;font-variant-numeric:tabular-nums}
+@media(max-width:650px){.navigation-bar{padding:0 7px 6px;gap:4px}.navigation-bar .fly-speed{margin-left:0}.fly-speed input{width:75px}}
