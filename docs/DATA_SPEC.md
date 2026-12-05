@@ -1,5 +1,15 @@
 # 数据规范 v1.0.0
 
+duvet23以既有duvet-pillow种类的refineDuvet可选项作局部宿主派生，不新增实体或workspace字段。baseMeshVersionId/baseMeshDerivedFrom为旧同稳定网格ID建立版本别名（本轮asset.collection.duvet.base20.mesh），避免新网格derivedFrom自引用；原20网格/源仍登记。原拓扑/UV/颜色图保全，normalTexturePath登记程序化细碎切线法线（Non-Color/OpenGL约定），不把高度参数或粗糙度估计当实测。照片7加入已有来源引用，不新增/覆盖原件；总体外包±25mm不代表逐皱精度。受保护床头承托区位置不动，render/model/试摆事实分离；--no-activate是构建验收选项，非数据schema变化。
+
+daylight22继续仅改运行时显示。CalibrationShot.render可选daylightMode=legacy/diffuse，新记录保存窗外环境；旧v1缺字段恢复legacy以保留原窗光，workspace/schemaVersion和7个独立光源记录不变。矩形有效孔径沿用原估计窗光面积，局部中心/0.18有效通量系数/薄片背照均未标定，不作为现场透射率或新物理Fact。当前原窗组件/全部源GLB和纹理不改；新增渲染源仍跟随原窗稳定ID。方向太阳试验被拒绝，不增加无来源太阳参数、方向光事实或重签旧烘焙指纹。
+
+realism21为显示派生增量，不改Scene/schemaVersion、材质事实、资产或workspace。CalibrationShot.render新增可选contactMode=off/settled/always，新记录保存显示开关；旧v1缺字段恢复off以保留历史外观。AO半径/偏置/强度是未标定的运行时近似参数，不登记为物理测量；缓存版本随实际相机/位姿/剖切变化，不修改旧烘焙输入指纹。自动近照匹配失败仍须人工拒绝，评分下降不升级事实确认状态。
+
+collections20增加床头毛绒和被下枕头两个稳定ID；duvet-pillow为原object.duvet的hostMeshes版本替换，不新增第二床被子或改原根位姿。baseMeshAssetId在派生链引用原被面资产，保留原GLB/UV/材质。kind=cuddle-plush/pillow/duvet-pillow走现有增量构建；additionalTexturePaths登记额外本地表面纹理，poseMethod/dimensionMethod/materialMethod可明确软物照片估算方法，旧批次默认不改。所有尺寸/背面/颜色/位置仍estimated并记录误差，品牌/SKU未知为null。新增product/床头photo/原话document共3来源，无外部商品型号确认。原workspace不写入新默认位姿，继续运行时挂接/用户覆盖优先。
+
+cutaway19按建筑类型区分运行时显示策略：外墙有限前景、短墙实体端面/投影/相邻剖切、顶棚俯视开顶，继续使用实际GLB范围和既有凹形轮廓。诊断hide/keep/distanceM/hidden保留，短墙新增planeHide/planeKeep、screenOverlap、foreground、neighborsCut，顶棚新增downward，各面新增reason；这些均为DEV派生诊断，不写入场景事实或workspace，不新增尺寸/布局来源。短墙没有固定门墙宿主，门/附属物原稳定ID归属不变。
+
 cutaway18的有限墙面缓存、室内视线采样与迟滞阈值仅是运行时显示策略，不新增场景物体/尺寸事实或写入workspace。范围由已登记实际GLB求出，凹形范围复用room.outlineXZ；墙段位姿更新同步变换缓存，门/附属物继续按稳定宿主ID同步显隐。短墙不再绑定任何门墙。旧15/16方案记录作为历史保留。
 
 collections17延续私有包，新增整幅黑框画/毛绒挂件2个独立ID，61旧周边/宿主替换直接复用；用户整幅画纠正另登记来源，不改历史照片。plush类型为照片拟合缝制曲面，normalTexturePath登记织物法线；blackFrameM/baseYOffsetM描述实体框。尺寸外包含珠链/脚架，与画面/娃娃体高分开记；布料/挂法/尺寸均estimated，角色/SKU为null。用户新增单件摆位仍优先于默认宿主相对位姿。

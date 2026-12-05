@@ -16,7 +16,7 @@ export function createNightLighting(renderer:WebGLRenderer,data:Scene,invalidate
  let pmrem:PMREMGenerator|undefined,target:WebGLRenderTarget|undefined,lastReflection='',lastRefresh=-Infinity,refreshTimer:ReturnType<typeof setTimeout>|undefined;
  const release=()=>{if(refreshTimer)clearTimeout(refreshTimer);refreshTimer=undefined;target?.dispose();target=undefined;lastReflection='';};
  const reflected=data.lights.map(()=>({direction:new Vector3(),color:new Color(0)}));
- function setSource(index:number,record:RoomLight,position:Vector3,direction:Vector3,color:Color,output:number){
+ function setSource(index:number,record:RoomLight,position:Vector3,direction:Vector3,color:Color,output:number,neutralWindow=false){
   // First room-shell intersection only; furniture occlusion/multiple bounces are not solved.
   let distance=Infinity;
   for(let axis=0;axis<3;axis++){const d=direction.getComponent(axis);if(Math.abs(d)<1e-6)continue;const bound=d>0?[width,height,depth][axis]:0;const t=(bound-position.getComponent(axis))/d;if(t>.02)distance=Math.min(distance,t);}
@@ -24,7 +24,7 @@ export function createNightLighting(renderer:WebGLRenderer,data:Scene,invalidate
   positions[index].copy(hit).lerp(new Vector3(width/2,height/2,depth/2),.16);
   const energy=bounceEnergy(sourceFlux(record,output),area);
   // Warm neutral average shell reflectance, applied only to bounced light.
-  colors[index].copy(color).multiply(new Color().setRGB(1,.94,.85)).multiplyScalar(energy);
+  colors[index].copy(color).multiply(new Color().setRGB(1,neutralWindow?.985:.94,neutralWindow?.96:.85)).multiplyScalar(energy);
   reflected[index].direction.copy(positions[index]).sub(new Vector3(width/2,height/2,depth/2)).normalize();
   reflected[index].color.copy(colors[index]).multiplyScalar(.32);
  }

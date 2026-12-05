@@ -8,6 +8,8 @@ DIR=ROOT/'assets/local'/BATCH;CFG=json.loads((ROOT/'data/local'/BATCH/'prepared.
 sys.path.insert(0,str(ROOT/'modeling'))
 from desk_pegboard import desk_board,mounting
 from collection_softgoods import plush,framed_print
+from bed_softgoods import cuddle_dogs,pillow,duvet_pillow
+from duvet_refinement import refine_duvet
 bpy.ops.wm.read_factory_settings(use_empty=True)
 def vec(p):return(p[0],-p[2],p[1])
 def material(name,color,rough=.5,alpha=1,metal=0):
@@ -56,6 +58,13 @@ for entry in CFG['items']:
   desk_board(entry,globals())
  elif kind=='plush':
   plush(entry,globals())
+ elif kind=='cuddle-plush':
+  cuddle_dogs(entry,globals())
+ elif kind=='pillow':
+  pillow(entry,globals())
+ elif kind=='duvet-pillow':
+  if entry.get('refineDuvet'):refine_duvet(entry,globals())
+  else:duvet_pillow(entry,globals())
  elif kind=='riser':
   m=material('material.collection.'+id.split('object.collection.')[1],(.86,.90,.93),.12,.16);m['thinClearDisplay']=True
   levels=entry.get('riserLevelsM',[h,h/2])
@@ -149,7 +158,7 @@ for entry in CFG['items']:
     for u,v in [(a,b),(a,c),(b,c)]:rod('Clear illustration easel',u,v,.0012,clear)
  if entry.get('blackFrameM'):framed_print(entry,globals())
  if any(entry.get(key) for key in ['roundCaps','pillClips','ledgeClips','wireClips','chainPaths']):mounting(entry,globals())
- if kind=='plush':
+ if kind in ['plush','cuddle-plush','pillow']:
   # Keep all sculpted panels but submit them in material batches.
   groups={}
   for ob in list(active.children_recursive):

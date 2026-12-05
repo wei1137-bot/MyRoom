@@ -73,6 +73,11 @@ export function mountCalibrationPanel(view:RoomView,getScene:()=>Scene,catalog:R
   const saved=readCalibration(text,getScene()),candidate={...getScene(),workspace:saved.workspace};assertScene(candidate,catalog);
   const display=view.calibrationRenderState();if(saved.render.toneMapping!==display.toneMapping||Math.abs(saved.render.exposure-display.exposure)>1e-8)throw Error('记录使用不同的色调映射/曝光；当前显示基准不支持无损恢复，请重新建立对照。');
   applyWorkspace(structuredClone(saved.workspace));view.setQuality(saved.render.quality as 'auto'|'eco'|'balanced'|'high');view.setLightingMode(saved.render.lighting);
+  // Older v1 records predate SSAO; retain their original unoccluded display.
+  const daylightMode=saved.render.daylightMode??'legacy';view.setDaylightMode(daylightMode);
+  document.querySelector<HTMLSelectElement>('#daylight-mode')!.value=daylightMode;
+  const contactMode=saved.render.contactMode??'off';view.setContactMode(contactMode);
+  document.querySelector<HTMLSelectElement>('#contact-mode')!.value=contactMode;
   document.querySelector<HTMLSelectElement>('#quality')!.value=saved.render.quality;document.querySelector<HTMLSelectElement>('#lighting-mode')!.value=saved.render.lighting;document.querySelector<HTMLSelectElement>('#lighting-preset')!.value='';
   camera=structuredClone(saved.camera);$<HTMLInputElement>('#cal-label').value=saved.label;$<HTMLInputElement>('#cal-aligned').checked=saved.alignment==='estimated-visual-match';
   panel.querySelectorAll<HTMLInputElement>('[data-acquisition]').forEach(e=>{e.value=String(saved.acquisition?.[e.dataset.acquisition as keyof CalibrationShot['acquisition']]??'');});$<HTMLInputElement>('#cal-lock').checked=true;apply();
