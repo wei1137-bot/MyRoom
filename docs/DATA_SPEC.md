@@ -1,5 +1,7 @@
 # 数据规范 v1.0.0
 
+visual24 继续只增加显示派生，不改 Scene/schemaVersion、稳定 ID 或 workspace。CalibrationShot.render 新增可选 assetMaterialMode=original/library、windowVisibility、roomReflection、stillSharp；旧记录缺字段时恢复 original/false/false/false，避免改变历史显示。专业材质的原件/作者/库纹理幅面及派生文件哈希独立登记于 assets/source/pbr24/provenance.json、data/render-v24；库幅面不是房间实物测量，未知物理尺度为 null。原模型/UV/事实材料值不覆盖，渲染调参与有限 Cycles 诊断不升级实测状态，不重签旧烘焙指纹。
+
 duvet23以既有duvet-pillow种类的refineDuvet可选项作局部宿主派生，不新增实体或workspace字段。baseMeshVersionId/baseMeshDerivedFrom为旧同稳定网格ID建立版本别名（本轮asset.collection.duvet.base20.mesh），避免新网格derivedFrom自引用；原20网格/源仍登记。原拓扑/UV/颜色图保全，normalTexturePath登记程序化细碎切线法线（Non-Color/OpenGL约定），不把高度参数或粗糙度估计当实测。照片7加入已有来源引用，不新增/覆盖原件；总体外包±25mm不代表逐皱精度。受保护床头承托区位置不动，render/model/试摆事实分离；--no-activate是构建验收选项，非数据schema变化。
 
 daylight22继续仅改运行时显示。CalibrationShot.render可选daylightMode=legacy/diffuse，新记录保存窗外环境；旧v1缺字段恢复legacy以保留原窗光，workspace/schemaVersion和7个独立光源记录不变。矩形有效孔径沿用原估计窗光面积，局部中心/0.18有效通量系数/薄片背照均未标定，不作为现场透射率或新物理Fact。当前原窗组件/全部源GLB和纹理不改；新增渲染源仍跟随原窗稳定ID。方向太阳试验被拒绝，不增加无来源太阳参数、方向光事实或重签旧烘焙指纹。

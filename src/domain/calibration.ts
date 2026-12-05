@@ -7,7 +7,7 @@ export interface CameraState {
 }
 export interface CalibrationShot {
  version:1;label:string;savedAt:string;sceneSignature:string;camera:CameraState;workspace:WorkspaceState;
- render:{lighting:'dynamic'|'baked';quality:string;toneMapping:string;exposure:number;drawingBuffer:[number,number];contactMode?:'off'|'settled'|'always';daylightMode?:'legacy'|'diffuse'};
+ render:{lighting:'dynamic'|'baked';quality:string;toneMapping:string;exposure:number;drawingBuffer:[number,number];contactMode?:'off'|'settled'|'always';assetMaterialMode?:'original'|'library';windowVisibility?:boolean;roomReflection?:boolean;stillSharp?:boolean;daylightMode?:'legacy'|'diffuse'};
  reference:{sourceId:string|null;filename:string|null;sha256:string|null;widthPx:number|null;heightPx:number|null;videoTimeSeconds?:number};
  acquisition:{device:string|null;iso:number|null;shutterSeconds:number|null;whiteBalanceK:number|null;cameraHeightM:number|null};
  alignment:'virtual-unmatched'|'estimated-visual-match';
@@ -26,6 +26,9 @@ export function readCalibration(text:string,scene:Scene):CalibrationShot {
  assertCamera(shot.camera);
  if(!shot.reference||!shot.acquisition||!['virtual-unmatched','estimated-visual-match'].includes(shot.alignment)||!['auto','eco','balanced','high'].includes(shot.render.quality)||!['AgX','ACES'].includes(shot.render.toneMapping))throw Error('校准记录缺少参考或显示设置');
  if(shot.reference.videoTimeSeconds!==undefined&&(!Number.isFinite(shot.reference.videoTimeSeconds)||shot.reference.videoTimeSeconds<0))throw Error('视频画面时间无效');
+ if(shot.render.assetMaterialMode!==undefined&&!['original','library'].includes(shot.render.assetMaterialMode))throw Error('表面材质设置无效');
+ for(const key of ['roomReflection','stillSharp'] as const)if(shot.render[key]!==undefined&&typeof shot.render[key]!=='boolean')throw Error('静止画质设置无效');
+ if(shot.render.windowVisibility!==undefined&&typeof shot.render.windowVisibility!=='boolean')throw Error('窗光遮挡设置无效');
  if(shot.render.daylightMode!==undefined&&!['legacy','diffuse'].includes(shot.render.daylightMode))throw Error('窗外环境设置无效');
  if(shot.render.contactMode!==undefined&&!['off','settled','always'].includes(shot.render.contactMode))throw Error('接触层次设置无效');
  if(shot.reference.sha256!==null&&!/^[0-9a-f]{64}$/.test(shot.reference.sha256))throw Error('参考照片指纹无效');

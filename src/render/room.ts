@@ -12,6 +12,9 @@ import type { Pose, Scene, WorkspaceState } from '../domain/types';
 import {createNightLighting,nightTuning} from './night-lighting';
 import {createContactOcclusion,type ContactMode} from './contact-occlusion';
 import {createDaylight,type DaylightMode} from './daylight';
+import {createRoomReflection} from './room-reflection';
+import {createWindowVisibility} from './window-visibility';
+import {createAssetMaterials,type AssetMaterialMode} from './asset-materials';
 import {fixtureLightPose,kelvinColor,spotCandela} from './lighting';
 import {movementKeys,FlightMotion,PresentationGate,flyLook,wheelFlySpeed,readNavigation,navigationStorageKey,type NavigationMode,type NavigationState} from './navigation';
 import {insideFootprint} from '../domain/geometry';
@@ -43,6 +46,10 @@ export interface RoomView {
   setQuality(quality:boolean|QualityMode):void;
   setContactMode(mode:ContactMode):void;
   setDaylightMode(mode:DaylightMode):void;
+  setAssetMaterialMode(mode:AssetMaterialMode):void;
+  setWindowVisibility(enabled:boolean):void;
+  setRoomReflection(enabled:boolean):void;
+  setStillSharp(enabled:boolean):void;
   setLightingMode(mode:'baked'|'dynamic'):void;
   setUncertainty(visible:boolean):void;
   setCutaway(enabled:boolean):void;
@@ -52,7 +59,7 @@ export interface RoomView {
   cameraState():CameraState;
   setCameraState(state:CameraState,locked:boolean):void;
   unlockCamera():void;
-  calibrationRenderState():{lighting:'dynamic'|'baked';quality:string;toneMapping:string;exposure:number;drawingBuffer:[number,number];contactMode:ContactMode;daylightMode:DaylightMode};
+  calibrationRenderState():{lighting:'dynamic'|'baked';quality:string;toneMapping:string;exposure:number;drawingBuffer:[number,number];contactMode:ContactMode;daylightMode:DaylightMode;assetMaterialMode:AssetMaterialMode;windowVisibility:boolean;roomReflection:boolean;stillSharp:boolean};
   dispose():void;
 }
 export interface ViewCallbacks {
@@ -74,7 +81,9 @@ export async function createRoomView(host:HTMLElement,data:Scene,callbacks:ViewC
   host.append(renderer.domElement);renderer.domElement.setAttribute('aria-label','个人房间第一版 3D 场景；空间与光度尚未标定');renderer.domElement.tabIndex=0;
   const scene=new ThreeScene();scene.background=new Color('#b8afa0');
   const night=createNightLighting(renderer,data,()=>loop?.invalidate());
+  const windowVisibility=createWindowVisibility(renderer,scene);let visibilityRevision=0,windowVisibilityAllowed=true;
   const daylight=createDaylight(scene);let daylightMode:DaylightMode='diffuse';
+  const assetMaterials=await createAssetMaterials();
   const profiler=createProfiler(renderer,scene,callbacks.performance);
   const camera=new PerspectiveCamera(65,1,.025,50);
   const contact=createContactOcclusion(renderer,scene,camera);
@@ -100,6 +109,7 @@ export async function createRoomView(host:HTMLElement,data:Scene,callbacks:ViewC
   let requestedLighting:'baked'|'dynamic'='dynamic',bakedActive=false,loadingPrecomputed:Promise<void>|undefined;
   let loop:DemandLoop|undefined,probeTimer:ReturnType<typeof setTimeout>|undefined;
   const invalidate=()=>loop?.invalidate();
+  const reflection=createRoomReflection(renderer,scene,[data.room.widthM.value!,data.room.heightM.value!,data.room.depthM.value!],invalidate);let reflectionAllowed=false,reflectionSignature='',stillSharp=false;
   const debug=renderer.getContext().getExtension('WEBGL_debug_renderer_info');
   const gpuName=debug?renderer.getContext().getParameter(debug.UNMASKED_RENDERER_WEBGL) as string:'';
   let quality:QualityMode='auto',policy=qualityPolicy(quality,gpuName,navigator.hardwareConcurrency,(navigator as Navigator&{deviceMemory?:number}).deviceMemory??8),resolutionScale=1;
@@ -118,8 +128,8 @@ export async function createRoomView(host:HTMLElement,data:Scene,callbacks:ViewC
   const clearInputs=()=>{motion.clear();stopLook();};
   const exitPointerLook=()=>{if(pointerLocked())document.exitPointerLock();};
   const enableControls=()=>{orbit.enabled=!cameraLocked&&!transform.dragging&&navigationMode==='orbit';transform.enabled=!cameraLocked&&!pointerLocked()&&transformMode!=='none';renderer.domElement.style.cursor=navigationMode==='fly'?'default':'grab';emitNavigation();};
-  const settleResolution=()=>{idleResolutionTimer=undefined;if(disposed)return;if(keys.size||lookPointer!==null||transform.dragging||orbitInteracting){idleResolutionTimer=setTimeout(settleResolution,200);return;}if(resolutionScale!==1){resolutionScale=1;resizeRenderer();}else if(contactMode==='settled')invalidate();};
-  const markInteraction=()=>{lastInteraction=performance.now();if(idleResolutionTimer)clearTimeout(idleResolutionTimer);idleResolutionTimer=setTimeout(settleResolution,220);queueCameraSave();invalidate();};
+  const settleResolution=()=>{idleResolutionTimer=undefined;if(disposed)return;if(keys.size||lookPointer!==null||transform.dragging||orbitInteracting){idleResolutionTimer=setTimeout(settleResolution,200);return;}const settledScale=stillSharp?1.2:1;if(resolutionScale!==settledScale){resolutionScale=settledScale;resizeRenderer();}else if(contactMode==='settled')invalidate();};
+  const markInteraction=()=>{if(resolutionScale>1){resolutionScale=1;resizeRenderer();}lastInteraction=performance.now();if(idleResolutionTimer)clearTimeout(idleResolutionTimer);idleResolutionTimer=setTimeout(settleResolution,220);queueCameraSave();invalidate();};
   const setNavigationMode=(mode:NavigationMode)=>{if(cameraLocked||transform.dragging)return;clearInputs();exitPointerLook();lookDistance=Math.max(.03,camera.position.distanceTo(orbit.target));navigationMode=mode;view='pan';camera.up.set(0,1,0);enableControls();markInteraction();};
   const setFlySpeed=(speed:number)=>{motion.setSpeed(speed,performance.now(),camera.quaternion);emitNavigation();queueCameraSave();};
   const resizeRenderer=()=>{const rect=host.getBoundingClientRect(),size=fitCameraViewport(rect.width,Math.max(rect.height,1),calibrationAspect);renderer.setPixelRatio(Math.min(devicePixelRatio,policy.pixelRatioCap,Math.sqrt(policy.maxPixels/Math.max(1,size.width*size.height)))*resolutionScale);renderer.setSize(size.width,size.height);camera.aspect=size.width/size.height;camera.updateProjectionMatrix();invalidate();};
@@ -170,8 +180,10 @@ export async function createRoomView(host:HTMLElement,data:Scene,callbacks:ViewC
     if(record.id==='object.window-blinds'&&!lightingBaseline){const copies=new Map<MeshPhysicalMaterial,MeshPhysicalMaterial>();root.traverse(child=>{if(child instanceof Mesh){const clone=(m:MeshPhysicalMaterial)=>{if(m.name!=='material.blind-white')return m;if(!copies.has(m))copies.set(m,m.clone());return copies.get(m)!;};child.material=Array.isArray(child.material)?child.material.map(m=>clone(m as MeshPhysicalMaterial)):clone(child.material as MeshPhysicalMaterial);}});}
     // Split shared materials only at the receiver boundary; preserve geometry and textures.
     if(dynamicReceivers.has(record.id)){const clones=new Map<MeshPhysicalMaterial,MeshPhysicalMaterial>();root.traverse(child=>{if(child instanceof Mesh){const clone=(m:MeshPhysicalMaterial)=>{if(!clones.has(m)){const copy=m.clone();clones.set(m,copy);hybridMaterials.add(copy);}return clones.get(m)!;};child.material=Array.isArray(child.material)?child.material.map(m=>clone(m as MeshPhysicalMaterial)):clone(child.material as MeshPhysicalMaterial);}});}
-    root.traverse(child=>{child.userData.entityId=record.id;if(child instanceof Mesh){child.castShadow=true;child.receiveShadow=true;for(const value of Array.isArray(child.material)?child.material:[child.material]){const material=value as MeshPhysicalMaterial;if(!allMaterials.has(material)){allMaterials.add(material);material.userData.sourceTransmission=material.transmission??0;material.userData.originalOpacity=material.opacity;material.userData.originalTransparent=material.transparent;const atlasReceiver=()=>bakedActive&&!hybridMaterials.has(material);if(!lightingBaseline){night.install(material,atlasReceiver);installBakedReceiverGuard(material,atlasReceiver);contact.install(material,atlasReceiver);if(record.id==='object.window-blinds'&&material.name==='material.blind-white')daylight.installSlatTransmission(material,atlasReceiver);}}if(material.transmission>.3||material.userData.thinClearDisplay)child.castShadow=false;}}});
-    root.traverse(child=>{if(child instanceof Mesh)contact.register(child);});
+    root.traverse(child=>{if(child instanceof Mesh)assetMaterials.apply(child,record.id,(source,copy)=>{if(hybridMaterials.has(source))hybridMaterials.add(copy);});});
+    root.traverse(child=>{child.userData.entityId=record.id;if(child instanceof Mesh){child.castShadow=true;child.receiveShadow=true;for(const value of Array.isArray(child.material)?child.material:[child.material]){const material=value as MeshPhysicalMaterial;if(!allMaterials.has(material)){allMaterials.add(material);material.userData.sourceTransmission=material.transmission??0;material.userData.originalOpacity=material.opacity;material.userData.originalTransparent=material.transparent;const atlasReceiver=()=>bakedActive&&!hybridMaterials.has(material);if(!lightingBaseline){night.install(material,atlasReceiver);installBakedReceiverGuard(material,atlasReceiver);contact.install(material,atlasReceiver);windowVisibility.install(material,atlasReceiver);if(record.id==='object.window-blinds'&&material.name==='material.blind-white')daylight.installSlatTransmission(material,atlasReceiver);}}if(material.transmission>.3||material.userData.thinClearDisplay)child.castShadow=false;}}});
+    root.traverse(child=>{if(child instanceof Mesh){contact.register(child);windowVisibility.register(child);}});
+    if(['object.white-cabinet','object.white-cabinet-near','object.black-shelf','object.piano','object.monitor','object.laptop','object.clear-shelf'].includes(record.id))root.traverse(o=>{if(o instanceof Mesh)for(const m of Array.isArray(o.material)?o.material:[o.material]){const p=m as MeshPhysicalMaterial;if(p.roughness<.35||p.transmission>.3||p.userData.thinClearDisplay||(record.id==='object.piano'&&p.roughness<.65)||p.name==='emit.monitor'||p.name==='emit.laptop')reflection.register(p);}});
     setPose(root,record.pose.value!);roots.set(record.id,root);scene.add(root);
     if(record.pose.status==='estimated'){const helper=new Box3Helper(new Box3().setFromObject(root),0xd4a265);helper.userData.entityId=record.id;uncertaintyHelpers.add(helper);}
     callbacks.progress(++loaded,data.objects.length);
@@ -203,7 +215,7 @@ export async function createRoomView(host:HTMLElement,data:Scene,callbacks:ViewC
       const gltf=await loader.parseAsync(bytes,'');for(const record of [...data.objects.filter(o=>replacedHosts.has(o.id)),...collections.objects]){const root=gltf.scene.children.find(n=>n.userData.entityId===record.id);if(!root)throw Error('周边缺少独立根 '+record.id);registerRoot(record,root as Group);}
     }
   } catch(error) {
-    resize.disconnect();orbit.dispose();transform.dispose();contact.dispose();daylight.dispose();night.dispose();renderer.dispose();renderer.domElement.remove();throw error;
+    resize.disconnect();orbit.dispose();transform.dispose();contact.dispose();daylight.dispose();assetMaterials.dispose();windowVisibility.dispose();reflection.dispose();night.dispose();renderer.dispose();renderer.domElement.remove();throw error;
   }
   for(const record of data.lights){
     if(!record.pose.value||!record.output.value)continue;
@@ -222,7 +234,7 @@ export async function createRoomView(host:HTMLElement,data:Scene,callbacks:ViewC
   const poseSignatures=new Map<string,string>(),collisionBounds=new Map<string,Box3>();
   const collisionIds=['object.bed-frame','object.desk','object.black-shelf','object.white-cabinet','object.white-cabinet-near'];
   const releaseShadow=(light:SpotLight)=>{light.shadow.map?.dispose();light.shadow.map=null;};
-  profiler.setResourceReader(()=>({...(precomputed?.resourceEstimate()??{}),shadowTargetsMiB:+[...lights.values()].reduce((sum,light)=>sum+(light instanceof SpotLight&&light.shadow.map?light.shadow.map.width*light.shadow.map.height*8/1048576:0),0).toFixed(2),...night.resourceEstimate(),...contact.resources(),...daylight.resources(),renderPipeline:bakedActive?(hybridMaterials.size?'precomputed + selected dynamic receivers':'per-light precomputed'):lightingBaseline?'old dynamic cached shadows':'dynamic soft shadows + source-weighted bounce',quality:policy.tier}));
+  profiler.setResourceReader(()=>({...(precomputed?.resourceEstimate()??{}),shadowTargetsMiB:+[...lights.values()].reduce((sum,light)=>sum+(light instanceof SpotLight&&light.shadow.map?light.shadow.map.width*light.shadow.map.height*8/1048576:0),0).toFixed(2),...night.resourceEstimate(),...contact.resources(),...daylight.resources(),...assetMaterials.resources(),...windowVisibility.resources(),...reflection.resources(),stillSharp,renderPipeline:bakedActive?(hybridMaterials.size?'precomputed + selected dynamic receivers':'per-light precomputed'):lightingBaseline?'old dynamic cached shadows':'dynamic soft shadows + source-weighted bounce',quality:policy.tier}));
   const applyMaterialMode=()=>{
     for(const material of allMaterials){
       material.lightMap=bakedActive&&!hybridMaterials.has(material)?precomputed!.texture:null;
@@ -238,9 +250,9 @@ export async function createRoomView(host:HTMLElement,data:Scene,callbacks:ViewC
   };
   const update=(configuration:WorkspaceState)=>{
     const taskStart=performance.now();
-    workspace=configuration;updateFromData=true;let geometryChanged=false;
+    workspace=configuration;const probeSignature=JSON.stringify(configuration);if(probeSignature!==reflectionSignature){reflectionSignature=probeSignature;reflection.changed();}updateFromData=true;let geometryChanged=false;
     for(const record of data.objects){const root=roots.get(record.id),pose=collectionPose(record.id,data,workspace,collections);if(!root||!pose)continue;const signature=JSON.stringify(pose);if(poseSignatures.get(record.id)===signature)continue;poseSignatures.set(record.id,signature);setPose(root,pose);geometryChanged=true;}
-    if(geometryChanged){contactRevision++;shellDirty=true;for(const helper of uncertaintyHelpers.children)if(helper instanceof Box3Helper){const root=roots.get(helper.userData.entityId);if(root)helper.box.setFromObject(root);}for(const id of collisionIds){const root=roots.get(id);if(root){const bounds=new Box3().setFromObject(root);bounds.min.y=0;bounds.max.y=2;collisionBounds.set(id,bounds.expandByScalar(.09));}}}
+    if(geometryChanged){visibilityRevision++;contactRevision++;shellDirty=true;for(const helper of uncertaintyHelpers.children)if(helper instanceof Box3Helper){const root=roots.get(helper.userData.entityId);if(root)helper.box.setFromObject(root);}for(const id of collisionIds){const root=roots.get(id);if(root){const bounds=new Box3().setFromObject(root);bounds.min.y=0;bounds.max.y=2;collisionBounds.set(id,bounds.expandByScalar(.09));}}}
     const edits=editedLayoutIds(data,workspace),useBaked=requestedLighting==='baked'&&!!precomputed&&!edits.length;
     if(useBaked!==bakedActive){bakedActive=useBaked;applyMaterialMode();}
     if(bakedActive){precomputed!.setWeights(lightWeights(data,workspace,manifest.lights.map(l=>l.id)).map(v=>receiverCheck==='no-atlas'?[0,0,0]:v));}
@@ -258,7 +270,7 @@ export async function createRoomView(host:HTMLElement,data:Scene,callbacks:ViewC
       const output=(record.output.value?.value??0)*multiplier*(enabled?1:0)*(lightingBaseline?1:nightTuning.gains[record.id]??1);
       let bounceOutput=output;
       const effectiveWindow=record.id==='light.window'&&!lightingBaseline&&!bakedActive&&daylightMode!=='legacy';
-      if(record.id==='light.window'&&!lightingBaseline&&anchor){const transmittedFlux=daylight.configure(anchor.matrixWorld,enabled&&!bakedActive&&daylightMode!=='legacy',color,(record.output.value?.value??0)*multiplier,daylightMode);if(effectiveWindow)bounceOutput=transmittedFlux;}
+      if(record.id==='light.window'&&!lightingBaseline&&anchor){const transmittedFlux=daylight.configure(anchor.matrixWorld,enabled&&!bakedActive&&daylightMode!=='legacy',color,(record.output.value?.value??0)*multiplier,daylightMode);windowVisibility.configure(anchor.matrixWorld,daylight.resources().daylightActive);if(effectiveWindow)bounceOutput=transmittedFlux;}
       night.setSource(data.lights.indexOf(record),record,light.position,new Vector3(0,0,-1).applyQuaternion(light.quaternion),color,bounceOutput,effectiveWindow);
       light.visible=!bakedActive||hybridMaterials.size>0;
       light.intensity=light instanceof SpotLight?spotCandela(output,(record.distribution.value?.coneAngleRad??2.4)):output;if(effectiveWindow||(bakedActive&&receiverCheck==='no-direct'))light.intensity=0;
@@ -369,8 +381,8 @@ export async function createRoomView(host:HTMLElement,data:Scene,callbacks:ViewC
     if(keys.size&&!document.hidden){markInteraction();}
     if(bakedActive&&precomputed){const pendingProbe=precomputed.render(policy.reflections);scene.environment=policy.reflections?precomputed.environment:null;if(pendingProbe&&!probeTimer)probeTimer=setTimeout(()=>{probeTimer=undefined;invalidate();},200);}
     if(!bakedActive&&!lightingBaseline)scene.environment=night.environment(policy.reflections);
-    if(hybridMaterials.size){const environment=bakedActive?night.environment(policy.reflections):null;for(const material of hybridMaterials)if(material.envMap!==environment){material.envMap=environment;material.needsUpdate=true;}}
-    refreshCutaway();contact.render(!lightingBaseline&&!bakedActive&&contactMode!=='off'&&(forced||contactMode==='always'||!active),String(contactRevision));renderer.render(scene,camera);renderedFrames++;profiler.end(profileStart);
+    if(bakedActive&&hybridMaterials.size){const environment=bakedActive?night.environment(policy.reflections):null;for(const material of hybridMaterials)if(material.envMap!==environment){material.envMap=environment;material.needsUpdate=true;}}
+    windowVisibility.render(visibilityRevision);refreshCutaway();contact.suspend();reflection.render(active,!bakedActive);contact.render(!lightingBaseline&&!bakedActive&&contactMode!=='off'&&(forced||contactMode==='always'||!active),String(contactRevision));renderer.render(scene,camera);renderedFrames++;profiler.end(profileStart);
     if(document.hidden)loop?.stop();
     callbacks.stats(`${loop?.pending||keys.size?'交互 · 按需绘制':'静止 · 已停止重绘'} · ${renderer.info.render.calls} 次绘制 · ${policy.tier} / DPR ${renderer.getPixelRatio().toFixed(2)}`);
   };
@@ -391,6 +403,10 @@ export async function createRoomView(host:HTMLElement,data:Scene,callbacks:ViewC
     setQuality(value){quality=typeof value==='boolean'?(value?'high':'eco'):value;policy=qualityPolicy(quality,gpuName,navigator.hardwareConcurrency,(navigator as Navigator&{deviceMemory?:number}).deviceMemory??8);resolutionScale=1;resizeRenderer();for(const light of lights.values())if(light instanceof SpotLight){light.shadow.mapSize.set(policy.shadowSize,policy.shadowSize);light.shadow.bias=policy.shadowSize<=512?-.0003:-.00018;light.shadow.radius=lightingBaseline?1:policy.shadowSize<=512?2.5:5;releaseShadow(light);light.shadow.needsUpdate=true;}renderer.shadowMap.needsUpdate=true;applyMaterialMode();if(!bakedActive)scene.environment=night.environment(policy.reflections);update(workspace);invalidate();},
     setContactMode(mode){contactMode=mode;if(mode==='off')contact.release();invalidate();},
     setDaylightMode(mode){daylightMode=mode;update(workspace);},
+    setRoomReflection(enabled){reflectionAllowed=enabled;reflection.setAllowed(enabled);invalidate();},
+    setStillSharp(enabled){stillSharp=enabled;markInteraction();},
+    setWindowVisibility(enabled){windowVisibilityAllowed=enabled;windowVisibility.setAllowed(enabled);update(workspace);},
+    setAssetMaterialMode(mode){assetMaterials.setMode(mode);invalidate();},
     setLightingMode(mode){
       requestedLighting=mode;
       if(mode==='baked'&&compatible&&!precomputed){
@@ -409,7 +425,7 @@ export async function createRoomView(host:HTMLElement,data:Scene,callbacks:ViewC
     setUncertainty(visible){uncertaintyHelpers.visible=visible;invalidate();},
     setCutaway(enabled){autoCutaway=enabled;refreshCutaway();invalidate();},
     validateLighting(){if(!bakedActive||!precomputed)return {passed:false,reason:'当前没有使用有效预计算。'};precomputed.render(policy.reflections,true);return {...precomputed.validate(),receivers:[...roots].filter(([id])=>dynamicReceivers.has(id)).map(([id,root])=>{const materials:unknown[]=[];root.traverse(o=>{if(o instanceof Mesh)for(const m of Array.isArray(o.material)?o.material:[o.material]){const p=m as MeshPhysicalMaterial;materials.push({name:p.name,hybrid:hybridMaterials.has(p),atlas:!!p.lightMap,key:p.customProgramCacheKey(),env:p.envMap?.uuid});}});return{id,materials};})};},
-    captureFrame(){if(resolutionScale!==1){resolutionScale=1;resizeRenderer();}drawFrame(true);return new Promise((resolve,reject)=>renderer.domElement.toBlob(blob=>blob?resolve(blob):reject(new Error('PNG capture failed')),'image/png'));},
+    captureFrame(){const scale=stillSharp?1.2:1;if(resolutionScale!==scale){resolutionScale=scale;resizeRenderer();}drawFrame(true);return new Promise((resolve,reject)=>renderer.domElement.toBlob(blob=>blob?resolve(blob):reject(new Error('PNG capture failed')),'image/png'));},
     cameraState,
     setCameraState(state,locked){
       assertCamera(state);clearInputs();exitPointerLook();
@@ -418,7 +434,7 @@ export async function createRoomView(host:HTMLElement,data:Scene,callbacks:ViewC
       camera.position.fromArray(state.positionM);orbit.target.fromArray(state.targetM);camera.up.fromArray(state.up);camera.fov=state.fovDegrees;camera.near=state.nearM;camera.far=state.farM;camera.lookAt(orbit.target);lookDistance=camera.position.distanceTo(orbit.target);camera.updateMatrixWorld(true);enableControls();resizeRenderer();
     },
     unlockCamera(){cameraLocked=false;calibrationAspect=null;if(calibrationReturn){navigationMode=calibrationReturn.mode;view=calibrationReturn.view;calibrationReturn=undefined;}enableControls();if(selected&&transformMode!=='none')transform.attach(roots.get(selected)!);resizeRenderer();queueCameraSave();},
-    calibrationRenderState(){return{lighting:bakedActive?'baked':'dynamic',quality:policy.tier,toneMapping:renderer.toneMapping===AgXToneMapping?'AgX':'ACES',exposure:renderer.toneMappingExposure,drawingBuffer:[renderer.domElement.width,renderer.domElement.height],contactMode,daylightMode};},
+    calibrationRenderState(){return{lighting:bakedActive?'baked':'dynamic',quality:policy.tier,toneMapping:renderer.toneMapping===AgXToneMapping?'AgX':'ACES',exposure:renderer.toneMappingExposure,drawingBuffer:[renderer.domElement.width,renderer.domElement.height],contactMode,daylightMode,assetMaterialMode:assetMaterials.resources().assetMaterialMode,windowVisibility:windowVisibilityAllowed,roomReflection:reflectionAllowed,stillSharp};},
     samplePerformance(label){
       if(benchmarkTimer)return;profiler.start(label);if(label==='静止')return;
       const saved=structuredClone(workspace),position=camera.position.clone(),rotation=camera.quaternion.clone(),target=orbit.target.clone(),started=performance.now();
@@ -432,7 +448,7 @@ export async function createRoomView(host:HTMLElement,data:Scene,callbacks:ViewC
         loop?.stop();drawFrame(true);
       },33);
     },
-    dispose(){saveCamera();exitPointerLook();clearInputs();if(saveCameraTimer)clearTimeout(saveCameraTimer);if(idleResolutionTimer)clearTimeout(idleResolutionTimer);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('pagehide',saveCamera);loop?.dispose();if(probeTimer)clearTimeout(probeTimer);precomputed?.dispose();contact.dispose();daylight.dispose();night.dispose();for(const light of lights.values())if(light instanceof SpotLight)releaseShadow(light);if(benchmarkTimer)clearInterval(benchmarkTimer);profiler.dispose();for(const helper of groupBoxes.values()){const materials=Array.isArray(helper.material)?helper.material:[helper.material];materials.forEach(m=>m.dispose());}disposed=true;renderer.setAnimationLoop(null);resize.disconnect();orbit.dispose();transform.dispose();renderer.domElement.removeEventListener('pointerdown',beginPointer,true);renderer.domElement.removeEventListener('pointerdown',down);renderer.domElement.removeEventListener('pointermove',move);renderer.domElement.removeEventListener('pointerup',up);renderer.domElement.removeEventListener('lostpointercapture',stopLook);renderer.domElement.removeEventListener('pointercancel',stopLook);renderer.domElement.removeEventListener('blur',blur);renderer.domElement.removeEventListener('wheel',wheel);renderer.domElement.removeEventListener('contextmenu',contextMenu);document.removeEventListener('mousemove',lockedMove);document.removeEventListener('pointerlockchange',lockChange);window.removeEventListener('blur',blur);window.removeEventListener('keydown',keydown);window.removeEventListener('keyup',keyup);scene.traverse(object=>{if(object instanceof Mesh)object.geometry.dispose();});for(const material of allMaterials){for(const value of Object.values(material))if(value&&typeof value==='object'&&'isTexture'in value)(value as {dispose():void}).dispose();material.dispose();}renderer.dispose();renderer.domElement.remove();},
+    dispose(){saveCamera();exitPointerLook();clearInputs();if(saveCameraTimer)clearTimeout(saveCameraTimer);if(idleResolutionTimer)clearTimeout(idleResolutionTimer);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('pagehide',saveCamera);loop?.dispose();if(probeTimer)clearTimeout(probeTimer);precomputed?.dispose();contact.dispose();daylight.dispose();assetMaterials.dispose();windowVisibility.dispose();reflection.dispose();night.dispose();for(const light of lights.values())if(light instanceof SpotLight)releaseShadow(light);if(benchmarkTimer)clearInterval(benchmarkTimer);profiler.dispose();for(const helper of groupBoxes.values()){const materials=Array.isArray(helper.material)?helper.material:[helper.material];materials.forEach(m=>m.dispose());}disposed=true;renderer.setAnimationLoop(null);resize.disconnect();orbit.dispose();transform.dispose();renderer.domElement.removeEventListener('pointerdown',beginPointer,true);renderer.domElement.removeEventListener('pointerdown',down);renderer.domElement.removeEventListener('pointermove',move);renderer.domElement.removeEventListener('pointerup',up);renderer.domElement.removeEventListener('lostpointercapture',stopLook);renderer.domElement.removeEventListener('pointercancel',stopLook);renderer.domElement.removeEventListener('blur',blur);renderer.domElement.removeEventListener('wheel',wheel);renderer.domElement.removeEventListener('contextmenu',contextMenu);document.removeEventListener('mousemove',lockedMove);document.removeEventListener('pointerlockchange',lockChange);window.removeEventListener('blur',blur);window.removeEventListener('keydown',keydown);window.removeEventListener('keyup',keyup);scene.traverse(object=>{if(object instanceof Mesh)object.geometry.dispose();});for(const material of allMaterials){for(const value of Object.values(material))if(value&&typeof value==='object'&&'isTexture'in value)(value as {dispose():void}).dispose();material.dispose();}renderer.dispose();renderer.domElement.remove();},
   };
 }
 

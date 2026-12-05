@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "size": 512,
+  "assets": [
+    {
+      "id": "carpet",
+      "source": "dirty_carpet",
+      "material": "material.carpet",
+      "contrast": 0.14,
+      "normal": 0.4,
+      "rough": [
+        0.88,
+        0.12
+      ],
+      "tileM": [
+        0.599999905,
+        0.599999905
+      ],
+      "files": [
+        {
+          "kind": "color",
+          "path": "assets/runtime/pbr24/carpet-color.png",
+          "bytes": 258219,
+          "sha256": "516419f16e006e8229670fca19953dbba6f985fe8bb4cde21d1765236b833ae3"
+        },
+        {
+          "kind": "normal",
+          "path": "assets/runtime/pbr24/carpet-normal.png",
+          "bytes": 539591,
+          "sha256": "fb1925ab097ab240320ac0b6aaa17177e41ff04fb5b0ce6938eac8d612299aa8"
+        },
+        {
+          "kind": "rough",
+          "path": "assets/runtime/pbr24/carpet-rough.png",
+          "bytes": 12048,
+          "sha256": "8344ee7da75087162e7d75c982de74d26bc26bd0fd1e3e92b6ced3445d77ddef"
+        }
+      ],
+      "baseMeanSrgb": [
+        0.7372090208764169,
+        0.717603915345435,
+        0.6509433821135876
+      ]
+    },
+    {
+      "id": "wood",
+      "source": "white_oak_veneer",
+      "material": "material.desk-wood",
+      "contrast": 0.38,
+      "normal": 0.2,
+      "rough": [
+        0.58,
+        0.2
+      ],
+      "tileM": [
+        0.5,
+        0.5
+      ],
+      "files": [
+        {
+          "kind": "color",
+          "path": "assets/runtime/pbr24/wood-color.png",
+          "bytes": 185813,
+          "sha256": "e1307c0f8df01e384f7c242c6f932f46ae0784a3acb9aa012a93b163e0ecad3c"
+        },
+        {
+          "kind": "normal",
+          "path": "assets/runtime/pbr24/wood-normal.png",
+          "bytes": 382024,
+          "sha256": "f680ae9f7812d5996261baa0542f2c585cb5e1f4fe90166a9fe2e0cda0b96de9"
+        },
+        {
+          "kind": "rough",
+          "path": "assets/runtime/pbr24/wood-rough.png",
+          "bytes": 66950,
+          "sha256": "28c8714bc9e99f0bbca4ed30fd8374b9cab4ac4b4acb59e06f6f8132c9d5653c"
+        }
+      ],
+      "baseMeanSrgb": [
+        0.7023955775242225,
+        0.6082208147235945,
+        0.5375870050168505
+      ]
+    },
+    {
+      "id": "cotton",
+      "source": "cotton_jersey",
+      "material": "material.fabric-white",
+      "contrast": 0.035,
+      "normal": 0.15,
+      "rough": [
+        0.9,
+        0.09
+      ],
+      "tileM": [
+        0.263602747,
+        0.263799995
+      ],
+      "files": [
+        {
+          "kind": "color",
+          "path": "assets/runtime/pbr24/cotton-color.png",
+          "bytes": 4521,
+          "sha256": "634168a34ced39d06e51a5c9f23800c68355bd21291465c1270f525fd02d54fc"
+        },
+        {
+          "kind": "normal",
+          "path": "assets/runtime/pbr24/cotton-normal.png",
+          "bytes": 364960,
+          "sha256": "6feab16d424e3898645cd564e40864b2c0b3c78fe93e24b2c1483e18ce93a246"
+        },
+        {
+          "kind": "rough",
+          "path": "assets/runtime/pbr24/cotton-rough.png",
+          "bytes": 82768,
+          "sha256": "a6f9fceb57014cc91840a70adbeedd4dc1e4d82df317e23cb5e8eff5165a4e68"
+        }
+      ],
+      "baseMeanSrgb": [
+        0.9137354233685662,
+        0.9098129122864966,
+        0.8745172388413374
+      ]
+    },
+    {
+      "id": "plaster",
+      "source": "painted_plaster_wall",
+      "material": "material.wall-gray",
+      "contrast": 0,
+      "normal": 0.14,
+      "rough": [
+        0.82,
+        0.16
+      ],
+      "tileM": [
+        2,
+        2
+      ],
+      "files": [
+        {
+          "kind": "color",
+          "path": "assets/runtime/pbr24/plaster-color.png",
+          "bytes": 4502,
+          "sha256": "55d21e99795701779e68f56348c469f0f9a07a7bb33fdc34bebd9d33c931d9e0"
+        },
+        {
+          "kind": "normal",
+          "path": "assets/runtime/pbr24/plaster-normal.png",
+          "bytes": 464338,
+          "sha256": "91e13d4de1c98d8042c71eff1b69b8ffd309a5f0cd46d3e0f0baa8d5dee1cd38"
+        },
+        {
+          "kind": "rough",
+          "path": "assets/runtime/pbr24/plaster-rough.png",
+          "bytes": 11461,
+          "sha256": "f6981cf0915e9dd15c966132be67373e951a81878659442e33066cb0a4de066f"
+        }
+      ],
+      "baseMeanSrgb": [
+        0.47058824111974823,
+        0.48235294068931595,
+        0.450980401079165
+      ]
+    },
+    {
+      "id": "woven",
+      "source": "Carpet014_1K-JPG",
+      "material": "material.carpet",
+      "contrast": 0.14,
+      "normal": 0.35,
+      "rough": [
+        0.9,
+        0.09
+      ],
+      "tileM": null,
+      "files": [
+        {
+          "kind": "color",
+          "path": "assets/runtime/pbr24/woven-color.png",
+          "bytes": 163279,
+          "sha256": "57fc4f9e1ac0681f80dd34616adf20f4c6cff7b634b74c99d91a6b7952122ddb"
+        },
+        {
+          "kind": "normal",
+          "path": "assets/runtime/pbr24/woven-normal.png",
+          "bytes": 764672,
+          "sha256": "80c5cfde9096389a6723ae7f10cefdb50888676410b060e6e95887957a3f0959"
+        },
+        {
+          "kind": "rough",
+          "path": "assets/runtime/pbr24/woven-rough.png",
+          "bytes": 94121,
+          "sha256": "9ba6a36c5c29b59a7aa1900eb9a14aa01f46fe8d1d499895d3d19ce30ce209a2"
+        }
+      ],
+      "baseMeanSrgb": [
+        0.7372090208764169,
+        0.717603915345435,
+        0.6509433821135876
+      ]
+    }
+  ]
+}

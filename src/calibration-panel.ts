@@ -76,6 +76,10 @@ export function mountCalibrationPanel(view:RoomView,getScene:()=>Scene,catalog:R
   // Older v1 records predate SSAO; retain their original unoccluded display.
   const daylightMode=saved.render.daylightMode??'legacy';view.setDaylightMode(daylightMode);
   document.querySelector<HTMLSelectElement>('#daylight-mode')!.value=daylightMode;
+  const assetMode=saved.render.assetMaterialMode??'original';view.setAssetMaterialMode(assetMode);document.querySelector<HTMLSelectElement>('#asset-material-mode')!.value=assetMode;
+  const windowVisibility=saved.render.windowVisibility??false;view.setWindowVisibility(windowVisibility);document.querySelector<HTMLInputElement>('#window-visibility')!.checked=windowVisibility;
+  view.setRoomReflection(saved.render.roomReflection??false);document.querySelector<HTMLInputElement>('#room-reflection')!.checked=saved.render.roomReflection??false;
+  view.setStillSharp(saved.render.stillSharp??false);document.querySelector<HTMLInputElement>('#still-sharp')!.checked=saved.render.stillSharp??false;
   const contactMode=saved.render.contactMode??'off';view.setContactMode(contactMode);
   document.querySelector<HTMLSelectElement>('#contact-mode')!.value=contactMode;
   document.querySelector<HTMLSelectElement>('#quality')!.value=saved.render.quality;document.querySelector<HTMLSelectElement>('#lighting-mode')!.value=saved.render.lighting;document.querySelector<HTMLSelectElement>('#lighting-preset')!.value='';

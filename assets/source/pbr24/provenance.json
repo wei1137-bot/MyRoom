@@ -1,0 +1,385 @@
+{
+  "version": 1,
+  "acquiredAt": "2026-12-05",
+  "acquisition": "Public HTTPS downloads. Poly Haven named User-Agent and provider MD5 verified. SHA256 retained for every original. No account, no private image upload.",
+  "assets": [
+    {
+      "id": "dirty_carpet",
+      "provider": "Poly Haven",
+      "url": "https://polyhaven.com/a/dirty_carpet",
+      "metadataUrl": "https://api.polyhaven.com/files/dirty_carpet",
+      "license": "CC0-1.0",
+      "authors": {
+        "Rohit Seervi": "All"
+      },
+      "tileM": [
+        0.5999999046325684,
+        0.5999999046325684
+      ],
+      "tileMethod": "provider catalogue millimetres converted to metres, not a measurement of the room material",
+      "tileUncertaintyM": null,
+      "metadata": {
+        "name": "Dirty Carpet",
+        "type": 1,
+        "tags": [
+          "carpet",
+          "dirty",
+          "floor",
+          "textile ",
+          "rug",
+          "discolored",
+          "faded"
+        ],
+        "authors": {
+          "Rohit Seervi": "All"
+        },
+        "info": null,
+        "dimensions": [
+          599.9999046325684,
+          599.9999046325684
+        ],
+        "date_published": 1699315200,
+        "donated": true,
+        "max_resolution": [
+          8192,
+          8192
+        ],
+        "categories": [
+          "floor",
+          "fabric",
+          "carpet"
+        ],
+        "files_hash": "5a10cbdb900933c85bebdd7abc6efe94bf5caa36",
+        "description": "Free 8K texture of a dirty, faded carpet with coarse, flattened pile, discolored olive-brown tones, subtle stripe detail, worn fibers and surface grime.",
+        "category_id": "745bbd34-5a32-52b8-8899-f9ebe482797a",
+        "category": "Textiles & Leather/Carpet & Matting/Carpet",
+        "attributes": {
+          "surface_use": "floor",
+          "condition": [
+            "worn",
+            "weathered"
+          ],
+          "origin": "man_made"
+        },
+        "img_version": "c2afaeb5",
+        "download_count": 88993,
+        "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/dirty_carpet.png?width=256&height=256&format=webp&v=c2afaeb5"
+      },
+      "originalFiles": [
+        {
+          "file": "assets\\source\\pbr24\\dirty_carpet-Diffuse.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dirty_carpet/dirty_carpet_diff_1k.jpg",
+          "bytes": 978020,
+          "sha256": "b0ef2b248cb7dfa1d33f1b2215fb3b83e815527d4091a2c3a423bdcd63bef60a",
+          "md5": "97c0a4b94e5660c117cc511b240aa3b3"
+        },
+        {
+          "file": "assets\\source\\pbr24\\dirty_carpet-nor_gl.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dirty_carpet/dirty_carpet_nor_gl_1k.jpg",
+          "bytes": 1089297,
+          "sha256": "ba96f6f098ac64456f4cc310469200ff702596a9070d2553f990da8f7b86d29f",
+          "md5": "f6835454628831b0d8feceba6202e7a1"
+        },
+        {
+          "file": "assets\\source\\pbr24\\dirty_carpet-Rough.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dirty_carpet/dirty_carpet_rough_1k.jpg",
+          "bytes": 434062,
+          "sha256": "a2e13692bd7e5af9875150130ce9904c11879e693e70753d417b93121cf65be4",
+          "md5": "c2862c2725bddaa3ad6bbf5eb0ccb9d8"
+        }
+      ]
+    },
+    {
+      "id": "white_oak_veneer",
+      "provider": "Poly Haven",
+      "url": "https://polyhaven.com/a/white_oak_veneer",
+      "metadataUrl": "https://api.polyhaven.com/files/white_oak_veneer",
+      "license": "CC0-1.0",
+      "authors": {
+        "Jenelle van Heerden": "All"
+      },
+      "tileM": [
+        0.5,
+        0.5
+      ],
+      "tileMethod": "provider catalogue millimetres converted to metres, not a measurement of the room material",
+      "tileUncertaintyM": null,
+      "metadata": {
+        "type": 1,
+        "name": "White Oak Veneer",
+        "tags": [
+          "raw",
+          "veneer",
+          "veneer wood",
+          "grain",
+          "wood grain",
+          "oak",
+          "white oak",
+          "natural wood",
+          "timber",
+          "natural veneer"
+        ],
+        "authors": {
+          "Jenelle van Heerden": "All"
+        },
+        "dimensions": [
+          500,
+          500
+        ],
+        "max_resolution": [
+          8192,
+          8192
+        ],
+        "files_hash": "26c153c913feebf19d0ce09ce70dcd3b2b7443b5",
+        "description": "Free 8K texture of white oak veneer with fine, natural grain and subtle pores - smooth raw wood finish ideal for furniture, cabinetry, and interior renders.",
+        "category_id": "a7545d0c-e237-514e-b4b4-63aa17dae153",
+        "category": "Wood/Veneer/Oak Veneer",
+        "attributes": {
+          "surface_use": "object",
+          "origin": "man_made",
+          "condition": [
+            "clean"
+          ]
+        },
+        "date_published": 1786448942,
+        "categories": [
+          "wood",
+          "raw wood"
+        ],
+        "vault": "wood",
+        "img_version": "771476d1",
+        "download_count": 10134,
+        "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/white_oak_veneer.png?width=256&height=256&format=webp&v=771476d1"
+      },
+      "originalFiles": [
+        {
+          "file": "assets\\source\\pbr24\\white_oak_veneer-Diffuse.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_oak_veneer/white_oak_veneer_diff_1k.jpg",
+          "bytes": 595257,
+          "sha256": "8fdec14fd3c06de907693c9c3241037dc93327ad907296371a2f74a0becd8187",
+          "md5": "4ac6f031704bdc243f71cc61d692f823"
+        },
+        {
+          "file": "assets\\source\\pbr24\\white_oak_veneer-nor_gl.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_oak_veneer/white_oak_veneer_nor_gl_1k.jpg",
+          "bytes": 623607,
+          "sha256": "9e8dd65e443d92107caa4cd30403d78946a8b8c5a6029e6446c7368865b1d1c0",
+          "md5": "ce3dc086c58f50ba47c026a58d03fcbd"
+        },
+        {
+          "file": "assets\\source\\pbr24\\white_oak_veneer-Rough.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_oak_veneer/white_oak_veneer_rough_1k.jpg",
+          "bytes": 520649,
+          "sha256": "a8670e80f203bd031ac3c80f0f606383be51a0ee108e016fa19cad6b9bd373e7",
+          "md5": "ae2a746fc106f6eb0f90c92d49bd7643"
+        }
+      ]
+    },
+    {
+      "id": "cotton_jersey",
+      "provider": "Poly Haven",
+      "url": "https://polyhaven.com/a/cotton_jersey",
+      "metadataUrl": "https://api.polyhaven.com/files/cotton_jersey",
+      "license": "CC0-1.0",
+      "authors": {
+        "colormass": "Photography",
+        "Rico Cilliers": "Processing"
+      },
+      "tileM": [
+        0.2636027473872483,
+        0.2637999951839447
+      ],
+      "tileMethod": "provider catalogue millimetres converted to metres, not a measurement of the room material",
+      "tileUncertaintyM": null,
+      "metadata": {
+        "type": 1,
+        "name": "Cotton Jersey",
+        "authors": {
+          "colormass": "Photography",
+          "Rico Cilliers": "Processing"
+        },
+        "max_resolution": [
+          8018,
+          8024
+        ],
+        "dimensions": [
+          263.6027473872483,
+          263.7999951839447
+        ],
+        "files_hash": "de468d9c53b8a1aaa40a37664f778bb44f9effdf",
+        "tags": [
+          "beige",
+          "rough",
+          "fabric",
+          "textile ",
+          "matte",
+          "woven",
+          "weave",
+          "cotton",
+          "jersey",
+          "ribbed"
+        ],
+        "sponsors": [
+          "84390067"
+        ],
+        "description": "Free cotton jersey PBR texture: beige, matte ribbed knit with subtle roughness and stretch - great for garments, upholstery and realistic cloth shading.",
+        "date_published": 1757078158,
+        "categories": [
+          "fabric",
+          "cotton",
+          "stretchy"
+        ],
+        "category_id": "419cb9b0-5706-59c9-804b-aa3a6b6069d1",
+        "category": "Textiles & Leather/Knit/Jersey & Stretch Knit",
+        "attributes": {
+          "surface_use": "object",
+          "origin": "man_made",
+          "condition": [
+            "clean"
+          ]
+        },
+        "vault": "fabric",
+        "img_version": "98e20451",
+        "download_count": 42457,
+        "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/cotton_jersey.png?width=256&height=256&format=webp&v=98e20451"
+      },
+      "originalFiles": [
+        {
+          "file": "assets\\source\\pbr24\\cotton_jersey-Diffuse.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cotton_jersey/cotton_jersey_diff_1k.jpg",
+          "bytes": 581360,
+          "sha256": "0f1b790e4087223275aaa6fdffdd46a556a26d2af72cd811acf72ba9c21ec1f6",
+          "md5": "d2f4493fdd48634b50d40f810ce9deb7"
+        },
+        {
+          "file": "assets\\source\\pbr24\\cotton_jersey-nor_gl.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cotton_jersey/cotton_jersey_nor_gl_1k.jpg",
+          "bytes": 678670,
+          "sha256": "9b79709806511b62567fb007ff61009c3b194bb0d0821fbaee3faf1b2bff0318",
+          "md5": "2dcc9dda3b726477f607c808e52f1833"
+        },
+        {
+          "file": "assets\\source\\pbr24\\cotton_jersey-Rough.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cotton_jersey/cotton_jersey_rough_1k.jpg",
+          "bytes": 865264,
+          "sha256": "89bed18f5c3f03fc7b4c2382446891629716278e521e06e8b7f6c8f02dd22590",
+          "md5": "ac691d215d3aca34dcd6ea2d03937286"
+        }
+      ]
+    },
+    {
+      "id": "painted_plaster_wall",
+      "provider": "Poly Haven",
+      "url": "https://polyhaven.com/a/painted_plaster_wall",
+      "metadataUrl": "https://api.polyhaven.com/files/painted_plaster_wall",
+      "license": "CC0-1.0",
+      "authors": {
+        "Amal Kumar": "All"
+      },
+      "tileM": [
+        2.0,
+        2.0
+      ],
+      "tileMethod": "provider catalogue millimetres converted to metres, not a measurement of the room material",
+      "tileUncertaintyM": null,
+      "metadata": {
+        "name": "Painted Plaster Wall",
+        "categories": [
+          "wall",
+          "plaster-concrete",
+          "outdoor"
+        ],
+        "type": 1,
+        "tags": [
+          "rough",
+          "weathered",
+          "worn",
+          "wall",
+          "discolored",
+          "plaster",
+          "plastered",
+          "damaged",
+          "old",
+          "stained",
+          "dirty",
+          "exterior",
+          "timeworn"
+        ],
+        "authors": {
+          "Amal Kumar": "All"
+        },
+        "info": null,
+        "dimensions": [
+          2000,
+          2000
+        ],
+        "date_published": 1706140800,
+        "max_resolution": [
+          16384,
+          16384
+        ],
+        "files_hash": "77e9d68a3359a2815a60a62fd3f0eba0f2f41994",
+        "description": "Free 16K painted plaster texture showing  slightly discolored exterior plaster with worn patches, subtle stains, dirt and surface damage.",
+        "category_id": "9d3c7da3-4959-5d42-8abc-5c31017a2fd4",
+        "category": "Concrete/Plaster & Stucco/Painted Plaster",
+        "attributes": {
+          "surface_use": "wall",
+          "condition": [
+            "painted",
+            "weathered",
+            "worn",
+            "damaged"
+          ],
+          "origin": "man_made",
+          "setting": "outdoor"
+        },
+        "img_version": "13b70c43",
+        "download_count": 317559,
+        "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/painted_plaster_wall.png?width=256&height=256&format=webp&v=13b70c43"
+      },
+      "originalFiles": [
+        {
+          "file": "assets\\source\\pbr24\\painted_plaster_wall-Diffuse.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_plaster_wall/painted_plaster_wall_diff_1k.jpg",
+          "bytes": 686726,
+          "sha256": "440310f05af089f2c93353167573403cbc3f805948203237b5d26431eeb9e19c",
+          "md5": "15ba8c1f63a5ab412b1eabe31728540a"
+        },
+        {
+          "file": "assets\\source\\pbr24\\painted_plaster_wall-nor_gl.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_plaster_wall/painted_plaster_wall_nor_gl_1k.jpg",
+          "bytes": 900461,
+          "sha256": "8eb01647d126eb5341e2c325821ad48c8ca11349dbef53447c95422c5d91cc9d",
+          "md5": "43fff290583dbdfc9bfa088a2750e840"
+        },
+        {
+          "file": "assets\\source\\pbr24\\painted_plaster_wall-Rough.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_plaster_wall/painted_plaster_wall_rough_1k.jpg",
+          "bytes": 354762,
+          "sha256": "e0564c297b22ab1cf4ef02a82157b84ce3b92eb4fd49d9c64b7256a8b300af82",
+          "md5": "e076a6360329a2bc18c7397dc50c074a"
+        }
+      ]
+    },
+    {
+      "id": "Carpet014",
+      "provider": "ambientCG",
+      "url": "https://ambientcg.com/view?id=Carpet014",
+      "license": "CC0-1.0",
+      "tileM": null,
+      "tileUncertaintyM": null,
+      "methodCode": "PBRApproximated",
+      "providerMethodLabel": "Height field photogrammetry",
+      "note": "API method code PBRApproximated differs from its human-readable height-field photogrammetry label; not described as a verified scan. Physical size 0 in provider API means unknown, stored as null. Rejected candidate only.",
+      "originalFiles": [
+        {
+          "file": "assets\\source\\pbr24\\Carpet014_1K-JPG.zip",
+          "url": "https://ambientcg.com/get?file=Carpet014_1K-JPG.zip",
+          "bytes": 8853242,
+          "sha256": "d54faf570621b25ba54969759f89a7406f945faa986ca96129773cb9a444964c",
+          "md5": "cc0da088aad8e79714c3e998375a3eef"
+        }
+      ]
+    }
+  ]
+}

@@ -10,7 +10,7 @@ export function createProfiler(renderer:WebGLRenderer,scene:Scene,report:(value:
   const resources=()=>{
     const geometries=new Set<object>(),buffers=new Set<ArrayBufferLike>(),textures=new Set<Texture>();let geometryBytes=0,textureBytes=0;
     scene.traverse(object=>{if(!(object instanceof Mesh))return;const geometry=object.geometry;if(!geometries.has(geometry)){geometries.add(geometry);for(const attribute of [...Object.values(geometry.attributes),geometry.index]){if(!attribute)continue;const array='array'in attribute?attribute.array:attribute.data.array;if(!buffers.has(array.buffer)){buffers.add(array.buffer);geometryBytes+=array.byteLength;}}}
-      for(const material of Array.isArray(object.material)?object.material:[object.material])for(const value of Object.values(material))if(value instanceof Texture)textures.add(value);
+      for(const material of Array.isArray(object.material)?object.material:[object.material]){for(const value of Object.values(material))if(value instanceof Texture)textures.add(value);for(const value of material.userData.assetTextures??[])if(value instanceof Texture)textures.add(value);}
     });
     for(const texture of textures){if(texture.isRenderTargetTexture)continue;const image=texture.image as {width?:number;height?:number}|undefined;textureBytes+=(image?.width??0)*(image?.height??0)*4*(texture.generateMipmaps?4/3:1);}
     const debug=gl.getExtension('WEBGL_debug_renderer_info');

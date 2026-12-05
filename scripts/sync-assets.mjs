@@ -35,3 +35,8 @@ for(const asset of [v5Lighting.mesh,...v5Lighting.lights.flatMap(l=>[l.diffuse,l
  const target=path.join('public/generated',asset.path.slice('assets/runtime/'.length));await mkdir(path.dirname(target),{recursive:true});await copyFile(asset.path,target);
 }
 console.log('Synced V5 trial geometry and seven light bases; lighting remains opt-in.');
+const pbr=JSON.parse(await readFile('data/render-v24/pbr-assets.json','utf8'));
+for(const file of pbr.assets.flatMap(a=>a.files)){
+ if(!/^assets\/runtime\/pbr24\/[a-z]+-(color|normal|rough)\.png$/.test(file.path))throw Error('Invalid PBR path');
+ const target='public/generated/pbr24/'+path.basename(file.path);await mkdir(path.dirname(target),{recursive:true});await copyFile(file.path,target);
+}

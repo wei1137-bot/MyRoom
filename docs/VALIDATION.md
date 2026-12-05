@@ -1,5 +1,25 @@
 # V6 当前验证与历史记录
 
+## 2026-12-06 visual24 GitHub 公开候选验证
+
+本机完整 npm.cmd run check 134/134 通过，0失败/跳过。从暂存区导出的不含私人资料副本，npm test 为109通过、25个依赖私人模型的用例明确跳过、0失败；build:public 通过。公开副本仅联接复用本机 node_modules，不冒称独立 npm ci；远端 Actions 会独立安装依赖。候选包含公开 CC0 材质原件/派生、代码/脚本和说明，私人照片、完整108对象包、用户存档与 Cycles 图/.blend 全部留本机。路径/凭据/单文件大小审计0命中，文本换行已规范，暂存空白检查通过。
+
+当前同步沿用用户指定的现有 main，不部署网站；具体提交 SHA 与远端 CI 以本轮实际 GitHub 结果核对。公开副本检查日志、候选审计和远端结果保存在 artifacts/local/github-sync-visual24，绝不把25个跳过用例当作公开环境已验证私有模型。
+
+## 2026-12-05 visual24：最终网页 / PBR / Cycles / 云端实际调用
+
+已验证：npm.cmd run check 134/134、0失败/跳过，来源/主体资产检查、TypeScript和生产构建通过。15张512px派生PNG逐项字节/SHA256/尺寸另核对通过，Poly Haven原件提供方MD5已核对。新增运行纹理仅地毯/木纹两组三通道；棉织物、石膏、ambientCG编织地毯只留候选而不加载。真实scene/runtime manifest/主GLB与dcd3991一致；本机collections23活动指针、包、周边GLB及workspace revision225开工/收工字节一致，无回滚用户存档。
+
+隔离Edge完整108根：相同相机/灯光/显示设置的入口、桌面、柜架原材质→专业材质→窗光遮挡截图已查看。最终VSM稿改善桌下/柜后关系，无点阴影稿的层带和三角自阴影斑块；初稿采样器超限和点阴影稿均拒绝，不计为通过。夜景窗光遮挡开/关PNG全部像素相同（MAE=0）。原ID椅子X实际编辑+3mm后阴影深度通道+3、探针捕获+1；恢复位置后再更新，窗光亮度100→80%不重画阴影、探针+1。照片记录四个新显示字段保存/恢复正确，缺字段旧记录恢复原材质和关闭新效果。无JS/着色器错误。全部操作只写隔离目录。
+
+实际Iris Xe/D3D11办公953×644：同轮原材质/无新窗光遮挡→最终默认，真实连续D键5秒约59.98→60.12fps，CPU提交p50/p95=2.8/4.4→2.8/3.7ms，GPU查询11.072/13.023→12.064/14.496ms；采样波动，不宣称提速。可选真实探针+静止清晰移动59.99fps，CPU2.8/3.9ms、GPU12.446/14.790ms，移动回953×644，停止后1144×773；三组稳定静止均0帧。移动只复用窗光/探针缓存。JS Heap末约58MiB，未测进程RSS、驱动实占VRAM或功耗。
+
+资源预算：几何9.89MiB保持；材质RGBA8+mips从既有68.34增加8至76.34MiB（同轮关闭开关仍保留贴图以便即时对照）；日光VSM目标含三个RG32F图集/深度预算5.25MiB，SSAO3.515MiB保持。真实探针场景捕获64px六面，但r187 PMREM最小256px六面；保守全mip输出4MiB+生成器源缓存4MiB+捕获/深度0.28125MiB，合8.28125MiB。初始raw report的0.78125只按2D输出计算且漏源缓存，已审计并修正代码，原证据不覆盖，见resource-audit.json。既有night PMREM同样修正六面/源缓存预算，关反射或切省电档释放；这不等于实际显存增长。默认帧缓冲/MSAA/浏览器分配不在上述目标预算中，静止高清额外44%像素只在可选停止状态，不能把JS Heap或PNG/GLB大小当VRAM。
+
+当前Cycles：同一运行主包与collections23、collectionPose解析revision225摆位、相同日光入口相机，断言108根。四CPU线程、24samples、800px宽，原材质/库材质全反弹/库材质直接光三张最终约18.21/17.74/11.81秒；保存独立诊断.blend。未用旧V2/V4房间，无UV烘焙。Three/Blender色调映射和RGB光度基准、百叶相机外观简化仍有差别，仅诊断遮挡/反弹/资产，非真实照度认证。Blender成功保存全部图和.blend；沙箱不允许写用户.thumbnails，缩略图缓存报错不影响上述输出，不为它扩大权限。
+
+云端：实际核对官方Space配置/生成函数并调用TRELLIS.2免费公开服务。有效512/100000面/1024贴图请求返回ZeroGPU quota exceeded，未产出银发人偶；输入只是服务自己的公开样例，零私人照片上传、零付费调用。Tripo收费接口未调用。未验证可生成模型的视觉/拓扑/贴图质量。证据artifacts/local/visual24，包括final-browser.json、state-browser.json、moments-browser.json、Cycles图/日志、compare-final.jpg、resource-audit.json、derivative-audit.json、preservation-final.json、trellis-generate-valid.txt；仅本机。实现/来源详见VISUAL_ASSETS_24.md，无推送/部署。
+
 ## 2026-12-05 GitHub视觉更新候选
 
 本轮同步现有main，代码/说明包括cutaway19、bed20及realism21/daylight22/duvet23；原照片、私有附加资产/清单、workspace/历史/校准和本机截图均不入提交。公开副本以43主体测试/构建，私有模型相关用例在缺少本机包时明确跳过；不将跳过当作私有模型验证。原本机完整134项检查、网页实帧及模型尺寸验收仍见各轮记录。候选审计、隔离公开副本日志及本机check保存在artifacts/local/github-sync-visual23，CI结果以实际GitHub Actions为准。

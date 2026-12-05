@@ -14,7 +14,7 @@ export function createNightLighting(renderer:WebGLRenderer,data:Scene,invalidate
  const area=2*(width*depth+width*height+depth*height),positions=data.lights.map(()=>new Vector3()),colors=data.lights.map(()=>new Color(0));
  const enabled={value:1},positionUniform={value:positions},colorUniform={value:colors};
  let pmrem:PMREMGenerator|undefined,target:WebGLRenderTarget|undefined,lastReflection='',lastRefresh=-Infinity,refreshTimer:ReturnType<typeof setTimeout>|undefined;
- const release=()=>{if(refreshTimer)clearTimeout(refreshTimer);refreshTimer=undefined;target?.dispose();target=undefined;lastReflection='';};
+ const release=()=>{if(refreshTimer)clearTimeout(refreshTimer);refreshTimer=undefined;target?.dispose();target=undefined;pmrem?.dispose();pmrem=undefined;lastReflection='';};
  const reflected=data.lights.map(()=>({direction:new Vector3(),color:new Color(0)}));
  function setSource(index:number,record:RoomLight,position:Vector3,direction:Vector3,color:Color,output:number,neutralWindow=false){
   // First room-shell intersection only; furniture occlusion/multiple bounces are not solved.
@@ -46,7 +46,7 @@ export function createNightLighting(renderer:WebGLRenderer,data:Scene,invalidate
   pmrem??=new PMREMGenerator(renderer);const next=pmrem.fromEquirectangular(texture);texture.dispose();target?.dispose();target=next;return target.texture;
  }
  function install(material:MeshPhysicalMaterial,isBaked:()=>boolean){
-  const original=material.onBeforeCompile;
+  const original=material.onBeforeCompile,key=material.customProgramCacheKey.bind(material);
   material.onBeforeCompile=(shader,r)=>{
    original.call(material,shader,r);shader.uniforms.roomBouncePositions=positionUniform;shader.uniforms.roomBounceColors=colorUniform;shader.uniforms.roomBounceEnabled=enabled;
    shader.fragmentShader=`uniform vec3 roomBouncePositions[${count}];\nuniform vec3 roomBounceColors[${count}];\nuniform float roomBounceEnabled;\n`+shader.fragmentShader;
@@ -55,7 +55,7 @@ export function createNightLighting(renderer:WebGLRenderer,data:Scene,invalidate
    const indirect=`\n#if defined(RE_IndirectDiffuse)\n// Transform view-space position back to world using the inverse rigid view transform.\nvec3 roomPosition = (vec4(geometryPosition - viewMatrix[3].xyz, 0.0) * viewMatrix).xyz;\nvec3 roomNormal = inverseTransformDirection(geometryNormal, viewMatrix);\nfor(int roomI=0;roomI<${count};roomI++){\nvec3 delta=roomBouncePositions[roomI]-roomPosition;\nfloat distance2=dot(delta,delta);\nfloat facing=.55+.45*max(0.0,dot(roomNormal,delta*inversesqrt(max(distance2,.001))));\nirradiance += roomBounceEnabled*roomBounceColors[roomI]*facing/(1.0+.09*distance2);\n}\n#endif\n`;
    shader.fragmentShader=shader.fragmentShader.replace('#include <lights_fragment_maps>',(isBaked()?'':indirect)+ShaderChunk.lights_fragment_maps.replace('iblIrradiance += getIBLIrradiance( geometryNormal );','// Diffuse comes from source-weighted bounce or lightmaps; this probe is specular only.'));
   };
-  material.customProgramCacheKey=()=>'room-night-v1-'+isBaked();
+  material.customProgramCacheKey=()=>key()+'-room-night-v1-'+isBaked();
  }
- return {setSource,environment,install,setEnabled:(active:boolean)=>{enabled.value=active?1:0;if(!active)release();},resourceEstimate:()=>({nightReflectionTargetMiB:target?target.width*target.height*8/1048576:0}),dispose:()=>{release();pmrem?.dispose();}};
+ return {setSource,environment,install,setEnabled:(active:boolean)=>{enabled.value=active?1:0;if(!active)release();},resourceEstimate:()=>({nightReflectionTargetMiB:target?target.width*target.height*6*8*4/3/1048576:0,nightReflectionScratchBudgetMiB:target?target.width*target.height*6*8*4/3/1048576:0}),dispose:release};
 }

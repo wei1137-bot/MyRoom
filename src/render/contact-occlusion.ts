@@ -154,7 +154,7 @@ export function createContactOcclusion(renderer:WebGLRenderer,scene:Scene,camera
     };
     material.customProgramCacheKey=()=>key()+'-contact-v1-'+isBaked();
   }
-  return{register,render,install,release,resources:()=>({contactAoSize:ao?[ao.width,ao.height]:null,
+  return{register,render,install,release,suspend:()=>{enabled.value=0;},resources:()=>({contactAoSize:ao?[ao.width,ao.height]:null,
     contactAoTargetBudgetMiB:depth?+(depth.width*depth.height*24/1048576).toFixed(3):0,
     contactAoSupported:supported,contactAoDepthPasses:depthPasses,contactAoActive:enabled.value===1}),
     dispose(){release();quad.dispose();filterQuad.dispose();shader.dispose();filter.dispose();for(const material of materials.values())material.dispose();}};
